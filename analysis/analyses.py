@@ -11,13 +11,16 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
 
-from analysis.process_human_benchmark import load_human_players
 from analysis.utils import (
     CATEGORIES, MODEL_FIELDS, SETUP_FIELDS, block_tvds, choice_distribution, complete_mean,
     equal_split_summary, group_rows, marginal_distribution, player_key, round_rows, write_csv,
 )
+from human_benchmark.process_sessions import load_human_players
 from simulation.treatments import tasks_in
 
+# Shared treatments, plot settings, and model labels
+FIG1_TREATMENTS = ("4A_4AR", "4P_4AR")
+MAIN_TREATMENTS = ("2A2P_4AR", "2P2A_4AR", "4A_4AR", "4P_4AR")
 FIGURE_DPI = 320
 COMPARISON_RED = "#a1421b"
 LABELS = ["Over-\ncompensating", "Ex ante\nequalizing", "Mixed\n", "Ex post\nequalizing", "Reinforcing\n"]
@@ -53,6 +56,8 @@ def model_labels(setups, short=False):
     return [f"{label}\n{setting}" for label, setting in zip(labels, settings)], ""
 
 
+# 00 — Decision counts by treatment and task
+
 def overview(rows, folder):
     table = []
     fields = (*SETUP_FIELDS, "treatment", "task")
@@ -78,6 +83,8 @@ def overview(rows, folder):
     return [write_csv(folder / "00_overview.csv", table)]
 
 
+# Shared panels for Figures 1–3
+
 def draw_panel(ax, records, title, levels=None, frame="A"):
     ax.set_title(title, fontsize=11)
     ax.set_xticks(range(len(LABELS)), LABELS, fontsize=9, va="top")
@@ -98,10 +105,6 @@ def draw_panel(ax, records, title, levels=None, frame="A"):
         color = plt.cm.Greys(0.25 + 0.65 * level) if level is not None else "0.3"
         ax.bar(range(5), heights, bottom=bottom, color=color, edgecolor="white", linewidth=0.4)
         bottom = [a + b for a, b in zip(bottom, heights)]
-
-
-FIG1_TREATMENTS = ("4A_4AR", "4P_4AR")
-MAIN_TREATMENTS = ("2A2P_4AR", "2P2A_4AR", "4A_4AR", "4P_4AR")
 
 
 def save_paper_figure(png, panels, figsize, top, legend_position):
@@ -134,6 +137,8 @@ def save_paper_figure(png, panels, figsize, top, legend_position):
     fig.savefig(png, dpi=FIGURE_DPI)
     plt.close(fig)
 
+
+# 01, 04 — Figure 1. Initial choices in 4A and 4P, pooled and by model
 
 def figure_1_choices(rows, by=()):
     selected = [{**r, "period": "1-4"} for r in rows
@@ -183,6 +188,35 @@ def figure_1(rows, folder, by_model=False):
 def figure_1_by_model(rows, folder):
     return figure_1(rows, folder, by_model=True)
 
+
+# 02 — Figure 2. Initial choices by treatment and round block
+
+def figure_2(rows, folder):
+    periods = ("1-2", "3-4", "5-8")
+    selected = [r for r in rows if r["treatment"] in MAIN_TREATMENTS]
+    table = choice_distribution(selected)
+    files = [write_csv(folder / "02_fig2_choices.csv", table, CHOICE_FIELDS)]
+    png = folder / "02_fig2_choices.png"
+    if not table:
+        png.unlink(missing_ok=True)
+        print("Figure 2: no data for the four main treatments.")
+        return files
+    fig, axes = plt.subplots(4, 3, figsize=(15, 12), squeeze=False)
+    fig.suptitle("Figure 2: Initial choices across treatment sequences", fontsize=14)
+    for row, treatment in enumerate(MAIN_TREATMENTS):
+        for col, period in enumerate(periods):
+            records = [r for r in table if r["treatment"] == treatment and r["period"] == period]
+            n = records[0]["n_choices"] if records else 0
+            frame = "P" if tasks_in(treatment)[int(period[0]) - 1] == "P" else "A"
+            title = f"{treatment} | rounds {period} | {frame}\n{n} choices"
+            draw_panel(axes[row, col], records, title, frame=frame)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.savefig(png, dpi=FIGURE_DPI)
+    plt.close(fig)
+    return files + [png]
+
+
+# 03, 05 — Figure 3. Initial choices and revisions in rounds 5–8, pooled and by model
 
 FIG3_PANELS = (
     ("initial", "initial_category", "Initial"),
@@ -239,30 +273,7 @@ def figure_3_by_model(rows, folder):
     return figure_3(rows, folder, by_model=True)
 
 
-def figure_2(rows, folder):
-    periods = ("1-2", "3-4", "5-8")
-    selected = [r for r in rows if r["treatment"] in MAIN_TREATMENTS]
-    table = choice_distribution(selected)
-    files = [write_csv(folder / "02_fig2_choices.csv", table, CHOICE_FIELDS)]
-    png = folder / "02_fig2_choices.png"
-    if not table:
-        png.unlink(missing_ok=True)
-        print("Figure 2: no data for the four main treatments.")
-        return files
-    fig, axes = plt.subplots(4, 3, figsize=(15, 12), squeeze=False)
-    fig.suptitle("Figure 2: Initial choices across treatment sequences", fontsize=14)
-    for row, treatment in enumerate(MAIN_TREATMENTS):
-        for col, period in enumerate(periods):
-            records = [r for r in table if r["treatment"] == treatment and r["period"] == period]
-            n = records[0]["n_choices"] if records else 0
-            frame = "P" if tasks_in(treatment)[int(period[0]) - 1] == "P" else "A"
-            title = f"{treatment} | rounds {period} | {frame}\n{n} choices"
-            draw_panel(axes[row, col], records, title, frame=frame)
-    fig.tight_layout(rect=(0, 0, 1, 0.97))
-    fig.savefig(png, dpi=FIGURE_DPI)
-    plt.close(fig)
-    return files + [png]
-
+# 06 — Initial-choice TVD against the human benchmark
 
 BLOCKS_12 = [(t, p) for t in MAIN_TREATMENTS for p in ("1-2", "3-4", "5-8")]
 BLOCKS_6 = [(t, "1-4") for t in FIG1_TREATMENTS] + [(t, "5-8") for t in MAIN_TREATMENTS]
@@ -330,6 +341,8 @@ def initial_choice_tvd(rows, folder):
         files.append(png)
     return files
 
+
+# 07, 08 — 5/5 rates across frames and before and after revision offers
 
 def comparison_groups(rows):
     humans = group_rows(round_rows(load_human_players()), MODEL_FIELDS)
@@ -413,6 +426,8 @@ def equal_split_revisions(rows, folder):
     plt.close(fig)
     return [csv, png]
 
+
+# 09 — Six- and twelve-block comparison tables
 
 REPORT_RATES = ("initial_4a_5_5_percent", "initial_4p_5_5_percent", "before_5_5_percent",
                 "after_5_5_percent", "changed_percent")

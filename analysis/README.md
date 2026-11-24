@@ -34,6 +34,8 @@ Keep shared calculations in `utils.py` and select players in the run script.
 For the human figures, build `human_benchmark/processed/players.jsonl` once, then run the replication.
 
 ```sh
-uv run python -m analysis.process_human_benchmark
+uv run python -m human_benchmark.process_sessions
 uv run python -m analysis.run_analysis.human_replication
 ```
+
+To verify the saved runs, use `uv run python -m analysis.checks.pilot_replies` or `uv run python -m analysis.checks.replay_milestone_2`.

@@ -3,13 +3,13 @@
 import json
 from pathlib import Path
 
-from analysis.check_pilot_replies import single_json_allocation
+from analysis.checks.pilot_replies import single_json_allocation
 from prompt import prompt_a
 from simulation.parse import parse_allocation
 from simulation.run import player_seed, run_player
 from simulation.treatments import TREATMENTS, build_outline
 
-DATA = Path(__file__).resolve().parents[1] / "output/results/milestone_2"
+DATA = Path(__file__).resolve().parents[2] / "output/results/milestone_2"
 
 
 def replay(record):

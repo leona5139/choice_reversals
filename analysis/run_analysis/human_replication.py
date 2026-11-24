@@ -2,7 +2,7 @@
 from pathlib import Path
 
 from analysis.handler import run_analysis
-from analysis.process_human_benchmark import PLAYERS, RAW_SESSIONS, load_human_players
+from human_benchmark.process_sessions import PLAYERS, RAW_SESSIONS, load_human_players
 
 ANALYSIS_IDS = [
     1,  # Figure 1. Initial choices in 4A and 4P
@@ -18,7 +18,7 @@ METADATA = {
 
 def main():
     if not PLAYERS.is_file():
-        raise SystemExit(f"Missing {PLAYERS}. Run uv run python -m analysis.process_human_benchmark first.")
+        raise SystemExit(f"Missing {PLAYERS}. Run uv run python -m human_benchmark.process_sessions first.")
     players = load_human_players()
     run_analysis(players, Path(__file__).stem, METADATA, ANALYSIS_IDS)
 

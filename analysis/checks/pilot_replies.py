@@ -1,8 +1,8 @@
 """Checks the saved pilot replies against the counts reported in the Milestone 1 report.
 
 Run from the repository folder, no extra packages needed:
-    python analysis/check_pilot_replies.py            # defaults to pilot_1
-    python analysis/check_pilot_replies.py pilot_1
+    python -m analysis.checks.pilot_replies            # defaults to pilot_1
+    python -m analysis.checks.pilot_replies pilot_1
 
 Every assistant reply in players.jsonl is parsed the same way as simulation/parse.py
 (the last {...} object) and compared with the decision stored for that question.

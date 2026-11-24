@@ -1,6 +1,6 @@
 """Build human_benchmark/processed/players.jsonl from the original survey sessions.
 
-Run with: uv run python -m analysis.process_human_benchmark
+Run with: uv run python -m human_benchmark.process_sessions
 """
 import csv
 import json
