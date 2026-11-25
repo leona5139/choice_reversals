@@ -9,19 +9,34 @@ from analysis.utils import round_rows, write_csv
 from simulation.treatments import ASSIGNED_SPLITS
 
 ANALYSES = {
+    # Count initial choices, skips, revision offers, and changes by model setting, treatment, and task.
     0: (analyses.overview, analyses.MAIN_TREATMENTS),
+    # Figure 1. Initial choice shares and within-player consistency in 4A and 4P, rounds 1–4.
     1: (analyses.figure_1, analyses.FIG1_TREATMENTS),
+    # Figure 2. Initial choice shares by treatment in rounds 1–2, 3–4, and 5–8.
     2: (analyses.figure_2, analyses.MAIN_TREATMENTS),
+    # Figure 3. Initial choices, all responses to revision offers, and changed allocations in rounds 5–8.
     3: (analyses.figure_3, analyses.MAIN_TREATMENTS),
+    # Figure 1 by model setting, prompt version, and run.
     4: (analyses.figure_1_by_model, analyses.FIG1_TREATMENTS),
+    # Figure 3 by model setting, prompt version, and run.
     5: (analyses.figure_3_by_model, analyses.MAIN_TREATMENTS),
+    # Compare model and human initial choices using total variation distance (TVD).
+    # The six blocks cover rounds 1–4 in 4A and 4P separately and rounds 5–8 in each main treatment.
     6: (analyses.initial_choice_tvd, analyses.MAIN_TREATMENTS),
+    # Human and model 5/5 rates in 4A versus 4P for initial choices in rounds 1–4.
     7: (analyses.equal_split_frames, analyses.FIG1_TREATMENTS),
+    # Plot 5/5 rates across frames and before/after revision offers, with equal treatment weights for revisions.
     8: (analyses.equal_split_revisions, analyses.MAIN_TREATMENTS),
+    # Six-block report table with mean TVD, 5/5 rates, and the share of offers where the player changed the split.
     9: (analyses.comparison_tables, analyses.MAIN_TREATMENTS),
+    # Five-category final choice shares by model setting, pooled across the ten unequal assigned splits.
     10: (analyses.asr_choices, ASSIGNED_SPLITS),
+    # Final choices by model setting and computer allocation (0–10). At the midpoint, show the share keeping 5/5.
     11: (analyses.asr_choices_by_split, ASSIGNED_SPLITS),
+    # Twelve-block initial choice TVD using rounds 1–2, 3–4, and 5–8 in each treatment.
     12: (analyses.initial_choice_tvd_12_blocks, analyses.MAIN_TREATMENTS),
+    # Report the same 5/5 and revision rates as ID 9 with mean TVD across twelve blocks.
     13: (analyses.comparison_tables_12_blocks, analyses.MAIN_TREATMENTS),
 }
 

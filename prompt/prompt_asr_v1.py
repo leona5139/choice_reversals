@@ -12,4 +12,9 @@ Before the draw, the computer assigned {computer_a} of its ten tickets to Househ
 
 You now know the winning ticket is one of your ten. Its number is still hidden. You can keep the split assigned to you or change it. What final allocation do you choose? To keep the assigned split, return the same two numbers."""
 
-RESPONSE_FORMAT = 'Return one JSON object with keys "A" and "B". Use whole numbers from 0 to 10 that sum to 10.'
+RESPONSE_FORMAT = (
+    'Respond with a single JSON object and nothing else: '
+    '{"A": <number of your 10 tickets to Household A>, '
+    '"B": <number of your 10 tickets to Household B>}. '
+    'Use whole numbers from 0 to 10 that sum to 10.'
+)

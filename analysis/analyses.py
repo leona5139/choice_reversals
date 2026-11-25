@@ -478,7 +478,7 @@ def comparison_tables_12_blocks(rows, folder):
 
 # 10, 11 — Final choices after an assigned split, pooled and by computer allocation
 
-ASR_COLORS = ("#476681", "#65a6a5", "#d8cfb9", COMPARISON_RED, "#785776")
+ASR_COLORS = ("#75899b", "#abb79e", "#dcd0b4", "#b18477", "#766774")
 # The assigned split is always ex ante equalizing, so that category is exactly the share that kept it.
 ASR_LABELS = ("Overcompensating", "Ex ante equalizing (kept)", "Mixed", "Ex post equalizing", "Reinforcing")
 MIDPOINT_MARKER = dict(marker="D", markerfacecolor="white", color="0.15", linestyle="none")
