@@ -4,6 +4,36 @@ from simulation.run import check_compatible, run_many
 from simulation.treatments import ASSIGNED_SPLITS, TREATMENTS
 
 
+M2_MODELS = [
+    LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="off"),
+    LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="on"),
+    LLM(
+        "openrouter",
+        "deepseek/deepseek-v4.1-flash-1017",
+        temperature=1,
+        reasoning="off",
+    ),
+    LLM(
+        "openrouter",
+        "deepseek/deepseek-v4.1-flash-1017",
+        temperature=1,
+        reasoning="high",
+    ),
+    LLM("openrouter", "anthropic/claude-haiku-5.5", temperature=1, reasoning="off"),
+    LLM(
+        "openrouter",
+        "anthropic/claude-haiku-5.5",
+        temperature=1,
+        reasoning="medium",
+    ),
+    LLM("openrouter", "google/gemini-3.8-flash", temperature=1, reasoning="medium"),
+    LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
+    LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
+    LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="off"),
+    LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="medium"),
+]
+
+
 def run_models(run_name, treatments, models, prompts, n):
     check_compatible(prompts, treatments)
     for llm in models:
@@ -12,34 +42,7 @@ def run_models(run_name, treatments, models, prompts, n):
 
 
 def milestone_2():
-    models = [
-        LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="off"),
-        LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="on"),
-        LLM(
-            "openrouter",
-            "deepseek/deepseek-v4.1-flash-1017",
-            temperature=1,
-            reasoning="off",
-        ),
-        LLM(
-            "openrouter",
-            "deepseek/deepseek-v4.1-flash-1017",
-            temperature=1,
-            reasoning="high",
-        ),
-        LLM("openrouter", "anthropic/claude-haiku-5.5", temperature=1, reasoning="off"),
-        LLM(
-            "openrouter",
-            "anthropic/claude-haiku-5.5",
-            temperature=1,
-            reasoning="medium",
-        ),
-        LLM("openrouter", "google/gemini-3.8-flash", temperature=1, reasoning="medium"),
-        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
-        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
-        LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="off"),
-        LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="medium"),
-    ]
+    models = M2_MODELS[:]
     run_models("milestone_2", TREATMENTS, models, prompt_a, n=20)
 
 
@@ -64,8 +67,10 @@ def assigned_split_test():
             temperature=1,
             reasoning="high",
         ),
+        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
+        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
     ]
-    run_models("assigned_split_test", ASSIGNED_SPLITS, models, prompt_asr_v1, n=10)
+    run_models("assigned_split_test", ASSIGNED_SPLITS, models, prompt_asr_v1, n=5)
 
 
 if __name__ == "__main__":

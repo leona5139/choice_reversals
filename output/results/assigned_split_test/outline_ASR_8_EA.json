@@ -1,0 +1,9 @@
+[
+  {
+    "id": "r1_revision",
+    "kind": "ask",
+    "round": 1,
+    "slot": "REVISION",
+    "only_if_winner": null
+  }
+]
