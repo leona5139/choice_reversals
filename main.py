@@ -1,5 +1,3 @@
-import argparse
-
 from llm import LLM
 from prompt import prompt_a, prompt_asr_v1
 from simulation.run import check_compatible, run_many
@@ -71,10 +69,5 @@ def assigned_split_test():
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run both experiments or select one.")
-    parser.add_argument("run", nargs="?", choices=("milestone_2", "assigned_split_test"))
-    run = parser.parse_args().run
-    if run in (None, "milestone_2"):
-        milestone_2()
-    if run in (None, "assigned_split_test"):
-        assigned_split_test()
+    milestone_2()
+    assigned_split_test()

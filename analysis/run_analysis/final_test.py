@@ -12,12 +12,12 @@ RUN_TREATMENTS = {
     "assigned_split_test": ASSIGNED_SPLITS,
 }
 ANALYSIS_IDS = [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,  # Overview and the paper figures
+    0,  # Overview by treatment and task
+    1,  # Figure 1. Initial choices in 4A and 4P, rounds 1–4
+    2,  # Figure 2. Initial choices by treatment and round block
+    3,  # Figure 3. Initial choices, eligible final choices, and changes across treatments, rounds 5–8
+    4,  # Figure 1 by model setting, prompt version, and run
+    5,  # Figure 3 by model setting, prompt version, and run
     6,  # Six-block initial-choice TVD
     7,  # Initial 5/5 rates across frames
     8,  # 5/5 rates before and after revision offers

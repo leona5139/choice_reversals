@@ -39,20 +39,13 @@ def run_analysis(players, analysis_id, metadata=None, analysis_ids=None):
     folder = Path("output") / "analysis" / analysis_id
     folder.mkdir(parents=True, exist_ok=True)
     files = [write_csv(folder / "decisions.csv", rows)]
-    skipped = set()
     for number in selected_ids:
         analysis, treatments = ANALYSES[number]
         eligible = [row for row in rows if row["treatment"] in treatments]
         if eligible:
             files += analysis(eligible, folder)
         else:
-            skipped.add(f"{number:02d}")
             print(f"Skipping analysis {number:02d}: no selected players in its treatments.")
-    metadata_path = folder / "metadata.json"
-    if skipped and metadata_path.is_file():
-        for name in json.loads(metadata_path.read_text()).get("files", ()):
-            if Path(name).name == name and name.partition("_")[0] in skipped:
-                (folder / name).unlink(missing_ok=True)
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
@@ -68,6 +61,6 @@ def run_analysis(players, analysis_id, metadata=None, analysis_ids=None):
         "git_commit": commit,
         "files": [p.name for p in files],
     }
-    metadata_path.write_text(json.dumps(details, indent=2) + "\n")
+    (folder / "metadata.json").write_text(json.dumps(details, indent=2) + "\n")
     print(f"Saved analysis to {folder}")
     return folder

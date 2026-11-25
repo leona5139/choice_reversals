@@ -193,11 +193,10 @@ def player_seed(run_name, treatment, player_number):
     return zlib.crc32(f"{run_name}|{treatment}|{player_number}".encode())
 
 
-def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=4):
+def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=10):
     """Saves each player as it finishes. Rerunning skips players that are already saved."""
     from tqdm import tqdm
 
-    check_compatible(prompts, [treatment])
     outline = build_outline(treatment)
     problems = prompt_problems(prompts, outline)
     if problems:

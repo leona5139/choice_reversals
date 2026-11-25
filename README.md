@@ -9,8 +9,7 @@ uv sync
 Add your API key to `.env` (see `.env.example`). Set models and player counts in `main.py`.
 
 ```sh
-uv run python main.py                               # both runs, Milestone 2 first
-uv run python main.py assigned_split_test           # or select one run by name
+uv run python main.py                               # both runs; comment one out in main.py to skip it
 uv run python -m analysis.run_analysis.final_test   # analyze both runs
 ```
 

@@ -142,8 +142,7 @@ def save_paper_figure(png, panels, figsize, top, legend_position):
 # 01, 04 — Figure 1. Initial choices in 4A and 4P, pooled and by model
 
 def figure_1_choices(rows, by=()):
-    selected = [{**r, "period": "1-4"} for r in rows
-                if r["treatment"] in FIG1_TREATMENTS and r["round"] <= 4]
+    selected = [{**r, "period": "1-4"} for r in rows if r["round"] <= 4]
     return choice_distribution(selected, with_consistency=True, by=by)
 
 
@@ -175,15 +174,10 @@ def figure_1(rows, folder, by_model=False):
     by = MODEL_FIELDS if by_model else ()
     stem = "04_fig1_by_model" if by_model else "01_fig1_choices"
     table = figure_1_choices(rows, by)
-    files = [write_csv(folder / f"{stem}.csv", table, (*by, *CHOICE_FIELDS))]
+    csv = write_csv(folder / f"{stem}.csv", table, (*by, *CHOICE_FIELDS))
     png = folder / f"{stem}.png"
-    if not table:
-        png.unlink(missing_ok=True)
-        label = "Figure 1 by model" if by_model else "Figure 1"
-        print(f"{label}: no data for 4A_4AR or 4P_4AR.")
-        return files
     save_figure_1(table, png, "Figure 1. Initial choices by model (rounds 1–4)", by)
-    return files + [png]
+    return [csv, png]
 
 
 def figure_1_by_model(rows, folder):
@@ -194,14 +188,9 @@ def figure_1_by_model(rows, folder):
 
 def figure_2(rows, folder):
     periods = ("1-2", "3-4", "5-8")
-    selected = [r for r in rows if r["treatment"] in MAIN_TREATMENTS]
-    table = choice_distribution(selected)
-    files = [write_csv(folder / "02_fig2_choices.csv", table, CHOICE_FIELDS)]
+    table = choice_distribution(rows)
+    csv = write_csv(folder / "02_fig2_choices.csv", table, CHOICE_FIELDS)
     png = folder / "02_fig2_choices.png"
-    if not table:
-        png.unlink(missing_ok=True)
-        print("Figure 2: no data for the four main treatments.")
-        return files
     fig, axes = plt.subplots(4, 3, figsize=(15, 12), squeeze=False)
     fig.suptitle("Figure 2: Initial choices across treatment sequences", fontsize=14)
     for row, treatment in enumerate(MAIN_TREATMENTS):
@@ -214,7 +203,7 @@ def figure_2(rows, folder):
     fig.tight_layout(rect=(0, 0, 1, 0.97))
     fig.savefig(png, dpi=FIGURE_DPI)
     plt.close(fig)
-    return files + [png]
+    return [csv, png]
 
 
 # 03, 05 — Figure 3. Initial choices and revisions in rounds 5–8, pooled and by model
@@ -230,7 +219,7 @@ FIG3_FIELDS = ("panel", "category", "consistency", "count", "percent",
 
 def figure_3(rows, folder, by_model=False):
     """Pool rounds 5–8 of the four main treatments, as in the authors' plots.R."""
-    selected = [r for r in rows if r["treatment"] in MAIN_TREATMENTS and 5 <= r["round"] <= 8]
+    selected = [r for r in rows if 5 <= r["round"] <= 8]
     by = MODEL_FIELDS if by_model else ()
     groups = group_rows(selected, by) if by else {(): selected}
     table = []
@@ -243,10 +232,6 @@ def figure_3(rows, folder, by_model=False):
     stem = "05_fig3_by_model" if by_model else "03_fig3_revisions"
     files = [write_csv(folder / f"{stem}.csv", table, (*by, *FIG3_FIELDS))]
     png = folder / f"{stem}.png"
-    if not selected:
-        png.unlink(missing_ok=True)
-        print("Figure 3: no rounds 5–8 for the four main treatments.")
-        return files
     if not by_model:
         panels = [(title, [r for r in table if r["panel"] == panel]) for panel, _, title in FIG3_PANELS]
         save_paper_figure(png, panels, (15, 7.5), 86, "best")
@@ -316,7 +301,7 @@ def save_tvd_heatmap(path, setups, blocks, scores):
     plt.close(fig)
 
 
-def initial_choice_tvd(rows, folder, blocks=BLOCKS_6):
+def initial_choice_tvd(rows, folder, blocks=BLOCKS_6, stem="06_tvd_6_blocks"):
     humans = initial_counts(round_rows(load_human_players()))
     models = {setup: initial_counts(group) for setup, group in group_rows(rows, MODEL_FIELDS).items()}
     table, scores = [], []
@@ -333,7 +318,6 @@ def initial_choice_tvd(rows, folder, blocks=BLOCKS_6):
                 **{f"human_{c}": human[c] for c in CATEGORIES},
             })
         scores.append(row_scores)
-    stem = "12_tvd_12_blocks" if blocks == BLOCKS_12 else "06_tvd_6_blocks"
     csv = write_csv(folder / f"{stem}.csv", table)
     png = folder / f"{stem}.png"
     save_tvd_heatmap(png, models, blocks, scores)
@@ -341,7 +325,7 @@ def initial_choice_tvd(rows, folder, blocks=BLOCKS_6):
 
 
 def initial_choice_tvd_12_blocks(rows, folder):
-    return initial_choice_tvd(rows, folder, BLOCKS_12)
+    return initial_choice_tvd(rows, folder, BLOCKS_12, "12_tvd_12_blocks")
 
 
 # 07, 08 — 5/5 rates across frames and before and after revision offers
@@ -467,7 +451,7 @@ def write_summary_tex(path, rows):
     return path
 
 
-def comparison_tables(rows, folder, blocks=BLOCKS_6):
+def comparison_tables(rows, folder, blocks=BLOCKS_6, stem="09_summary_6_blocks"):
     groups = comparison_groups(rows)
     benchmark = next(iter(groups))
     human_counts = initial_counts(groups[benchmark])
@@ -485,18 +469,24 @@ def comparison_tables(rows, folder, blocks=BLOCKS_6):
             "changed_percent": revision["changed_percent"],
         })
     table.sort(key=lambda r: (r["sample"] != "human", r["sample"] == "earlier", r["model"], r["reasoning"] != "off"))
-    stem = "13_summary_12_blocks" if blocks == BLOCKS_12 else "09_summary_6_blocks"
     return [write_csv(folder / f"{stem}.csv", table), write_summary_tex(folder / f"{stem}.tex", table)]
 
 
 def comparison_tables_12_blocks(rows, folder):
-    return comparison_tables(rows, folder, BLOCKS_12)
+    return comparison_tables(rows, folder, BLOCKS_12, "13_summary_12_blocks")
 
 
 # 10, 11 — Final choices after an assigned split, pooled and by computer allocation
 
 ASR_COLORS = ("#476681", "#65a6a5", "#d8cfb9", COMPARISON_RED, "#785776")
+# The assigned split is always ex ante equalizing, so that category is exactly the share that kept it.
+ASR_LABELS = ("Overcompensating", "Ex ante equalizing (kept)", "Mixed", "Ex post equalizing", "Reinforcing")
 MIDPOINT_MARKER = dict(marker="D", markerfacecolor="white", color="0.15", linestyle="none")
+
+
+def category_counts(rows):
+    counts = Counter(r["revision_category"] for r in rows)
+    return {c: counts[c] for c in CATEGORIES}
 
 
 def stack_asr_choices(ax, positions, records, horizontal=False):
@@ -530,51 +520,48 @@ def asr_split_panels(groups, labels):
     return fig
 
 
-def asr_choices(rows, folder, by_split=False):
-    by = (*MODEL_FIELDS, "computer_a", "treatment") if by_split else MODEL_FIELDS
-    replies = [r for r in rows if r["revision_a"] is not None and (by_split or r["computer_a"] != 5)]
-    table = []
-    for key, group in group_rows(replies, by).items():
-        row = {**dict(zip(by, key)), "n_choices": len(group)}
-        if not by_split:
-            row["n_treatments"] = len({r["treatment"] for r in group})
-        if by_split and row["computer_a"] == 5:
-            row["kept_5_5"] = sum(r["revision_a"] == 5 for r in group)
-        else:
-            counts = Counter(r["revision_category"] for r in group)
-            row.update({c: counts[c] for c in CATEGORIES})
-        table.append(row)
-
-    stem = "11_asr_choices_by_split" if by_split else "10_asr_choices_by_model"
-    if by_split:
-        table = [r for group in group_rows(table, MODEL_FIELDS).values()
-                 for r in sorted(group, key=lambda row: row["computer_a"])]
-    fields = (*by, "n_choices", *CATEGORIES, "kept_5_5" if by_split else "n_treatments")
-    csv = write_csv(folder / f"{stem}.csv", table, fields)
-    png = folder / f"{stem}.png"
-    if not table:
-        png.unlink(missing_ok=True)
-        return [csv]
-
-    groups = group_rows(table, MODEL_FIELDS)
-    labels, _ = model_labels(groups, short=True)
-    legend = [Patch(color=color, label=c.replace("_", " ").capitalize()) for c, color in zip(CATEGORIES, ASR_COLORS)]
-    if by_split:
-        fig = asr_split_panels(groups, labels)
-        legend.append(Line2D([], [], label="Kept 5/5 at midpoint", **MIDPOINT_MARKER))
-    else:
-        fig, ax = plt.subplots(figsize=(9.5, 1.8 + 0.5 * len(table)), layout="constrained")
-        fig.suptitle("Final choices across unequal assigned splits")
-        stack_asr_choices(ax, range(len(table)), table, horizontal=True)
-        ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
-        ax.invert_yaxis()
-        ax.set(xlim=(0, 100), xlabel="Share of replies", xticks=range(0, 101, 25))
-        ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-    fig.legend(handles=legend, loc="outside lower center", ncols=3 if by_split else 5, frameon=False, fontsize=9)
+def save_asr_figure(fig, png, extra_handles=(), ncols=5):
+    handles = [Patch(color=color, label=label) for color, label in zip(ASR_COLORS, ASR_LABELS)]
+    fig.legend(handles=[*handles, *extra_handles], loc="outside lower center", ncols=ncols,
+               frameon=False, fontsize=9)
     fig.savefig(png, dpi=FIGURE_DPI)
     plt.close(fig)
-    return [csv, png]
+    return png
+
+
+def asr_choices(rows, folder):
+    groups = group_rows([r for r in rows if r["computer_a"] != 5], MODEL_FIELDS)
+    table = [{**dict(zip(MODEL_FIELDS, setup)), "n_choices": len(group), **category_counts(group),
+              "n_treatments": len({r["treatment"] for r in group})}
+             for setup, group in groups.items()]
+    csv = write_csv(folder / "10_asr_choices_by_model.csv", table,
+                    (*MODEL_FIELDS, "n_choices", *CATEGORIES, "n_treatments"))
+    labels, _ = model_labels(groups, short=True)
+    fig, ax = plt.subplots(figsize=(9.5, 1.8 + 0.5 * len(table)), layout="constrained")
+    fig.suptitle("Final choices across unequal assigned splits")
+    stack_asr_choices(ax, range(len(table)), table, horizontal=True)
+    ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
+    ax.invert_yaxis()
+    ax.set(xlim=(0, 100), xlabel="Share of replies", xticks=range(0, 101, 25))
+    ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+    return [csv, save_asr_figure(fig, folder / "10_asr_choices_by_model.png")]
 
 
 def asr_choices_by_split(rows, folder):
-    return asr_choices(rows, folder, by_split=True)
+    panels = {}
+    for setup, group in group_rows(rows, MODEL_FIELDS).items():
+        panels[setup] = []
+        for (computer_a,), split in sorted(group_rows(group, ("computer_a",)).items()):
+            row = {**dict(zip(MODEL_FIELDS, setup)), "computer_a": computer_a, "n_choices": len(split)}
+            if computer_a == 5:
+                row["kept_5_5"] = sum(r["revision_a"] == 5 for r in split)
+            else:
+                row.update(category_counts(split))
+            panels[setup].append(row)
+    table = [row for records in panels.values() for row in records]
+    csv = write_csv(folder / "11_asr_choices_by_split.csv", table,
+                    (*MODEL_FIELDS, "computer_a", "n_choices", *CATEGORIES, "kept_5_5"))
+    labels, _ = model_labels(panels, short=True)
+    midpoint = Line2D([], [], label="Kept 5/5 at midpoint", **MIDPOINT_MARKER)
+    png = save_asr_figure(asr_split_panels(panels, labels), folder / "11_asr_choices_by_split.png", [midpoint], 3)
+    return [csv, png]

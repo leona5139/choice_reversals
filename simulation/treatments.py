@@ -28,7 +28,7 @@ def load_instances():
         data = json.load(stream)
     names = data["treatments"]
     tickets = data["computer_tickets_to_a"]
-    assigned = data["assigned_split_treatments"]
+    splits = data["assigned_split_computer_tickets_to_a"]
     if len(tickets) != 8 or any(type(n) is not int or not 0 <= n <= 10 for n in tickets):
         raise ValueError(f"{path}: expected eight integer allocations of 0 to 10 tickets")
     if not names or len(names) != len(set(names)):
@@ -36,10 +36,9 @@ def load_instances():
     for name in names:
         if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(_sequence_tasks(name)) != len(tickets):
             raise ValueError(f"{path}: invalid eight-round treatment {name!r}")
-    for name, a in assigned.items():
-        if type(a) is not int or not 0 <= a <= 10 or name != f"ASR_{a}_EA":
-            raise ValueError(f"{path}: invalid assigned split {name!r} for {a!r} computer tickets to A")
-    return names, tickets, assigned
+    if any(type(n) is not int or not 0 <= n <= 10 for n in splits) or len(splits) != len(set(splits)):
+        raise ValueError(f"{path}: assigned splits must be unique integers from 0 to 10")
+    return names, tickets, {f"ASR_{n}_EA": n for n in splits}
 
 
 TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS = load_instances()

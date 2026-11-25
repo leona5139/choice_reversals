@@ -22,12 +22,12 @@ Each run writes its outputs to `output/analysis/<run script name>/`.
 - `07_5_5_frames.csv` gives the initial 5/5 rates in 4A and 4P for rounds 1–4.
 - `08_5_5_framing_and_revisions.png` pairs those rates with 5/5 choices before and after a revision offer. In `08_5_5_revisions.csv`, the summary sums counts and averages the four treatment rates equally. A treatment with no changes leaves its share of changes to 5/5 and the mean of that share blank.
 - ID 9 saves `09_summary_6_blocks`. ID 13 saves `13_summary_12_blocks`. Each table averages its block TVDs with equal weight and exports to CSV and TeX. The twelve-block appendix includes the earlier Gemma-default sample.
-- `10_asr_choices_by_model` pools replies from the ten unequal assigned splits into one bar per model setting. Keeping the assigned split counts as a final choice.
+- `10_asr_choices_by_model` pools replies from the ten unequal assigned splits into one bar per model setting. The assigned split is always ex ante equalizing, so keeping it appears as "Ex ante equalizing (kept)".
 - `11_asr_choices_by_split` shows the same shares at each computer allocation. At 5/5, the diamond shows the share that kept 5/5. Both figures save the underlying counts as CSV.
 
 `uv run python -m analysis.run_analysis.final_test` combines `milestone_2` and `assigned_split_test`, using the six-block TVD and report table.
 
-Outputs 04–09 group by model, temperature, reasoning, prompt version, and run. The CSVs keep the prompt version. Charts and tables label it only when the models use more than one version.
+Outputs 04–13 group by model, temperature, reasoning, prompt version, and run. The CSVs keep the prompt version. Charts and tables label it only when the models use more than one version.
 
 Figures 1 and 2 pool initial choices across models and exclude skipped decisions. Figure 1 shades
 each category by its frequency within a player's choices. Figure 2 uses plain bars.
