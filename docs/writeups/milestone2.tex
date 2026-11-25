@@ -54,7 +54,7 @@ Model identifier in the records & Reasoning requested\\\midrule
 
 \head{Reproduction.} From the repository root, install dependencies with \texttt{uv sync}, then run
 \par{\small\ttfamily uv run python -m analysis.run\_analysis.milestone\_2\par}
-The analysis reads \path{output/results/milestone_2/players.jsonl} and \path{human_benchmark/processed/players.jsonl}. It writes the figures, CSVs and LaTeX tables in \path{output/analysis/milestone_2/}. To collect a new sample, set a fresh \texttt{RUN\_NAME} in \path{main.py} and run \texttt{uv run python main.py} with a local credential. The runner loads templates from \path{prompt/prompt_a.py} and the condition names and computer allocations from \path{simulation/instances.json}. It saves one JSON record per finished conversation. \texttt{uv run python -m analysis.checks.replay\_milestone\_2} replays every saved conversation without API calls and recounts the replies.
+The analysis reads \path{output/results/milestone_2/players.jsonl} and \path{human_benchmark/processed/players.jsonl}. It writes the figures, CSVs and LaTeX tables in \path{output/analysis/milestone_2/}. To resume collection, run \texttt{uv run python main.py milestone\_2} with a local API key. For a fresh sample, change the run name in \path{main.py} first. The runner loads templates from \path{prompt/prompt_a.py} and the condition names and computer allocations from \path{simulation/instances.json}. It saves one JSON record per finished conversation. \texttt{uv run python -m analysis.checks.replay\_milestone\_2} replays every saved conversation without API calls and recounts the replies.
 
 {\small\head{Sources.} Andreoni, J., D. Aydin, B. Barton, B. D. Bernheim and J. Naecker (2020). When Fair Isn’t Fair: Understanding Choice Reversals Involving Social Preferences. \textit{Journal of Political Economy}, 128(5), 1673--1711. \href{https://doi.org/10.1086/705549}{doi:10.1086/705549}. \href{https://www.journals.uchicago.edu/doi/suppl/10.1086/705549/suppl_file/2016200data.zip}{Journal replication archive}. \href{https://github.com/leona5139/choice_reversals}{Group 4 project repository}.}
 
@@ -74,10 +74,10 @@ We use TVD because the paper reports choices as shares of five categories. TVD s
 Here the mean TVD gives equal weight to rounds 1--2, 3--4 and 5--8 in each of the four treatments. Qwen at medium reasoning has the lowest mean (0.336). The 5/5 and revision columns use the same decisions as the main table. The final row shows the earlier Gemma-default sample.
 
 {\centering\small\setlength{\tabcolsep}{5.25pt}\renewcommand{\arraystretch}{1.03}
-\input{\analysispath/09_summary_12_blocks.tex}\par}
+\input{\analysispath/13_summary_12_blocks.tex}\par}
 
 \medskip
-{\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{\analysispath/06_tvd_12_blocks.png}\par}
+{\centering\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{\analysispath/12_tvd_12_blocks.png}\par}
 
 \head{Feedback timing.} In A rounds, the runner reports the winning ticket group before the next decision. The human sessions postponed those reveals until after round 4. A later check can vary this timing while holding the other prompts fixed.
 

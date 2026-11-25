@@ -43,26 +43,32 @@ def round_rows(players):
             revision = this_round["revision"]
             draw = this_round["draw"] or {}
             number = this_round["round"]
+            assigned = this_round["task"] == "ASR"
+            period = "1-2" if number <= 2 else "3-4" if number <= 4 else "5-8"
             row = {field: player.get(field) for field in PLAYER_FIELDS}
             row["reasoning"] = player.get("reasoning", "default")
             row.update({
                 "seed": player["seed"],
                 "round": number,
-                "period": "1-2" if number <= 2 else "3-4" if number <= 4 else "5-8",
+                "period": "1" if assigned else period,
                 "task": this_round["task"],
                 "computer_a": this_round["computer"]["A"],
                 "computer_b": this_round["computer"]["B"],
                 "draw_group": draw.get("group"),
                 "ticket": draw.get("ticket"),
                 "winner": this_round["winner"],
-                "revision_offered": this_round["task"] == "AR" and draw.get("group") == "participant",
+                "revision_offered": this_round["task"] in ("AR", "ASR") and draw.get("group") == "participant",
                 "changed": revision != initial if revision is not None else None,
             })
+            # With an even computer split, the two equalizing choices coincide.
+            categories_apply = not (assigned and row["computer_a"] == 5)
             for name, allocation in (("initial", initial), ("revision", revision), ("final", revision or initial)):
                 allocation = allocation or {}
                 row[f"{name}_a"] = allocation.get("A")
                 row[f"{name}_b"] = allocation.get("B")
-                row[f"{name}_category"] = classify_allocation(row["computer_a"], allocation.get("A"))
+                row[f"{name}_category"] = (
+                    classify_allocation(row["computer_a"], allocation.get("A")) if categories_apply else None
+                )
             rows.append(row)
     return rows
 

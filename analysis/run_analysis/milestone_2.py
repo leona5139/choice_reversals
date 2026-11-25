@@ -14,10 +14,12 @@ ANALYSIS_IDS = [
     3,  # Figure 3. Initial choices, eligible final choices, and changes across treatments, rounds 5–8
     4,  # Figure 1 by model setting, prompt version, and run
     5,  # Figure 3 by model setting, prompt version, and run
-    6,  # Initial-choice TVD against humans, with 12-block and 6-block heatmaps
+    6,  # Six-block initial-choice TVD
     7,  # Initial 5/5 counts in 4A and 4P, rounds 1–4
     8,  # Combined 5/5 figure and revision rates by treatment
-    9,  # Six- and twelve-block report tables (CSV and TeX)
+    9,  # Six-block report table (CSV and TeX)
+    12,  # Twelve-block initial-choice TVD
+    13,  # Twelve-block report table (CSV and TeX)
 ]
 
 METADATA = {

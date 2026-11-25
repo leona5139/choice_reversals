@@ -10,7 +10,7 @@ from pathlib import Path
 SHOW_OUTCOMES = True
 
 
-def tasks_in(treatment):
+def _sequence_tasks(treatment):
     """"2A2P_4AR" -> ["A", "A", "P", "P", "AR", "AR", "AR", "AR"]"""
     tasks = []
     for count, task in re.findall(r"(\d+)(AR|A|P)", treatment):
@@ -22,23 +22,31 @@ def tasks_in(treatment):
 
 
 def load_instances():
-    """Read the four main conditions and the Table 3 computer allocations."""
+    """Read the main lottery conditions and the assigned-split scenarios."""
     path = Path(__file__).with_name("instances.json")
     with path.open(encoding="utf-8") as stream:
         data = json.load(stream)
     names = data["treatments"]
     tickets = data["computer_tickets_to_a"]
+    assigned = data["assigned_split_treatments"]
     if len(tickets) != 8 or any(type(n) is not int or not 0 <= n <= 10 for n in tickets):
         raise ValueError(f"{path}: expected eight integer allocations of 0 to 10 tickets")
     if not names or len(names) != len(set(names)):
         raise ValueError(f"{path}: treatment names must be present and unique")
     for name in names:
-        if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(tasks_in(name)) != len(tickets):
+        if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(_sequence_tasks(name)) != len(tickets):
             raise ValueError(f"{path}: invalid eight-round treatment {name!r}")
-    return names, tickets
+    for name, a in assigned.items():
+        if type(a) is not int or not 0 <= a <= 10 or name != f"ASR_{a}_EA":
+            raise ValueError(f"{path}: invalid assigned split {name!r} for {a!r} computer tickets to A")
+    return names, tickets, assigned
 
 
-TREATMENTS, COMPUTER_TICKETS_TO_A = load_instances()
+TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS = load_instances()
+
+
+def tasks_in(treatment):
+    return ["ASR"] if treatment in ASSIGNED_SPLITS else _sequence_tasks(treatment)
 
 
 def step(kind, round_number=None, slot=None, only_if_winner=None):
@@ -87,6 +95,8 @@ def surprise_revision_rounds(round_numbers):
 
 
 def build_outline(treatment):
+    if treatment in ASSIGNED_SPLITS:
+        return [step("ask", 1, "REVISION")]
     tasks = tasks_in(treatment)
     revision_rounds = [round_number for round_number, task in enumerate(tasks, start=1) if task == "AR"]
     outline = [step("message", slot="INSTRUCTIONS")]

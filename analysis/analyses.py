@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
 
@@ -128,7 +129,7 @@ def save_paper_figure(png, panels, figsize, top, legend_position):
         ax.text(0.5, 1.055, title, ha="center", va="center", transform=ax.transAxes, fontsize=font)
         ax.legend(handles=handles, title="Consistency", loc=legend_position, frameon=False,
                   fontsize=font - 1, title_fontsize=font, labelspacing=0.15, handlelength=1)
-    highest_bar = max(ax.dataLim.ymax for ax in axes)
+    highest_bar = max((ax.dataLim.ymax for ax in axes if ax.containers), default=0)
     axes[0].set_ylim(0, max(top, highest_bar * 1.05))
     axes[0].yaxis.set_major_locator(MultipleLocator(20))
     axes[0].yaxis.set_major_formatter(FuncFormatter(lambda percent, _: f"{percent / 100:.1f}"))
@@ -273,7 +274,7 @@ def figure_3_by_model(rows, folder):
     return figure_3(rows, folder, by_model=True)
 
 
-# 06 — Initial-choice TVD against the human benchmark
+# 06, 12 — Six- and twelve-block initial-choice TVD against the human benchmark
 
 BLOCKS_12 = [(t, p) for t in MAIN_TREATMENTS for p in ("1-2", "3-4", "5-8")]
 BLOCKS_6 = [(t, "1-4") for t in FIG1_TREATMENTS] + [(t, "5-8") for t in MAIN_TREATMENTS]
@@ -315,31 +316,32 @@ def save_tvd_heatmap(path, setups, blocks, scores):
     plt.close(fig)
 
 
-def initial_choice_tvd(rows, folder):
+def initial_choice_tvd(rows, folder, blocks=BLOCKS_6):
     humans = initial_counts(round_rows(load_human_players()))
     models = {setup: initial_counts(group) for setup, group in group_rows(rows, MODEL_FIELDS).items()}
-    files = []
-    for blocks in (BLOCKS_12, BLOCKS_6):
-        table, scores = [], []
-        for setup, counts in models.items():
-            row_scores = []
-            for (treatment, period), distance in block_tvds(counts, humans, blocks).items():
-                model = counts[treatment, period]
-                human = humans[treatment, period]
-                row_scores.append(nan if distance is None else distance)
-                table.append({
-                    **dict(zip(MODEL_FIELDS, setup)), "treatment": treatment, "period": period,
-                    "model_choices": model.total(), "human_choices": human.total(), "tvd": distance,
-                    **{f"model_{c}": model[c] for c in CATEGORIES},
-                    **{f"human_{c}": human[c] for c in CATEGORIES},
-                })
-            scores.append(row_scores)
-        stem = f"06_tvd_{len(blocks)}_blocks"
-        files.append(write_csv(folder / f"{stem}.csv", table))
-        png = folder / f"{stem}.png"
-        save_tvd_heatmap(png, models, blocks, scores)
-        files.append(png)
-    return files
+    table, scores = [], []
+    for setup, counts in models.items():
+        row_scores = []
+        for (treatment, period), distance in block_tvds(counts, humans, blocks).items():
+            model = counts[treatment, period]
+            human = humans[treatment, period]
+            row_scores.append(nan if distance is None else distance)
+            table.append({
+                **dict(zip(MODEL_FIELDS, setup)), "treatment": treatment, "period": period,
+                "model_choices": model.total(), "human_choices": human.total(), "tvd": distance,
+                **{f"model_{c}": model[c] for c in CATEGORIES},
+                **{f"human_{c}": human[c] for c in CATEGORIES},
+            })
+        scores.append(row_scores)
+    stem = "12_tvd_12_blocks" if blocks == BLOCKS_12 else "06_tvd_6_blocks"
+    csv = write_csv(folder / f"{stem}.csv", table)
+    png = folder / f"{stem}.png"
+    save_tvd_heatmap(png, models, blocks, scores)
+    return [csv, png]
+
+
+def initial_choice_tvd_12_blocks(rows, folder):
+    return initial_choice_tvd(rows, folder, BLOCKS_12)
 
 
 # 07, 08 — 5/5 rates across frames and before and after revision offers
@@ -427,7 +429,7 @@ def equal_split_revisions(rows, folder):
     return [csv, png]
 
 
-# 09 — Six- and twelve-block comparison tables
+# 09, 13 — Six- and twelve-block comparison tables
 
 REPORT_RATES = ("initial_4a_5_5_percent", "initial_4p_5_5_percent", "before_5_5_percent",
                 "after_5_5_percent", "changed_percent")
@@ -465,28 +467,114 @@ def write_summary_tex(path, rows):
     return path
 
 
-def comparison_tables(rows, folder):
+def comparison_tables(rows, folder, blocks=BLOCKS_6):
     groups = comparison_groups(rows)
     benchmark = next(iter(groups))
     human_counts = initial_counts(groups[benchmark])
     samples = {benchmark: "human", EARLIER_GEMMA: "earlier"}
-    tables = {6: [], 12: []}
+    table = []
     for setup, group in groups.items():
         frame = framing_row(setup, group)
         revision = revision_rows(setup, group)[-1]
         counts = human_counts if setup == benchmark else initial_counts(group)
-        for blocks in (BLOCKS_6, BLOCKS_12):
-            tables[len(blocks)].append({
-                **dict(zip(MODEL_FIELDS, setup)), "sample": samples.get(setup, "main"),
-                "mean_tvd": complete_mean(block_tvds(counts, human_counts, blocks).values()),
-                "initial_4a_5_5_percent": frame["first_percent"], "initial_4p_5_5_percent": frame["second_percent"],
-                "before_5_5_percent": revision["first_percent"], "after_5_5_percent": revision["second_percent"],
-                "changed_percent": revision["changed_percent"],
-            })
-    files = []
-    for size, table in tables.items():
-        table.sort(key=lambda r: (r["sample"] != "human", r["sample"] == "earlier", r["model"], r["reasoning"] != "off"))
-        stem = f"09_summary_{size}_blocks"
-        files.append(write_csv(folder / f"{stem}.csv", table))
-        files.append(write_summary_tex(folder / f"{stem}.tex", table))
-    return files
+        table.append({
+            **dict(zip(MODEL_FIELDS, setup)), "sample": samples.get(setup, "main"),
+            "mean_tvd": complete_mean(block_tvds(counts, human_counts, blocks).values()),
+            "initial_4a_5_5_percent": frame["first_percent"], "initial_4p_5_5_percent": frame["second_percent"],
+            "before_5_5_percent": revision["first_percent"], "after_5_5_percent": revision["second_percent"],
+            "changed_percent": revision["changed_percent"],
+        })
+    table.sort(key=lambda r: (r["sample"] != "human", r["sample"] == "earlier", r["model"], r["reasoning"] != "off"))
+    stem = "13_summary_12_blocks" if blocks == BLOCKS_12 else "09_summary_6_blocks"
+    return [write_csv(folder / f"{stem}.csv", table), write_summary_tex(folder / f"{stem}.tex", table)]
+
+
+def comparison_tables_12_blocks(rows, folder):
+    return comparison_tables(rows, folder, BLOCKS_12)
+
+
+# 10, 11 — Final choices after an assigned split, pooled and by computer allocation
+
+ASR_COLORS = ("#476681", "#65a6a5", "#d8cfb9", COMPARISON_RED, "#785776")
+MIDPOINT_MARKER = dict(marker="D", markerfacecolor="white", color="0.15", linestyle="none")
+
+
+def stack_asr_choices(ax, positions, records, horizontal=False):
+    bottom = [0] * len(records)
+    for category, color in zip(CATEGORIES, ASR_COLORS):
+        shares = [100 * row[category] / row["n_choices"] for row in records]
+        if horizontal:
+            ax.barh(positions, shares, left=bottom, height=0.65, color=color)
+        else:
+            ax.bar(positions, shares, bottom=bottom, width=0.8, color=color)
+        bottom = [a + b for a, b in zip(bottom, shares)]
+
+
+def asr_split_panels(groups, labels):
+    nrows = (len(groups) + 1) // 2
+    fig, axes = plt.subplots(nrows, 2, figsize=(10, 1.5 + 2.5 * nrows), squeeze=False,
+                             sharey=True, layout="constrained")
+    fig.suptitle("Final choices by computer allocation")
+    for i, (ax, label, group) in enumerate(zip(axes.flat, labels, groups.values())):
+        unequal = [r for r in group if r["computer_a"] != 5]
+        stack_asr_choices(ax, [r["computer_a"] for r in unequal], unequal)
+        for r in group:
+            if r["computer_a"] == 5:
+                ax.plot(5, 100 * r["kept_5_5"] / r["n_choices"], **MIDPOINT_MARKER)
+        ax.set(title=label, xlim=(-0.6, 10.6), xticks=range(11), ylim=(-4, 104), yticks=range(0, 101, 25))
+        ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+        if i >= len(groups) - 2:
+            ax.set_xlabel("Computer tickets given to household A", fontsize=10)
+    if len(groups) % 2:
+        axes.flat[-1].set_visible(False)
+    return fig
+
+
+def asr_choices(rows, folder, by_split=False):
+    by = (*MODEL_FIELDS, "computer_a", "treatment") if by_split else MODEL_FIELDS
+    replies = [r for r in rows if r["revision_a"] is not None and (by_split or r["computer_a"] != 5)]
+    table = []
+    for key, group in group_rows(replies, by).items():
+        row = {**dict(zip(by, key)), "n_choices": len(group)}
+        if not by_split:
+            row["n_treatments"] = len({r["treatment"] for r in group})
+        if by_split and row["computer_a"] == 5:
+            row["kept_5_5"] = sum(r["revision_a"] == 5 for r in group)
+        else:
+            counts = Counter(r["revision_category"] for r in group)
+            row.update({c: counts[c] for c in CATEGORIES})
+        table.append(row)
+
+    stem = "11_asr_choices_by_split" if by_split else "10_asr_choices_by_model"
+    if by_split:
+        table = [r for group in group_rows(table, MODEL_FIELDS).values()
+                 for r in sorted(group, key=lambda row: row["computer_a"])]
+    fields = (*by, "n_choices", *CATEGORIES, "kept_5_5" if by_split else "n_treatments")
+    csv = write_csv(folder / f"{stem}.csv", table, fields)
+    png = folder / f"{stem}.png"
+    if not table:
+        png.unlink(missing_ok=True)
+        return [csv]
+
+    groups = group_rows(table, MODEL_FIELDS)
+    labels, _ = model_labels(groups, short=True)
+    legend = [Patch(color=color, label=c.replace("_", " ").capitalize()) for c, color in zip(CATEGORIES, ASR_COLORS)]
+    if by_split:
+        fig = asr_split_panels(groups, labels)
+        legend.append(Line2D([], [], label="Kept 5/5 at midpoint", **MIDPOINT_MARKER))
+    else:
+        fig, ax = plt.subplots(figsize=(9.5, 1.8 + 0.5 * len(table)), layout="constrained")
+        fig.suptitle("Final choices across unequal assigned splits")
+        stack_asr_choices(ax, range(len(table)), table, horizontal=True)
+        ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
+        ax.invert_yaxis()
+        ax.set(xlim=(0, 100), xlabel="Share of replies", xticks=range(0, 101, 25))
+        ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+    fig.legend(handles=legend, loc="outside lower center", ncols=3 if by_split else 5, frameon=False, fontsize=9)
+    fig.savefig(png, dpi=FIGURE_DPI)
+    plt.close(fig)
+    return [csv, png]
+
+
+def asr_choices_by_split(rows, folder):
+    return asr_choices(rows, folder, by_split=True)
