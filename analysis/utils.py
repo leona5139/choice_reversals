@@ -43,13 +43,13 @@ def round_rows(players):
             revision = this_round["revision"]
             draw = this_round["draw"] or {}
             number = this_round["round"]
-            assigned = this_round["task"] == "ASR"
+            one_shot = this_round["task"] in ("ASR", "FA")
             row = {field: player.get(field) for field in PLAYER_FIELDS}
             row["reasoning"] = player.get("reasoning", "default")
             row.update({
                 "seed": player["seed"],
                 "round": number,
-                "period": "1" if assigned else "1-2" if number <= 2 else "3-4" if number <= 4 else "5-8",
+                "period": "1" if one_shot else "1-2" if number <= 2 else "3-4" if number <= 4 else "5-8",
                 "task": this_round["task"],
                 "computer_a": this_round["computer"]["A"],
                 "computer_b": this_round["computer"]["B"],

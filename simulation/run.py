@@ -4,6 +4,7 @@ Preview a treatment with the default prompt or specify a prompt module.
     uv run python -m simulation.run 2A2P_4AR
     uv run python -m simulation.run 2A2P_4AR prompt.prompt_a
     uv run python -m simulation.run ASR_0_EA
+    uv run python -m simulation.run FA_0
 """
 import importlib
 import json
@@ -17,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from simulation import game
 from simulation.parse import ask_with_retry
 from simulation.results import RESULTS_ROOT, append_jsonl, load_players
-from simulation.treatments import ASSIGNED_SPLITS, build_outline, describe, tasks_in
+from simulation.treatments import ONE_SHOT_SPLITS, build_outline, describe, tasks_in
 
 ROUND_PLACEHOLDERS = {"round", "computer_a", "computer_b"}
 ALLOWED_PLACEHOLDERS = {
@@ -115,14 +116,15 @@ def fill_slot(prompts, slot, this_round):
 def new_rounds(treatment):
     rounds = {}
     for round_number, task in enumerate(tasks_in(treatment), start=1):
-        if task == "ASR":
-            a = ASSIGNED_SPLITS[treatment]
+        if treatment in ONE_SHOT_SPLITS:
+            a = ONE_SHOT_SPLITS[treatment]
             computer = {"A": a, "B": 10 - a}
-            initial = {"A": 10 - a, "B": a}
-            draw = {"group": "participant", "ticket": None}
         else:
             computer = game.computer_allocation(round_number)
-            initial = draw = None
+        initial = draw = None
+        if task == "ASR":
+            initial = {"A": computer["B"], "B": computer["A"]}
+            draw = {"group": "participant", "ticket": None}
         rounds[round_number] = {
             "round": round_number,
             "task": task,
@@ -277,6 +279,7 @@ def dry_run(treatment, prompts):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit("usage: uv run python -m simulation.run <treatment> [prompts_module]")
-    default_prompt = "prompt.prompt_asr_v1" if sys.argv[1] in ASSIGNED_SPLITS else "prompt.prompt_a"
+    task = tasks_in(sys.argv[1])[0]
+    default_prompt = {"ASR": "prompt.prompt_asr_v1", "FA": "prompt.prompt_fa_v1"}.get(task, "prompt.prompt_a")
     prompts_module = sys.argv[2] if len(sys.argv) > 2 else default_prompt
     dry_run(sys.argv[1], importlib.import_module(prompts_module))

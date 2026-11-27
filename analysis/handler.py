@@ -6,7 +6,7 @@ import subprocess
 
 from analysis import analyses
 from analysis.utils import round_rows, write_csv
-from simulation.treatments import ASSIGNED_SPLITS
+from simulation.treatments import ASSIGNED_SPLITS, FRESH_SPLITS
 
 ANALYSES = {
     # Count initial choices, skips, revision offers, and changes by model setting, treatment, and task.
@@ -38,6 +38,10 @@ ANALYSES = {
     12: (analyses.initial_choice_tvd_12_blocks, analyses.MAIN_TREATMENTS),
     # Report the same 5/5 and revision rates as ID 9 with mean TVD across twelve blocks.
     13: (analyses.comparison_tables_12_blocks, analyses.MAIN_TREATMENTS),
+    # Fresh allocations before the draw, pooled across the ten unequal computer splits.
+    14: (analyses.fa_choices, FRESH_SPLITS),
+    # Fresh allocations at each computer split, with a separate 5/5 rate at the midpoint.
+    15: (analyses.fa_choices_by_split, FRESH_SPLITS),
 }
 
 

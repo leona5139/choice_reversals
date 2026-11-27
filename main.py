@@ -1,7 +1,7 @@
 from llm import LLM
-from prompt import prompt_a, prompt_asr_v1
+from prompt import prompt_a, prompt_asr_v1, prompt_fa_v1
 from simulation.run import check_compatible, run_many
-from simulation.treatments import ASSIGNED_SPLITS, TREATMENTS
+from simulation.treatments import ASSIGNED_SPLITS, FRESH_SPLITS, TREATMENTS
 
 
 M2_MODELS = [
@@ -70,7 +70,8 @@ def assigned_split_test():
         LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
         LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
     ]
-    run_models("assigned_split_test", ASSIGNED_SPLITS, models, prompt_asr_v1, n=5)
+    for treatments, prompts in ((ASSIGNED_SPLITS, prompt_asr_v1), (FRESH_SPLITS, prompt_fa_v1)):
+        run_models("assigned_split_test", treatments, models, prompts, n=5)
 
 
 if __name__ == "__main__":
