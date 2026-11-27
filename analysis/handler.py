@@ -41,7 +41,7 @@ ANALYSES = {
 }
 
 
-def run_analysis(players, analysis_id, metadata=None, analysis_ids=None):
+def run_analysis(players, metadata, analysis_ids):
     if not players:
         raise ValueError("no players selected; run a simulation or check the selection")
     selected_ids = list(analysis_ids or ANALYSES)
@@ -51,7 +51,7 @@ def run_analysis(players, analysis_id, metadata=None, analysis_ids=None):
     rows = round_rows(players)
     if not rows:
         raise ValueError("selected players have no saved rounds")
-    folder = Path("output") / "analysis" / analysis_id
+    folder = Path("output") / "analysis" / metadata["analysis_name"]
     folder.mkdir(parents=True, exist_ok=True)
     files = [write_csv(folder / "decisions.csv", rows)]
     for number in selected_ids:
@@ -66,8 +66,7 @@ def run_analysis(players, analysis_id, metadata=None, analysis_ids=None):
     except (OSError, subprocess.CalledProcessError):
         commit = None
     details = {
-        **(metadata or {}),
-        "analysis_id": analysis_id,
+        **metadata,
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "analysis_ids": selected_ids,
         "player_count": len(players),

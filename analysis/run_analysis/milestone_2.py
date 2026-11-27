@@ -1,7 +1,5 @@
 """Run with: uv run python -m analysis.run_analysis.milestone_2"""
 
-from pathlib import Path
-
 from analysis.analyses import MAIN_TREATMENTS
 from analysis.handler import run_analysis
 from simulation.results import load_players
@@ -23,6 +21,8 @@ ANALYSIS_IDS = [
 ]
 
 METADATA = {
+    "analysis_name": "milestone_2",
+    "run_name": RUN_NAME,
     "title": "Milestone 2 analysis",
     "selection": f"All rounds from {RUN_NAME} for {', '.join(MAIN_TREATMENTS)}",
     "notes": "",
@@ -30,13 +30,13 @@ METADATA = {
 
 
 def main():
-    ## Load and filter players here.
-    players = [p for p in load_players(RUN_NAME) if p.get("treatment") in MAIN_TREATMENTS]
-    # Older saved players did not include run_name.
-    players = [{**p, "run_name": p.get("run_name", RUN_NAME)} for p in players]
+    players = [
+        p for p in load_players(RUN_NAME)
+        if p["run_name"] == RUN_NAME and p.get("treatment") in MAIN_TREATMENTS
+    ]
     if not players:
-        raise SystemExit(f"No players from the four main treatments in output/results/{RUN_NAME}/players.jsonl.")
-    run_analysis(players, Path(__file__).stem, METADATA, ANALYSIS_IDS)
+        raise SystemExit(f"No matching players in {RUN_NAME}.")
+    run_analysis(players, METADATA, ANALYSIS_IDS)
 
 
 if __name__ == "__main__":

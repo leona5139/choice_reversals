@@ -1,15 +1,20 @@
 # Analysis
 
-Set `ANALYSIS_IDS` in the run script to choose which analyses to run.
-For example, `[1, 3]` selects Figures 1 and 3. An empty list selects all available IDs.
+Choose players in the run script and call `run_analysis` once per output folder. This produces Figures 1 and 3 for Luna across two runs.
+
+```python
+players = load_players("pilot_1") + load_players("milestone_2")
+luna = [p for p in players if p["model"] == "openai/gpt-6-luna"]
+run_analysis(luna, {"analysis_name": "luna_main"}, [1, 3])
+```
+
+`analysis_name` sets the folder under `output/analysis/`. An empty list of IDs runs all available analyses.
 
 From the repository folder:
 
 ```sh
 uv run python -m analysis.run_analysis.pilot_1
 ```
-
-Each run writes its outputs to `output/analysis/<run script name>/`.
 
 - `metadata.json`: notes, timestamp, selected players, and files updated this run.
 - `decisions.csv`: every player's rounds, allocations, and choice categories.
@@ -25,7 +30,7 @@ Each run writes its outputs to `output/analysis/<run script name>/`.
 - `10_asr_choices_by_model` pools replies from the ten unequal assigned splits into one bar per model setting. The assigned split is always ex ante equalizing, so keeping it appears as "Ex ante equalizing (kept)".
 - `11_asr_choices_by_split` shows the same shares at each computer allocation. At 5/5, the diamond shows the share that kept 5/5. Both figures save the underlying counts as CSV.
 
-`uv run python -m analysis.run_analysis.final_test` combines `milestone_2` and `assigned_split_test`, using the six-block TVD and report table.
+`uv run python -m analysis.run_analysis.final_test` writes two folders. `final_test_main` uses the four Milestone 2 treatments (IDs 0–9). `final_test_assigned_split` uses the assigned-split treatments (IDs 10–11).
 
 Outputs 04–13 group by model, temperature, reasoning, prompt version, and run. The CSVs keep the prompt version. Charts and tables label it only when the models use more than one version.
 
