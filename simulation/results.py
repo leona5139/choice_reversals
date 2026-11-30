@@ -26,7 +26,8 @@ def load_players(run_name):
     if not os.path.exists(path):
         return []
     with open(path) as f:
-        return [json.loads(line) for line in f]
+        # Earlier records inherit the run name from their folder.
+        return [{"run_name": run_name, **json.loads(line)} for line in f]
 
 
 def is_ex_ante_equalizing(this_round):

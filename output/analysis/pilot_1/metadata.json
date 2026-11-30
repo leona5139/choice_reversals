@@ -1,9 +1,10 @@
 {
+  "analysis_name": "pilot_1",
+  "run_name": "pilot_1",
   "title": "Pilot 1 analysis",
   "selection": "All rounds from pilot_1 for 2A2P_4AR, 2P2A_4AR, 4A_4AR, 4P_4AR",
   "notes": "The original 60 players were collected under the run name test and retain their recorded seeds.",
-  "analysis_id": "pilot_1",
-  "timestamp": "2026-11-18T21:28:07.731355+00:00",
+  "timestamp": "2026-11-25T20:36:26.200562+00:00",
   "analysis_ids": [
     0,
     1,
@@ -96,7 +97,7 @@
     "2P2A_4AR|openai/gpt-6-luna|t=1|prompt_a|1",
     "2P2A_4AR|openai/gpt-6-luna|t=1|prompt_a|4"
   ],
-  "git_commit": "70a22787a335ba1203b8c21ab6e70959fad4bbd6",
+  "git_commit": "4281346ced1e1ba83671490c68b099b6626fd3c8",
   "files": [
     "decisions.csv",
     "00_overview.csv",

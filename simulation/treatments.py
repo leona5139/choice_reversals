@@ -10,7 +10,7 @@ from pathlib import Path
 SHOW_OUTCOMES = True
 
 
-def tasks_in(treatment):
+def _sequence_tasks(treatment):
     """"2A2P_4AR" -> ["A", "A", "P", "P", "AR", "AR", "AR", "AR"]"""
     tasks = []
     for count, task in re.findall(r"(\d+)(AR|A|P)", treatment):
@@ -22,23 +22,37 @@ def tasks_in(treatment):
 
 
 def load_instances():
-    """Read the four main conditions and the Table 3 computer allocations."""
+    """Read the main lottery conditions and one-question treatments."""
     path = Path(__file__).with_name("instances.json")
     with path.open(encoding="utf-8") as stream:
         data = json.load(stream)
     names = data["treatments"]
     tickets = data["computer_tickets_to_a"]
+    splits = data["assigned_split_computer_tickets_to_a"]
+    fresh = data["fresh_splits"]
     if len(tickets) != 8 or any(type(n) is not int or not 0 <= n <= 10 for n in tickets):
         raise ValueError(f"{path}: expected eight integer allocations of 0 to 10 tickets")
     if not names or len(names) != len(set(names)):
         raise ValueError(f"{path}: treatment names must be present and unique")
     for name in names:
-        if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(tasks_in(name)) != len(tickets):
+        if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(_sequence_tasks(name)) != len(tickets):
             raise ValueError(f"{path}: invalid eight-round treatment {name!r}")
-    return names, tickets
+    for label, values in (("assigned", splits), ("fresh", fresh)):
+        if any(type(n) is not int or not 0 <= n <= 10 for n in values) or len(values) != len(set(values)):
+            raise ValueError(f"{path}: {label} splits must be unique integers from 0 to 10")
+    return names, tickets, {f"ASR_{n}_EA": n for n in splits}, {f"FA_{n}": n for n in fresh}
 
 
-TREATMENTS, COMPUTER_TICKETS_TO_A = load_instances()
+TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS, FRESH_SPLITS = load_instances()
+ONE_SHOT_SPLITS = ASSIGNED_SPLITS | FRESH_SPLITS
+
+
+def tasks_in(treatment):
+    if treatment in ASSIGNED_SPLITS:
+        return ["ASR"]
+    if treatment in FRESH_SPLITS:
+        return ["FA"]
+    return _sequence_tasks(treatment)
 
 
 def step(kind, round_number=None, slot=None, only_if_winner=None):
@@ -87,6 +101,10 @@ def surprise_revision_rounds(round_numbers):
 
 
 def build_outline(treatment):
+    if treatment in ASSIGNED_SPLITS:
+        return [step("ask", 1, "REVISION")]
+    if treatment in FRESH_SPLITS:
+        return [step("ask", 1, "ALLOCATION")]
     tasks = tasks_in(treatment)
     revision_rounds = [round_number for round_number, task in enumerate(tasks, start=1) if task == "AR"]
     outline = [step("message", slot="INSTRUCTIONS")]

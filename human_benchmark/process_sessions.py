@@ -18,7 +18,7 @@ TREATMENTS = {"EA": "4A_4AR", "EP": "4P_4AR", "EAEP": "2A2P_4AR", "EPEA": "2P2A_
 
 def load_human_players():
     with PLAYERS.open(encoding="utf-8") as file:
-        return [json.loads(line) for line in file]
+        return [{"run_name": RUN_NAME, **json.loads(line)} for line in file]
 
 
 def allocation(value):

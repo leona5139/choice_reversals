@@ -1,7 +1,5 @@
 """Run with: uv run python -m analysis.run_analysis.milestone_2"""
 
-from pathlib import Path
-
 from analysis.analyses import MAIN_TREATMENTS
 from analysis.handler import run_analysis
 from simulation.results import load_players
@@ -14,13 +12,17 @@ ANALYSIS_IDS = [
     3,  # Figure 3. Initial choices, eligible final choices, and changes across treatments, rounds 5–8
     4,  # Figure 1 by model setting, prompt version, and run
     5,  # Figure 3 by model setting, prompt version, and run
-    6,  # Initial-choice TVD against humans, with 12-block and 6-block heatmaps
+    6,  # Six-block initial-choice TVD
     7,  # Initial 5/5 counts in 4A and 4P, rounds 1–4
     8,  # Combined 5/5 figure and revision rates by treatment
-    9,  # Six- and twelve-block report tables (CSV and TeX)
+    9,  # Six-block report table (CSV and TeX)
+    12,  # Twelve-block initial-choice TVD
+    13,  # Twelve-block report table (CSV and TeX)
 ]
 
 METADATA = {
+    "analysis_name": "milestone_2",
+    "run_name": RUN_NAME,
     "title": "Milestone 2 analysis",
     "selection": f"All rounds from {RUN_NAME} for {', '.join(MAIN_TREATMENTS)}",
     "notes": "",
@@ -28,13 +30,13 @@ METADATA = {
 
 
 def main():
-    ## Load and filter players here.
-    players = [p for p in load_players(RUN_NAME) if p.get("treatment") in MAIN_TREATMENTS]
-    # Older saved players did not include run_name.
-    players = [{**p, "run_name": p.get("run_name", RUN_NAME)} for p in players]
+    players = [
+        p for p in load_players(RUN_NAME)
+        if p["run_name"] == RUN_NAME and p.get("treatment") in MAIN_TREATMENTS
+    ]
     if not players:
-        raise SystemExit(f"No players from the four main treatments in output/results/{RUN_NAME}/players.jsonl.")
-    run_analysis(players, Path(__file__).stem, METADATA, ANALYSIS_IDS)
+        raise SystemExit(f"No matching players in {RUN_NAME}.")
+    run_analysis(players, METADATA, ANALYSIS_IDS)
 
 
 if __name__ == "__main__":

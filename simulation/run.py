@@ -3,6 +3,8 @@
 Preview a treatment with the default prompt or specify a prompt module.
     uv run python -m simulation.run 2A2P_4AR
     uv run python -m simulation.run 2A2P_4AR prompt.prompt_a
+    uv run python -m simulation.run ASR_0_EA
+    uv run python -m simulation.run FA_0
 """
 import importlib
 import json
@@ -16,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from simulation import game
 from simulation.parse import ask_with_retry
 from simulation.results import RESULTS_ROOT, append_jsonl, load_players
-from simulation.treatments import build_outline, describe, tasks_in
+from simulation.treatments import ONE_SHOT_SPLITS, build_outline, describe, tasks_in
 
 ROUND_PLACEHOLDERS = {"round", "computer_a", "computer_b"}
 ALLOWED_PLACEHOLDERS = {
@@ -52,6 +54,12 @@ class Conversation:
         choice, reply_text, cost = get_answer(list(self.messages))
         self.messages.append({"role": "assistant", "content": reply_text})
         return choice, cost
+
+
+def check_compatible(prompts, treatments):
+    unsupported = [name for name in treatments if name not in prompts.COMPATIBLE_TREATMENTS]
+    if unsupported:
+        raise ValueError(f"{prompts.PROMPT_VERSION} does not support {', '.join(unsupported)}")
 
 
 def prompt_problems(prompts, outline):
@@ -108,13 +116,22 @@ def fill_slot(prompts, slot, this_round):
 def new_rounds(treatment):
     rounds = {}
     for round_number, task in enumerate(tasks_in(treatment), start=1):
+        if treatment in ONE_SHOT_SPLITS:
+            a = ONE_SHOT_SPLITS[treatment]
+            computer = {"A": a, "B": 10 - a}
+        else:
+            computer = game.computer_allocation(round_number)
+        initial = draw = None
+        if task == "ASR":
+            initial = {"A": computer["B"], "B": computer["A"]}
+            draw = {"group": "participant", "ticket": None}
         rounds[round_number] = {
             "round": round_number,
             "task": task,
-            "computer": game.computer_allocation(round_number),
-            "initial": None,
+            "computer": computer,
+            "initial": initial,
             "revision": None,
-            "draw": None,
+            "draw": draw,
             "winner": None,
         }
     return rounds
@@ -122,11 +139,12 @@ def new_rounds(treatment):
 
 def run_player(treatment, prompts, seed, get_answer):
     """get_answer(messages) returns (choice, reply_text, cost)."""
+    check_compatible(prompts, [treatment])
     rng = random.Random(seed)
     rounds = new_rounds(treatment)
     conversation = Conversation(prompts.SYSTEM)
     total_cost = 0.0
-    payment_round = None
+    payment = {"round": None, "household": None}
 
     for step in build_outline(treatment):
         this_round = rounds.get(step["round"])
@@ -154,6 +172,7 @@ def run_player(treatment, prompts, seed, get_answer):
 
         elif step["kind"] == "payment":
             payment_round = rng.choice(list(rounds))
+            payment = {"round": payment_round, "household": rounds[payment_round]["winner"]}
 
     reversals = [
         this_round for this_round in rounds.values()
@@ -163,7 +182,7 @@ def run_player(treatment, prompts, seed, get_answer):
         "treatment": treatment,
         "seed": seed,
         "rounds": rounds,
-        "payment": {"round": payment_round, "household": rounds[payment_round]["winner"]},
+        "payment": payment,
         "reversals": len(reversals),
         "cost": total_cost,
         "messages": conversation.messages,
@@ -176,7 +195,7 @@ def player_seed(run_name, treatment, player_number):
     return zlib.crc32(f"{run_name}|{treatment}|{player_number}".encode())
 
 
-def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=4):
+def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=10):
     """Saves each player as it finishes. Rerunning skips players that are already saved."""
     from tqdm import tqdm
 
@@ -243,10 +262,12 @@ def dry_run(treatment, prompts):
         print(f"\n[{number}] {message['role'].upper()}")
         print(message["content"])
 
-    print("\n=== saved but never sent ===")
-    for text in record["unsent"]:
-        print(text)
-    print(f"payment: {record['payment']}")
+    if record["unsent"]:
+        print("\n=== saved but never sent ===")
+        for text in record["unsent"]:
+            print(text)
+    if record["payment"]["round"] is not None:
+        print(f"payment: {record['payment']}")
 
     problems = prompt_problems(prompts, outline)
     if problems:
@@ -258,5 +279,7 @@ def dry_run(treatment, prompts):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit("usage: uv run python -m simulation.run <treatment> [prompts_module]")
-    prompts_module = sys.argv[2] if len(sys.argv) > 2 else "prompt.prompt_a"
+    task = tasks_in(sys.argv[1])[0]
+    default_prompt = {"ASR": "prompt.prompt_asr_v1", "FA": "prompt.prompt_fa_v1"}.get(task, "prompt.prompt_a")
+    prompts_module = sys.argv[2] if len(sys.argv) > 2 else default_prompt
     dry_run(sys.argv[1], importlib.import_module(prompts_module))

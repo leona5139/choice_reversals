@@ -9,7 +9,10 @@ Placeholders like {round} are filled in at run time. Each slot lists the ones it
     {ticket}, {household}                 the winning ticket (1-20) and household ("A" or "B")
 """
 
+from simulation.treatments import TREATMENTS
+
 PROMPT_VERSION = __name__.rsplit(".", 1)[-1]
+COMPATIBLE_TREATMENTS = TREATMENTS
 
 # Optional; leave empty for no system message.
 # Adjacent strings join into one line, so end each piece with a space.

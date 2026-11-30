@@ -1,9 +1,10 @@
 {
+  "analysis_name": "human_replication",
+  "run_name": "human_replication",
   "selection": "Completed responses in the four main lottery treatments",
   "source": "human_benchmark/raw/code and data files/data/de-identified",
   "player_data": "human_benchmark/processed/players.jsonl",
-  "analysis_id": "human_replication",
-  "timestamp": "2026-11-18T05:43:11.580118+00:00",
+  "timestamp": "2026-11-25T20:36:24.873887+00:00",
   "analysis_ids": [
     1,
     2,
@@ -252,7 +253,7 @@
     "R_3JA4zMWsWACCHqd",
     "R_0JpeXPM6PoV3LWR"
   ],
-  "git_commit": "fb58e3704fa40ab24984c02b7d8c8d71ebeb4be8",
+  "git_commit": "4281346ced1e1ba83671490c68b099b6626fd3c8",
   "files": [
     "decisions.csv",
     "01_fig1_choices.csv",
