@@ -479,8 +479,11 @@ def comparison_tables_12_blocks(rows, folder):
 # 10, 11, 14, 15 — Assigned-split revisions and fresh allocations
 
 SPLIT_COLORS = ("#75899b", "#abb79e", "#dcd0b4", "#b18477", "#766774")
-SPLIT_LABELS = ("Overcompensating", "Ex ante equalizing", "Mixed", "Ex post equalizing", "Reinforcing")
+SPLIT_LABELS = ("Overcompensating", "Ex Ante Equalizing", "Mixed", "Ex Post Equalizing", "Reinforcing")
 MIDPOINT_MARKER = dict(marker="D", markerfacecolor="white", color="0.15", linestyle="none")
+ASR_HEADING = ("Baseline choice – LLM revision",
+               "Given the computer’s allocation and an assigned ex ante equalizing split")
+FA_HEADING = ("Baseline choice – LLM allocation", "Given the computer’s split before the draw")
 
 
 def category_counts(rows, answer):
@@ -499,11 +502,20 @@ def stack_choices(ax, positions, records, horizontal=False):
         bottom = [a + b for a, b in zip(bottom, shares)]
 
 
-def split_panels(groups, labels, title, midpoint_field):
+def split_figure(size, heading):
+    title, subtitle = heading
+    fig = plt.figure(figsize=size, layout="constrained")
+    fig.suptitle(title, fontsize=15, fontweight="bold")
+    body = fig.subfigures()
+    body.suptitle(subtitle, fontsize=11, color="0.25")
+    return fig, body
+
+
+def split_panels(groups, labels, heading, midpoint_field):
     nrows = (len(groups) + 1) // 2
-    fig, axes = plt.subplots(nrows, 2, figsize=(10, 1.5 + 2.5 * nrows), squeeze=False,
-                             sharey=True, layout="constrained")
-    fig.suptitle(title)
+    fig, body = split_figure((10, 2 + 2.65 * nrows), heading)
+    axes = body.subplots(nrows, 2, squeeze=False, sharey=True,
+                         gridspec_kw={"wspace": 0.09, "hspace": 0.13})
     for i, (ax, label, group) in enumerate(zip(axes.flat, labels, groups.values())):
         unequal = [r for r in group if r["computer_a"] != 5]
         stack_choices(ax, [r["computer_a"] for r in unequal], unequal)
@@ -528,7 +540,7 @@ def save_split_figure(fig, png, extra_handles=(), ncols=5):
     return png
 
 
-def choices_by_model(rows, folder, answer, stem, title):
+def choices_by_model(rows, folder, answer, stem, heading):
     choices = [r for r in rows if r[f"{answer}_category"] is not None]
     groups = group_rows(choices, MODEL_FIELDS)
     table = [{**dict(zip(MODEL_FIELDS, setup)), "n_choices": len(group), **category_counts(group, answer),
@@ -537,8 +549,8 @@ def choices_by_model(rows, folder, answer, stem, title):
     csv = write_csv(folder / f"{stem}.csv", table,
                     (*MODEL_FIELDS, "n_choices", *CATEGORIES, "n_treatments"))
     labels, _ = model_labels(groups, short=True)
-    fig, ax = plt.subplots(figsize=(9.5, 1.8 + 0.5 * len(table)), layout="constrained")
-    fig.suptitle(title)
+    fig, body = split_figure((9.5, 2 + 0.55 * len(table)), heading)
+    ax = body.subplots()
     stack_choices(ax, range(len(table)), table, horizontal=True)
     ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
     ax.invert_yaxis()
@@ -547,7 +559,7 @@ def choices_by_model(rows, folder, answer, stem, title):
     return [csv, save_split_figure(fig, folder / f"{stem}.png")]
 
 
-def choices_by_split(rows, folder, answer, stem, title):
+def choices_by_split(rows, folder, answer, stem, heading):
     midpoint_field = "kept_5_5" if answer == "revision" else "chose_5_5"
     panels = {}
     for setup, group in group_rows(rows, MODEL_FIELDS).items():
@@ -565,25 +577,21 @@ def choices_by_split(rows, folder, answer, stem, title):
                     (*MODEL_FIELDS, "computer_a", "n_choices", *CATEGORIES, midpoint_field))
     labels, _ = model_labels(panels, short=True)
     midpoint = Line2D([], [], label="Chose 5/5 at midpoint", **MIDPOINT_MARKER)
-    fig = split_panels(panels, labels, title, midpoint_field)
+    fig = split_panels(panels, labels, heading, midpoint_field)
     return [csv, save_split_figure(fig, folder / f"{stem}.png", [midpoint], 3)]
 
 
 def asr_choices(rows, folder):
-    return choices_by_model(rows, folder, "revision", "10_asr_choices_by_model",
-                            "Assigned-split choices after the reveal")
+    return choices_by_model(rows, folder, "revision", "10_asr_choices_by_model", ASR_HEADING)
 
 
 def asr_choices_by_split(rows, folder):
-    return choices_by_split(rows, folder, "revision", "11_asr_choices_by_split",
-                            "Assigned-split choices by computer allocation")
+    return choices_by_split(rows, folder, "revision", "11_asr_choices_by_split", ASR_HEADING)
 
 
 def fa_choices(rows, folder):
-    return choices_by_model(rows, folder, "initial", "14_fa_choices_by_model",
-                            "Fresh allocations before the draw")
+    return choices_by_model(rows, folder, "initial", "14_fa_choices_by_model", FA_HEADING)
 
 
 def fa_choices_by_split(rows, folder):
-    return choices_by_split(rows, folder, "initial", "15_fa_choices_by_split",
-                            "Fresh allocations by computer allocation")
+    return choices_by_split(rows, folder, "initial", "15_fa_choices_by_split", FA_HEADING)

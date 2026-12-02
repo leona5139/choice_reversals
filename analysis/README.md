@@ -30,7 +30,7 @@ uv run python -m analysis.run_analysis.pilot_1
 - IDs 10 (assigned-split revisions) and 14 (fresh allocations) pool replies across the ten unequal computer splits, with one bar per model setting. For assigned splits, an ex ante equalizing reply keeps the given allocation.
 - IDs 11 and 15 show choices at each computer split. When the computer splits 5/5, the diamond shows the share of players who also chose 5/5. Each chart includes a CSV of its counts.
 
-`uv run python -m analysis.run_analysis.final_test` writes `final_test_main` for the four Milestone 2 treatments (IDs 0–9) and `final_test_allocations` for both one-question treatments in `assigned_split_test` (IDs 10, 11, 14, 15).
+`uv run python -m analysis.run_analysis.example` writes `final_test_main` for the four Milestone 2 treatments (IDs 0–9) and `final_test_allocations` for both one-question treatments in `assigned_split_test` (IDs 10, 11, 14, 15). [Example run script](run_analysis/example.py)
 
 Outputs 04–15 group by model, temperature, reasoning, prompt version, and run. The CSVs keep the prompt version. Charts and tables label it only when the models use more than one version.
 

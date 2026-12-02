@@ -1,7 +1,7 @@
 {
   "analysis_name": "final_test_allocations",
   "run_name": "assigned_split_test",
-  "timestamp": "2026-11-27T18:46:24.943320+00:00",
+  "timestamp": "2026-12-02T21:29:24.302346+00:00",
   "analysis_ids": [
     10,
     11,
@@ -672,7 +672,7 @@
     "FA_10|openai/gpt-6-luna|t=1|r=medium|prompt_fa_v1|0",
     "FA_10|openai/gpt-6-luna|t=1|r=medium|prompt_fa_v1|3"
   ],
-  "git_commit": "b88385b338a9c873bef9b305055b2e141baa0bbc",
+  "git_commit": "bf2266b0adae17e3b275770f819dbc8343edf515",
   "files": [
     "decisions.csv",
     "10_asr_choices_by_model.csv",

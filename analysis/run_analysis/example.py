@@ -1,4 +1,4 @@
-"""Run with: uv run python -m analysis.run_analysis.final_test"""
+"""Run with: uv run python -m analysis.run_analysis.example"""
 
 from analysis.analyses import MAIN_TREATMENTS
 from analysis.handler import run_analysis

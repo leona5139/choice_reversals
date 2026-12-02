@@ -9,8 +9,8 @@ uv sync
 Add your API key to `.env` (see `.env.example`). Set models and player counts in `main.py`.
 
 ```sh
-uv run python main.py                               # both runs; comment one out in main.py to skip it
-uv run python -m analysis.run_analysis.final_test   # analyze both runs
+uv run python main.py                           # both runs; comment one out in main.py to skip it
+uv run python -m analysis.run_analysis.example  # analyze both runs
 ```
 
 Each run skips its saved players. Preview a treatment offline with `uv run python -m simulation.run FA_0`.
