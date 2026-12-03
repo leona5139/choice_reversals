@@ -5,7 +5,6 @@ anthropic/claude-haiku-5.5,1,off,prompt_a,milestone_2,4A · ex ante,80,80,100.0,
 deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,milestone_2,4A · ex ante,80,0,0.0,4P · ex post,40,23,57.5,57.5
 deepseek/deepseek-v4.1-flash-1017,1,off,prompt_a,milestone_2,4A · ex ante,80,38,47.5,4P · ex post,40,22,55.0,7.5
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,4A · ex ante,80,0,0.0,4P · ex post,40,40,100.0,100.0
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,4A · ex ante,40,0,0.0,4P · ex post,20,0,0.0,0.0
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,4A · ex ante,80,0,0.0,4P · ex post,40,0,0.0,0.0
 google/gemma-4-31b-it,1,on,prompt_a,milestone_2,4A · ex ante,80,0,0.0,4P · ex post,40,20,50.0,50.0
 openai/gpt-6-luna,1,medium,prompt_a,milestone_2,4A · ex ante,80,4,5.0,4P · ex post,40,13,32.5,27.5

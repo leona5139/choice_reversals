@@ -29,12 +29,6 @@ google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,2A2P_4AR,5-8,80,192,0.3229
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,2P2A_4AR,5-8,80,192,0.41666666666666663,0,80,0,0,0,10,112,31,17,22
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,4A_4AR,5-8,80,284,0.33098591549295775,0,80,0,0,0,12,190,25,15,42
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,4P_4AR,5-8,80,288,0.22569444444444442,0,80,0,0,0,8,223,19,17,21
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,4A_4AR,1-4,40,284,0.36267605633802813,0,40,0,0,0,11,181,35,23,34
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,4P_4AR,1-4,20,144,0.6513888888888888,1,19,0,0,0,8,43,19,62,12
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,2A2P_4AR,5-8,40,192,0.32291666666666663,0,40,0,0,0,11,130,17,14,20
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,2P2A_4AR,5-8,40,192,0.41666666666666663,0,40,0,0,0,10,112,31,17,22
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,4A_4AR,5-8,40,284,0.33098591549295775,0,40,0,0,0,12,190,25,15,42
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,4P_4AR,5-8,40,288,0.22569444444444442,0,40,0,0,0,8,223,19,17,21
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,4A_4AR,1-4,80,284,0.36267605633802813,0,80,0,0,0,11,181,35,23,34
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,4P_4AR,1-4,40,144,0.7013888888888888,0,40,0,0,0,8,43,19,62,12
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,2A2P_4AR,5-8,80,192,0.32291666666666663,0,80,0,0,0,11,130,17,14,20

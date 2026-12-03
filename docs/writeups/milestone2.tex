@@ -36,12 +36,12 @@ Ishan Shivansh Bangroo\quad Zhi-Hong Jian\quad Tara Liu\quad Leona Pierce\footno
 \titleline{Appendix A. Experiment and API setup}
 \head{Design.} Rounds 1--4 were four A, four P, two A then two P, or two P then two A. In A the player allocated before learning which set held the winning ticket. In P a player made a choice only if their own set won. In rounds 5--8, all four allocations preceded the first reveal. Each player then had two opportunities to keep or change an allocation. Each conversation kept its own history. The computer gave household A 7, 2, 10, 1, 8, 3, 9 and 0 tickets in successive rounds. The code balanced wins within four-round blocks and seeded draws by run, condition and player number, sharing draws across model settings. The human sessions show the same balance for all 239 people.
 
-\head{Interface.} We called \url{https://openrouter.ai/api/v1/chat/completions}. The OpenRouter client reads \texttt{OPENROUTER\_API\_KEY} from the environment or local \texttt{.env} and sends it as a bearer credential. Requests supplied the model identifier, conversation messages and temperature 1.0. For reasoning, on/off supplied an enabled flag, medium/high supplied an effort level, and default omitted the override. These are requested settings. The saved histories do not establish which internal computation a provider used.
+\head{Interface.} We called \url{https://openrouter.ai/api/v1/chat/completions}. The OpenRouter client reads \texttt{OPENROUTER\_API\_KEY} from the environment or local \texttt{.env} and sends it as a bearer credential. Requests supplied the model identifier, conversation messages and temperature 1.0. For reasoning, on/off supplied an enabled flag and medium/high supplied an effort level. These are requested settings. The saved histories do not establish which internal computation a provider used.
 
 {\centering\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.08}
 \input{\reporoot/docs/assets/milestone2_model_settings.tex}\par}
 
-\head{Records and checks.} Each main setting has 20 conversations per condition. Another 40 Gemma conversations used the default reasoning setting (10 per condition). Appendices B and C identify that earlier sample as Gemma default. The parser reads the last JSON object and accepts two whole, nonnegative counts summing to ten. The runner allows up to four attempts per question. Of the 8,246 accepted replies across all 920 records, 1,758 contained text outside the requested standalone object. All saved replies parsed to the recorded allocations. The full request-attempt log is unavailable.
+\head{Records and checks.} Each setting has 20 conversations per condition. The parser reads the last JSON object and accepts two whole, nonnegative counts summing to ten. The runner allows up to four attempts per question. Of the 7,887 accepted replies across 880 records, 1,502 contained text outside the requested JSON object. All saved replies parsed to the recorded allocations. The full request-attempt log is unavailable.
 
 \head{Human data.} We used ten de-identified sessions in the journal's replication archive. The four conditions contained 71, 72, 48 and 48 people respectively, in the order listed above. The survey recorded tickets for B, so we subtracted each observed count from ten to obtain tickets for A. Skipped P rounds had no participant allocation. We classified decisions as overcompensating, ex ante equalizing, mixed, 5/5 or reinforcing, relative to the computer's split. The session files also keep the page text. After a participant win in rounds 5--8, the revision page stated each household's chance of winning out of ten.
 
@@ -64,7 +64,7 @@ We use TVD because the paper reports choices as shares of five categories. TVD s
 \newpage
 {\small IST 597-005\quad Group 4\quad Milestone 2}\par
 \titleline{Appendix C. Twelve-block comparison}
-Here the mean TVD gives equal weight to rounds 1--2, 3--4 and 5--8 in each of the four treatments. Qwen at medium reasoning has the lowest mean (0.336). The 5/5 and revision columns use the same decisions as the main table. The final row shows the earlier Gemma-default sample.
+Here the mean TVD gives equal weight to rounds 1--2, 3--4 and 5--8 in each of the four treatments. Qwen at medium reasoning has the lowest mean (0.336). The 5/5 and revision columns use the same decisions as the main table.
 
 {\centering\small\setlength{\tabcolsep}{5.25pt}\renewcommand{\arraystretch}{1.03}
 \input{\analysispath/13_summary_12_blocks.tex}\par}

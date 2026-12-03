@@ -49,16 +49,6 @@ openrouter,google/gemini-3.8-flash,1,medium,prompt_a,4A_4AR,A,20,80,80,0,0,0,0,0
 openrouter,google/gemini-3.8-flash,1,medium,prompt_a,4A_4AR,AR,20,80,80,0,40,20,20,0,80,0,0,0
 openrouter,google/gemini-3.8-flash,1,medium,prompt_a,4P_4AR,AR,20,80,80,0,40,40,40,0,80,0,0,0
 openrouter,google/gemini-3.8-flash,1,medium,prompt_a,4P_4AR,P,20,80,40,40,0,0,0,0,0,0,40,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2A2P_4AR,A,10,20,20,0,0,0,0,0,20,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2A2P_4AR,AR,10,40,40,0,20,4,4,0,40,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2A2P_4AR,P,10,20,11,9,0,0,0,0,11,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2P2A_4AR,A,10,20,20,0,0,0,0,0,20,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2P2A_4AR,AR,10,40,40,0,20,0,0,0,40,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,2P2A_4AR,P,10,20,8,12,0,0,0,0,8,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,4A_4AR,A,10,40,40,0,0,0,0,0,40,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,4A_4AR,AR,10,40,40,0,20,4,4,0,40,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,4P_4AR,AR,10,40,40,0,20,0,0,0,40,0,0,0
-openrouter,google/gemma-4-31b-it,1,default,prompt_a,4P_4AR,P,10,40,20,20,0,0,0,1,19,0,0,0
 openrouter,google/gemma-4-31b-it,1,off,prompt_a,2A2P_4AR,A,20,40,40,0,0,0,0,0,40,0,0,0
 openrouter,google/gemma-4-31b-it,1,off,prompt_a,2A2P_4AR,AR,20,80,80,0,40,0,0,0,80,0,0,0
 openrouter,google/gemma-4-31b-it,1,off,prompt_a,2A2P_4AR,P,20,40,19,21,0,0,0,0,19,0,0,0

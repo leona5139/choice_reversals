@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_HALF_UP
 from math import isnan, nan
+from textwrap import fill
 
 import matplotlib
 
@@ -186,6 +187,13 @@ def save_model_page(png, models, field, panels, title, levels, legend_title):
     plt.close(fig)
 
 
+def remove_stale_parts(png, pages=()):
+    prefix = f"{png.stem}_part_"
+    for old in png.parent.glob(f"{prefix}*.png"):
+        if old.stem.removeprefix(prefix).isdecimal() and old not in pages:
+            old.unlink()
+
+
 def save_model_figures(png, table, by, field, panels, title, per_page, legend_title="Consistency"):
     groups = group_rows(table, by)
     labels, shared_settings = model_labels(groups, short=True)
@@ -201,10 +209,7 @@ def save_model_figures(png, table, by, field, panels, title, per_page, legend_ti
             pages[png.with_stem(f"{prefix}{part}")] = models[start:start + per_page]
     for path, page in pages.items():
         save_model_page(path, page, field, panels, title, levels, legend_title)
-    # A smaller rerun must not leave old pages for the report to pick up.
-    for old in png.parent.glob(f"{prefix}*.png"):
-        if old.stem.removeprefix(prefix).isdecimal() and old not in pages:
-            old.unlink()
+    remove_stale_parts(png, pages)
     return list(pages)
 
 
@@ -555,23 +560,27 @@ def split_figure(size, heading):
     return fig, body
 
 
-def split_panels(groups, labels, heading, midpoint_field, categories):
-    nrows = (len(groups) + 1) // 2
-    fig, body = split_figure((10, 2 + 2.65 * nrows), heading)
-    axes = body.subplots(nrows, 2, squeeze=False, sharey=True,
-                         gridspec_kw={"wspace": 0.09, "hspace": 0.13})
-    for i, (ax, label, group) in enumerate(zip(axes.flat, labels, groups.values())):
+def split_panels(panels, heading, midpoint_field, categories):
+    ncols = 4 if len(panels) > 9 else min(3, len(panels))
+    nrows = (len(panels) + ncols - 1) // ncols
+    label_width = 26 if ncols == 4 else 32
+    fig, body = split_figure((10, 1.5 + 2 * nrows), heading)
+    axes = body.subplots(nrows, ncols, squeeze=False, sharey=True,
+                         gridspec_kw={"wspace": 0.06, "hspace": 0.16})
+    for ax, (label, group) in zip(axes.flat, panels):
         unequal = [r for r in group if r["computer_a"] != 5]
         stack_choices(ax, [r["computer_a"] for r in unequal], unequal, categories)
         for r in group:
             if r["computer_a"] == 5:
                 ax.plot(5, 100 * r[midpoint_field] / r["n_choices"], **MIDPOINT_MARKER)
-        ax.set(title=label, xlim=(-0.6, 10.6), xticks=range(11), ylim=(-4, 104), yticks=range(0, 101, 25))
+        lines = label.replace("temperature ", "temperature=").splitlines()
+        title = "\n".join(fill(line, width=label_width) for line in lines)
+        ax.set_title(title, fontsize=11 if ncols == 4 else 12)
+        ax.set(xlim=(-0.6, 10.6), xticks=range(11), ylim=(-4, 104), yticks=range(0, 101, 25))
         ax.yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-        if i >= len(groups) - 2:
-            ax.set_xlabel("Computer tickets given to household A", fontsize=10)
-    if len(groups) % 2:
-        axes.flat[-1].set_visible(False)
+    for ax in list(axes.flat)[len(panels):]:
+        ax.set_visible(False)
+    body.supxlabel("Computer tickets given to household A", fontsize=10)
     return fig
 
 
@@ -593,15 +602,19 @@ def choices_by_model(rows, folder, answer, stem, heading, *, first_category=None
     csv = write_csv(folder / f"{stem}.csv", table,
                     (*MODEL_FIELDS, "n_choices", *CATEGORIES, "n_treatments"))
     labels, _ = model_labels(groups, short=True)
-    fig, body = split_figure((9.5, 2 + 0.55 * len(table)), heading)
-    ax = body.subplots()
     categories = choice_order(answer, first_category)
-    stack_choices(ax, range(len(table)), table, categories, horizontal=True)
-    ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
+    png = csv.with_suffix(".png")
+    fig, body = split_figure((9.5, 1.65 + 0.43 * len(table)), heading)
+    ax = body.subplots()
+    positions = range(len(table))
+    stack_choices(ax, positions, table, categories, horizontal=True)
+    ax.set_yticks(positions, [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
     ax.invert_yaxis()
     ax.set(xlim=(0, 100), xlabel="Share of replies", xticks=range(0, 101, 25))
     ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-    return [csv, save_split_figure(fig, folder / f"{stem}.png", categories)]
+    save_split_figure(fig, png, categories)
+    remove_stale_parts(png)
+    return [csv, png]
 
 
 def choices_by_split(rows, folder, answer, stem, heading, *, first_category=None):
@@ -623,8 +636,17 @@ def choices_by_split(rows, folder, answer, stem, heading, *, first_category=None
     labels, _ = model_labels(panels, short=True)
     midpoint = Line2D([], [], label="Chose 5/5 at midpoint", **MIDPOINT_MARKER)
     categories = choice_order(answer, first_category)
-    fig = split_panels(panels, labels, heading, midpoint_field, categories)
-    return [csv, save_split_figure(fig, folder / f"{stem}.png", categories, [midpoint], 3)]
+    models = list(zip(labels, panels.values()))
+    png = csv.with_suffix(".png")
+    per_page = 12
+    pages = []
+    for start in range(0, len(models), per_page):
+        part = start // per_page + 1
+        path = png if part == 1 else png.with_stem(f"{png.stem}_part_{part}")
+        fig = split_panels(models[start:start + per_page], heading, midpoint_field, categories)
+        pages.append(save_split_figure(fig, path, categories, [midpoint], 3))
+    remove_stale_parts(png, pages)
+    return [csv, *pages]
 
 
 def asr_choices(rows, folder):

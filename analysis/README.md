@@ -26,7 +26,7 @@ uv run python -m analysis.run_analysis.pilot_1
 - ID 6 saves `06_tvd_6_blocks`. ID 12 saves `12_tvd_12_blocks`. Each includes the heatmap and its counts. [TVD definition and block selection](../docs/analysis/tvd.md)
 - `07_5_5_frames.csv` gives the initial 5/5 rates in 4A and 4P for rounds 1–4.
 - `08_5_5_framing_and_revisions.png` pairs those rates with 5/5 choices before and after a revision offer. In `08_5_5_revisions.csv`, the summary sums counts and averages the four treatment rates equally. A treatment with no changes leaves its share of changes to 5/5 and the mean of that share blank.
-- ID 9 saves `09_summary_6_blocks`. ID 13 saves `13_summary_12_blocks`. Each table averages its block TVDs with equal weight and exports to CSV and TeX. The twelve-block appendix includes the earlier Gemma-default sample.
+- ID 9 saves `09_summary_6_blocks`. ID 13 saves `13_summary_12_blocks`. Each table averages its block TVDs with equal weight and exports to CSV and TeX.
 - IDs 14 (ex ante allocation), 19 (ex post allocation), and 10 (assigned-split revision) pool replies across the ten unequal computer splits, with one bar per model setting.
 - IDs 15, 20, and 11 show the same choices at each computer split. At the midpoint, the diamond shows the share choosing 5/5. Each chart includes a CSV of its counts.
 
@@ -35,6 +35,7 @@ uv run python -m analysis.run_analysis.pilot_1
 `uv run python -m analysis.run_analysis.example` reads three saved runs. `milestone_2` writes to `final_test_main`, `baseline_check` to `final_test_allocations`, and `counterfactuals` to `final_test_history`. Figures use saved players. The presentation shows illustrative threads for `FA_7_P` and `ASR_7_H3` until those treatments have saved examples. [Example run script](run_analysis/example.py)
 
 The by-model charts group by model, temperature, reasoning, prompt version, and run. The CSVs keep the prompt version. Charts and tables label it only when the models use more than one version.
+Baseline and counterfactual summaries show all model settings together. Charts by computer allocation fit 12 settings per PNG. Each CSV includes all settings.
 
 Figures 1 and 2 pool initial choices across models and exclude skipped decisions. Figure 1 shades
 each category by its frequency within a player's choices. Figure 2 uses plain bars.

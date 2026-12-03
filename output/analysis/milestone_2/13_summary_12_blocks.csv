@@ -11,4 +11,3 @@ openai/gpt-6-luna,1,off,prompt_a,milestone_2,main,0.4014558384664713,42.5,50.0,4
 openai/gpt-6-luna,1,medium,prompt_a,milestone_2,main,0.33806840801142135,5.0,32.5,1.25,84.375,83.125
 qwen/qwen3.8-flash,1,off,prompt_a,milestone_2,main,0.4757881781429317,52.5,57.5,56.25,57.5,1.25
 qwen/qwen3.8-flash,1,medium,prompt_a,milestone_2,main,0.3357529497158389,0.0,75.0,10.625,81.25,70.625
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,earlier,0.48009992827334375,0.0,0.0,0.0,10.0,10.0

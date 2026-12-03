@@ -67,11 +67,12 @@ def main():
         for p in load_players(MAIN_RUN)
         if p["run_name"] == MAIN_RUN and p.get("treatment") in MAIN_TREATMENTS
     ]
-    baseline_players = [
-        p
-        for p in load_players(BASELINE_RUN)
-        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments
-    ]
+    baseline_by_id = {}
+    for p in load_players(BASELINE_RUN):
+        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments:
+            # Overlapping runs can save a player twice. Keep the first completed record.
+            baseline_by_id.setdefault(p["player_id"], p)
+    baseline_players = list(baseline_by_id.values())
     counterfactual_players = [
         p
         for p in load_players(COUNTERFACTUAL_RUN)

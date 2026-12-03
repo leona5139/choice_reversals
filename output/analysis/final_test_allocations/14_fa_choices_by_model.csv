@@ -3,5 +3,10 @@ anthropic/claude-haiku-5.5,1,medium,prompt_fa_v1,baseline_check,50,0,49,0,1,0,10
 anthropic/claude-haiku-5.5,1,off,prompt_fa_v1,baseline_check,50,10,1,0,39,0,10
 deepseek/deepseek-v4.1-flash-1017,1,high,prompt_fa_v1,baseline_check,50,0,50,0,0,0,10
 deepseek/deepseek-v4.1-flash-1017,1,off,prompt_fa_v1,baseline_check,50,5,7,1,32,5,10
+google/gemini-3.8-flash,1,medium,prompt_fa_v1,baseline_check,50,0,49,0,1,0,10
+google/gemma-4-31b-it,1,off,prompt_fa_v1,baseline_check,50,6,43,0,1,0,10
+google/gemma-4-31b-it,1,on,prompt_fa_v1,baseline_check,50,0,50,0,0,0,10
 openai/gpt-6-luna,1,medium,prompt_fa_v1,baseline_check,50,0,50,0,0,0,10
 openai/gpt-6-luna,1,off,prompt_fa_v1,baseline_check,50,5,23,0,21,1,10
+qwen/qwen3.8-flash,1,medium,prompt_fa_v1,baseline_check,50,0,48,0,2,0,10
+qwen/qwen3.8-flash,1,off,prompt_fa_v1,baseline_check,50,4,15,0,14,17,10

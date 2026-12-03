@@ -9,6 +9,7 @@ from simulation.treatments import (
     TREATMENTS,
 )
 
+
 def run_models(run_name, treatments, models, prompts, n):
     check_compatible(prompts, treatments)
     for llm in models:
@@ -16,8 +17,8 @@ def run_models(run_name, treatments, models, prompts, n):
             run_many(run_name, treatment, llm, n, prompts)
 
 
-def milestone_2_main_treatments():
-    models = [
+def milestone_2_main_treatments_models():
+    return [
         LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="off"),
         LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="on"),
         LLM(
@@ -45,6 +46,11 @@ def milestone_2_main_treatments():
         LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="off"),
         LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="medium"),
     ]
+
+
+def milestone_2_main_treatments(models=None):
+    if models is None:
+        models = milestone_2_main_treatments_models()
     run_models("milestone_2", TREATMENTS, models, prompt_a, n=20)
 
 
@@ -78,14 +84,18 @@ def run_fresh_allocations(treatments, models):
     run_models("baseline_check", treatments, models, prompt_fa_v1, n=5)
 
 
-def baseline_check():
-    models = one_shot_models()
+def baseline_check(models=None):
+    if models is None:
+        # models = one_shot_models()
+        models = milestone_2_main_treatments_models()
     run_fresh_allocations(FRESH_SPLITS | FRESH_EX_POST_SPLITS, models)
     run_models("baseline_check", ASSIGNED_SPLITS, models, prompt_asr_v1, n=5)
 
 
-def counterfactuals():
-    models = one_shot_models()
+def counterfactuals(models=None):
+    if models is None:
+        # models = one_shot_models()
+        models = milestone_2_main_treatments_models()
     equalizing = [name for name, (c, h) in HISTORY_SPLITS.items() if c + h == 10]
     other = [name for name in HISTORY_SPLITS if name not in equalizing]
 

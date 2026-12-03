@@ -25,7 +25,7 @@ def load_players(run_name):
     path = os.path.join(RESULTS_ROOT, run_name, "players.jsonl")
     if not os.path.exists(path):
         return []
-    with open(path) as f:
+    with file_lock, open(path) as f:
         # Earlier records inherit the run name from their folder.
         return [{"run_name": run_name, **json.loads(line)} for line in f]
 

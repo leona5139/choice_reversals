@@ -45,7 +45,16 @@
     \caption{#3}
   \end{figure}}
 \newcommand{\savedchart}[4][.85\textheight]{%
-  \ifcsdef{saved:#3}{\chart[#1]{#2/#3.png}{#4}}{}}
+  \ifcsdef{saved:#3}{%
+    \chart[#1]{#2/#3.png}{#4}%
+    \continuedcharts{#1}{#2}{#3}{2}}{}}
+\newcommand{\continuedcharts}[4]{%
+  \ifcsdef{saved:#3_part_#4}{%
+    \begin{figure}[H]\ContinuedFloat\centering
+      \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2/#3_part_#4.png}
+      \caption{Continued.}
+    \end{figure}%
+    \continuedcharts{#1}{#2}{#3}{\inteval{#4+1}}}{}}
 \newcommand{\benchmarkpair}[3][\linewidth]{%
   \ifcsdef{saved:#2}{%
     \clearpage
@@ -99,10 +108,10 @@
     Model identifier & Reasoning & Main treatments & Baseline check & Counterfactuals\\\midrule
     \texttt{anthropic/claude-haiku-5.5} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
     \texttt{deepseek/deepseek-v4.1-flash-1017} & off, high & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{google/gemini-3.8-flash} & medium & $\checkmark$ & --- & ---\\
-    \texttt{google/gemma-4-31b-it} & off, on & $\checkmark$ & --- & ---\\
+    \texttt{google/gemini-3.8-flash} & medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{google/gemma-4-31b-it} & off, on & $\checkmark$ & $\checkmark$ & $\checkmark$\\
     \texttt{openai/gpt-6-luna} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{qwen/qwen3.8-flash} & off, medium & $\checkmark$ & --- & ---\\\bottomrule
+    \texttt{qwen/qwen3.8-flash} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\\bottomrule
   \end{tabular}}
 \ifcsdef{saved:09_summary_6_blocks}{%
 \resulttable{Human and model choices across six round blocks.}{%

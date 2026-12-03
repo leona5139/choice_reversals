@@ -10,6 +10,7 @@ Add your API key to `.env` (see `.env.example`). Set models and player counts in
 
 ```sh
 uv run python main.py                           # run the three groups listed below
+uv run python -m simulation.scripts.run_parallel # resume the three groups across model settings in parallel
 uv run python -m analysis.run_analysis.example  # analyze saved players
 ```
 
@@ -20,7 +21,7 @@ uv run python -m simulation.scripts.run_baseline_ex_post
 uv run python -m simulation.scripts.run_counterfactuals
 ```
 
-Each run skips its saved players. Comment out a call at the bottom of `main.py` to skip that group. Preview a treatment offline with `uv run python -m simulation.run FA_7_P`.
+Stop the active runner before switching. Both resume from saved players. Select groups in `main.py` for a sequential run or in `simulation/scripts/run_parallel.py` for a parallel run. Preview a treatment offline with `uv run python -m simulation.run FA_7_P`.
 
 If you are not using uv for package management, remove `uv run` and call `python` directly.
 

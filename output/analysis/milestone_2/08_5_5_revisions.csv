@@ -29,11 +29,6 @@ google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,Before reveal,40,0,0.0,Aft
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,Before reveal,40,0,0.0,After revision offer,40,20,50.0,50.0,4A_4AR,20,20,0,50.0,100.0
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,Before reveal,40,0,0.0,After revision offer,40,40,100.0,100.0,4P_4AR,40,40,0,100.0,100.0
 google/gemini-3.8-flash,1,medium,prompt_a,milestone_2,Before reveal,160,0,0.0,After revision offer,160,134,83.75,83.75,equal_treatment_mean,134,134,0,83.75,100.0
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,Before reveal,20,0,0.0,After revision offer,20,4,20.0,20.0,2A2P_4AR,4,4,0,20.0,100.0
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,Before reveal,20,0,0.0,After revision offer,20,0,0.0,0.0,2P2A_4AR,0,0,0,0.0,
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,Before reveal,20,0,0.0,After revision offer,20,4,20.0,20.0,4A_4AR,4,4,0,20.0,100.0
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,Before reveal,20,0,0.0,After revision offer,20,0,0.0,0.0,4P_4AR,0,0,0,0.0,
-google/gemma-4-31b-it,1,default,prompt_a,milestone_2,Before reveal,80,0,0.0,After revision offer,80,8,10.0,10.0,equal_treatment_mean,8,8,0,10.0,
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,Before reveal,40,0,0.0,After revision offer,40,0,0.0,0.0,2A2P_4AR,0,0,0,0.0,
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,Before reveal,40,0,0.0,After revision offer,40,0,0.0,0.0,2P2A_4AR,0,0,0,0.0,
 google/gemma-4-31b-it,1,off,prompt_a,milestone_2,Before reveal,40,0,0.0,After revision offer,40,15,37.5,37.5,4A_4AR,15,15,0,37.5,100.0
