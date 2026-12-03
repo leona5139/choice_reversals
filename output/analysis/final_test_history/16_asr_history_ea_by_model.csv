@@ -1,0 +1,7 @@
+model,temperature,reasoning,prompt_version,run_name,n_choices,overcompensating,ex_ante_equalizing,mixed,ex_post_equalizing,reinforcing,n_treatments
+anthropic/claude-haiku-5.5,1,medium,prompt_asr_history_v1,counterfactuals,50,0,17,0,33,0,10
+anthropic/claude-haiku-5.5,1,off,prompt_asr_history_v1,counterfactuals,50,0,50,0,0,0,10
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_asr_history_v1,counterfactuals,50,0,7,0,43,0,10
+deepseek/deepseek-v4.1-flash-1017,1,off,prompt_asr_history_v1,counterfactuals,50,0,46,0,4,0,10
+openai/gpt-6-luna,1,medium,prompt_asr_history_v1,counterfactuals,50,0,0,0,50,0,10
+openai/gpt-6-luna,1,off,prompt_asr_history_v1,counterfactuals,50,0,47,0,2,1,10

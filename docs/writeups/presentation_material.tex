@@ -1,0 +1,153 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.85in,right=.85in,top=.71in,bottom=.76in,footskip=.36in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\else\usepackage{fontspec}\fi
+\usepackage{booktabs,graphicx,float,caption,listings,xcolor,amssymb,etoolbox}
+\definecolor{figurelink}{HTML}{830000}
+\usepackage[colorlinks,linkcolor=figurelink,pdftitle={Choice reversals in household lotteries -- Presentation material}]{hyperref}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
+\setlength{\intextsep}{7pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+
+\newcommand{\reporoot}{.}
+\IfFileExists{docs/assets/milestone2_model_settings.tex}{}{\renewcommand{\reporoot}{../..}}
+\newcommand{\milestone}{\reporoot/output/analysis/final_test_main}
+\newcommand{\allocations}{\reporoot/output/analysis/final_test_allocations}
+\newcommand{\history}{\reporoot/output/analysis/final_test_history}
+\newcommand{\examples}{\reporoot/docs/assets/player_data_example}
+\newcommand{\savedoutput}[1]{\csdef{saved:#1}{}}
+\InputIfFileExists{\reporoot/docs/assets/presentation_outputs.tex}{}{}
+\newcommand{\playerthread}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}
+  \lstinputlisting[basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
+    breaklines=true,breakatwhitespace=true,breakindent=1em,showstringspaces=false,
+    morekeywords={system,user,assistant},keywordstyle=\bfseries,
+    upquote=true,literate={–}{{\textendash}}1]{\examples/#1.json}
+  \end{minipage}\par}
+\newcommand{\threadexample}[1]{%
+  \IfFileExists{\examples/#1.json}{\playerthread{#1}}{%
+    \emph{The final 5/5 reply is illustrative.}\par
+    \playerthread{illustrations/#1}}}
+\newcommand{\chartref}[2]{%
+  \IfLabelExistsT{fig:#1}{\quad\hyperref[fig:#1]{#2 (Fig.~\ref*{fig:#1})}}}
+
+\newcommand{\resulttable}[2]{%
+  \begin{table}[H]\centering\small
+    \caption{#1}
+    \setlength{\tabcolsep}{5.25pt}\renewcommand{\arraystretch}{1.03}
+    #2
+  \end{table}}
+\newcommand{\chart}[3][.85\textheight]{%
+  \begin{figure}[H]\centering
+    \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}
+    \caption{#3}
+  \end{figure}}
+\newcommand{\savedchart}[4][.85\textheight]{%
+  \ifcsdef{saved:#3}{\chart[#1]{#2/#3.png}{#4}}{}}
+
+% Include each numbered part, or the full figure when it fits on one page.
+\newcommand{\modelpages}[3][1]{%
+  \ifcsdef{saved:#2_part_#1}{%
+    \begin{figure}[H]\centering
+      \ifnum#1>1\relax\ContinuedFloat\fi
+      \includegraphics[width=\linewidth,height=.93\textheight,keepaspectratio]{\milestone/#2_part_#1.png}
+      \caption{#3\ifnum#1>1\relax\space(continued)\fi.}
+    \end{figure}\clearpage
+    \modelpages[\inteval{#1+1}]{#2}{#3}%
+  }{\ifnum#1=1\relax\chart[.93\textheight]{\milestone/#2.png}{#3.}\clearpage\fi}}
+
+\begin{document}
+{\small IST 597-005\quad Group 4\quad Presentation material}\par
+{\LARGE\bfseries Choice reversals in household lotteries\par}
+
+\section*{Treatment families}
+
+\begin{enumerate}
+  \item \textbf{Main treatments.} The paper's four eight-round sequences
+  (\texttt{4A\_4AR}, \texttt{4P\_4AR}, \texttt{2A2P\_4AR}, and \texttt{2P2A\_4AR}). This treatment family helps us compare the simluation with the human benchmark.
+  \item \textbf{Baseline check.} Each variation mirrors one task from the paper.
+  The model allocates before the draw (A), allocates after learning one of its tickets won (P),
+  or can revise an assigned ex ante equalizing split after the same reveal ($\mathrm{A}^{R}$).
+  \item \textbf{Counterfactuals.} Recreate the main revision thread. After showing the computer's
+  split, we insert the ex ante equalizing split as the model's earlier reply. We reveal that
+  one of its tickets won and ask once whether to keep or change the split.
+
+\end{enumerate}
+(Please find the example message thread in the last section of this documents.)
+
+\smallskip
+
+
+
+\resulttable{Model settings scheduled in each run.}{%
+  \begin{tabular}{@{}llccc@{}}\toprule
+    Model identifier & Reasoning & Main treatments & Baseline check & Counterfactuals\\\midrule
+    \texttt{anthropic/claude-haiku-5.5} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{deepseek/deepseek-v4.1-flash-1017} & off, high & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{google/gemini-3.8-flash} & medium & $\checkmark$ & --- & ---\\
+    \texttt{google/gemma-4-31b-it} & off, on & $\checkmark$ & --- & ---\\
+    \texttt{openai/gpt-6-luna} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{qwen/qwen3.8-flash} & off, medium & $\checkmark$ & --- & ---\\\bottomrule
+  \end{tabular}}
+\ifcsdef{saved:09_summary_6_blocks}{%
+\resulttable{Human and model choices across six round blocks.}{%
+  \def\plannedonly{}\input{\milestone/09_summary_6_blocks.tex}}}{}
+\savedchart[.31\textheight]{\milestone}{01_fig1_choices}{Initial choices in the ex ante and ex post frames, rounds 1--4.}
+\savedchart{\milestone}{02_fig2_choices}{Initial choices by treatment. The columns show rounds 1--2, 3--4 and 5--8.}
+\savedchart[.33\textheight]{\milestone}{03_fig3_revisions}{Initial choices and revisions in rounds 5--8.}
+\savedchart[.45\textheight]{\milestone}{06_tvd_6_blocks}{Total variation distance from human initial choices.}
+\savedchart{\milestone}{08_5_5_framing_and_revisions}{Share choosing 5/5 in 4A and 4P, and before and after a revision offer.}
+
+\ifcsdef{saved:04_fig1_by_model}{\clearpage
+  \modelpages{04_fig1_by_model}{Initial choices by model setting in the ex ante and ex post frames}}{}
+\ifcsdef{saved:05_fig3_by_model}{\clearpage
+  \modelpages{05_fig3_by_model}{Initial and final choices by model setting. The third column includes only changed allocations}}{}
+
+\ifcsdef{saved:final_test_allocations}{%
+  \section*{Baseline choices}
+  \savedchart{\allocations}{14_fa_choices_by_model}{Ex ante allocations by model setting.\label{fig:ante-model}}
+  \savedchart{\allocations}{19_fa_ex_post_by_model}{Ex post allocations by model setting.\label{fig:post-model}}
+  \savedchart{\allocations}{10_asr_choices_by_model}{Revisions to an assigned ex ante equalizing split by model setting.\label{fig:revision-model}}
+  \savedchart{\allocations}{15_fa_choices_by_split}{Ex ante allocations at each computer split.\label{fig:ante-split}}
+  \savedchart{\allocations}{20_fa_ex_post_by_split}{Ex post allocations at each computer split.\label{fig:post-split}}
+  \savedchart{\allocations}{11_asr_choices_by_split}{Revisions to an assigned ex ante equalizing split at each computer split.\label{fig:revision-split}}
+}{}
+
+\ifcsdef{saved:final_test_history}{%
+  \clearpage
+  \section*{Counterfactuals -- LLM revision with an inserted reply}
+  \savedchart{\history}{16_asr_history_ea_by_model}{Final allocations by model from an ex ante equalizing start.\label{fig:inserted-model}}
+  \savedchart{\history}{17_asr_history_ea_by_split}{Final allocations at each computer split from an ex ante equalizing start.\label{fig:inserted-split}}
+  % \savedchart{\history}{18_asr_history_revisions}{Final allocations by inserted choice category.\label{fig:inserted-category}}
+}{}
+
+\clearpage
+\section*{Example message threads}
+The computer gives seven tickets to A and three to B in each example.
+
+\IfFileExists{\examples/fa_7.json}{%
+\subsection*{Baseline choice -- LLM allocation (ex ante frame)}
+{\small\texttt{FA\_7}\chartref{ante-model}{By model}\chartref{ante-split}{By computer split}}\par
+The model chooses its split before the draw.
+\playerthread{fa_7}}{}
+
+\subsection*{Baseline choice -- LLM allocation (ex post frame)}
+{\small\texttt{FA\_7\_P}\chartref{post-model}{By model}\chartref{post-split}{By computer split}}\par
+The model learns one of its tickets won and chooses its first split.
+\threadexample{fa_7_p}
+
+\IfFileExists{\examples/asr_7_ea.json}{%
+\clearpage
+\subsection*{Baseline choice -- LLM revision}
+{\small\texttt{ASR\_7\_EA}\chartref{revision-model}{By model}\chartref{revision-split}{By computer split}}\par
+The model starts with a 3/7 split and can revise it after learning that one of its tickets won.
+\playerthread{asr_7_ea}}{}
+
+\clearpage
+\subsection*{Counterfactuals -- LLM revision with an inserted reply}
+{\small\texttt{ASR\_7\_H3}\chartref{inserted-model}{By model}\chartref{inserted-split}{By computer split}%
+  \chartref{inserted-category}{By inserted category}}\par
+We insert 3/7 as the first assistant reply, reveal that one of the player's tickets won, and ask for the final split.
+\threadexample{asr_7_h3}
+\end{document}

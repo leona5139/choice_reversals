@@ -30,6 +30,8 @@ def load_instances():
     tickets = data["computer_tickets_to_a"]
     splits = data["assigned_split_computer_tickets_to_a"]
     fresh = data["fresh_splits"]
+    fresh_post = data["fresh_ex_post_splits"]
+    history = data["history_splits"]
     if len(tickets) != 8 or any(type(n) is not int or not 0 <= n <= 10 for n in tickets):
         raise ValueError(f"{path}: expected eight integer allocations of 0 to 10 tickets")
     if not names or len(names) != len(set(names)):
@@ -37,20 +39,26 @@ def load_instances():
     for name in names:
         if not re.fullmatch(r"(?:[1-9]\d*(?:A|P))+_[1-9]\d*AR", name) or len(_sequence_tasks(name)) != len(tickets):
             raise ValueError(f"{path}: invalid eight-round treatment {name!r}")
-    for label, values in (("assigned", splits), ("fresh", fresh)):
+    for label, values in (("assigned", splits), ("fresh", fresh), ("fresh ex post", fresh_post), *history.items()):
         if any(type(n) is not int or not 0 <= n <= 10 for n in values) or len(values) != len(set(values)):
             raise ValueError(f"{path}: {label} splits must be unique integers from 0 to 10")
-    return names, tickets, {f"ASR_{n}_EA": n for n in splits}, {f"FA_{n}": n for n in fresh}
+    history_splits = {f"ASR_{c}_H{h}": (c, h) for c in history["computer_a"] for h in history["inserted_a"]}
+    return (names, tickets, {f"ASR_{n}_EA": n for n in splits}, {f"FA_{n}": n for n in fresh},
+            {f"FA_{n}_P": n for n in fresh_post}, history_splits)
 
 
-TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS, FRESH_SPLITS = load_instances()
-ONE_SHOT_SPLITS = ASSIGNED_SPLITS | FRESH_SPLITS
+(TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS,
+ FRESH_SPLITS, FRESH_EX_POST_SPLITS, HISTORY_SPLITS) = load_instances()
+ONE_SHOT_SPLITS = (ASSIGNED_SPLITS | FRESH_SPLITS | FRESH_EX_POST_SPLITS
+                  | {name: c for name, (c, _) in HISTORY_SPLITS.items()})
 
 
 def tasks_in(treatment):
+    if treatment in HISTORY_SPLITS:
+        return ["AR"]
     if treatment in ASSIGNED_SPLITS:
         return ["ASR"]
-    if treatment in FRESH_SPLITS:
+    if treatment in FRESH_SPLITS or treatment in FRESH_EX_POST_SPLITS:
         return ["FA"]
     return _sequence_tasks(treatment)
 
@@ -101,10 +109,15 @@ def surprise_revision_rounds(round_numbers):
 
 
 def build_outline(treatment):
+    if treatment in HISTORY_SPLITS:
+        return [step("message", slot="INSTRUCTIONS"), step("insert_reply", 1, "ALLOCATION"),
+                step("message", 1, "GROUP_REVEAL"), step("ask", 1, "REVISION")]
     if treatment in ASSIGNED_SPLITS:
         return [step("ask", 1, "REVISION")]
     if treatment in FRESH_SPLITS:
         return [step("ask", 1, "ALLOCATION")]
+    if treatment in FRESH_EX_POST_SPLITS:
+        return [step("ask", 1, "ALLOCATION_EX_POST")]
     tasks = tasks_in(treatment)
     revision_rounds = [round_number for round_number, task in enumerate(tasks, start=1) if task == "AR"]
     outline = [step("message", slot="INSTRUCTIONS")]
@@ -124,7 +137,7 @@ def build_outline(treatment):
 def describe(outline):
     lines = []
     for each_step in outline:
-        line = f"{each_step['id']:<20}{each_step['kind']:<9}{each_step['slot'] or ''}"
+        line = f"{each_step['id']:<20}  {each_step['kind']:<14}{each_step['slot'] or ''}"
         if each_step["only_if_winner"]:
             line += f"   (only if {each_step['only_if_winner']} group won)"
         lines.append(line)

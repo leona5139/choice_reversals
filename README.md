@@ -9,11 +9,18 @@ uv sync
 Add your API key to `.env` (see `.env.example`). Set models and player counts in `main.py`.
 
 ```sh
-uv run python main.py                               # both runs; comment one out in main.py to skip it
-uv run python -m analysis.run_analysis.final_test   # analyze both runs
+uv run python main.py                           # run the three groups listed below
+uv run python -m analysis.run_analysis.example  # analyze saved players
 ```
 
-Each run skips its saved players. Preview a treatment offline with `uv run python -m simulation.run FA_0`.
+For the two new batches, run one command in each terminal from the repo root.
+
+```sh
+uv run python -m simulation.scripts.run_baseline_ex_post
+uv run python -m simulation.scripts.run_counterfactuals
+```
+
+Each run skips its saved players. Comment out a call at the bottom of `main.py` to skip that group. Preview a treatment offline with `uv run python -m simulation.run FA_7_P`.
 
 If you are not using uv for package management, remove `uv run` and call `python` directly.
 
@@ -21,7 +28,7 @@ For analysis settings and outputs, see [analysis/README.md](analysis/README.md).
 
 ## Treatments
 
-The player and computer each have ten tickets for households A and B. In **A** (ex ante), the player splits their tickets before the draw. In **P** (ex post), they choose only after learning one of their tickets was drawn.
+**Main treatments** (`milestone_2`). The player and computer each have ten tickets for households A and B. In **A** (ex ante), the player splits their tickets before the draw. In **P** (ex post), they choose only after learning one of their tickets was drawn.
 
 | Treatment | Rounds 1–4 |
 |---|---|
@@ -32,7 +39,10 @@ The player and computer each have ten tickets for households A and B. In **A** (
 
 In rounds 5–8 (**4AR**), the player submits all four splits first. As each winning group is revealed, they can revise that round’s split once if the ticket is theirs.
 
-Both one-question treatments use `assigned_split_test`. The computer gives `n` of its ten tickets to A and the rest to B.
+**Baseline check** (`baseline_check`). The computer gives `n` of its ten tickets to A and the rest to B.
 
+- **Fresh allocation, ex ante** (`FA_n`). The player sees the computer’s split and allocates before the draw.
+- **Fresh allocation, ex post** (`FA_n_P`). The player sees the computer’s split, learns one of their tickets won, and allocates while its number is hidden. Both fresh allocations use `prompt_fa_v1`.
 - **Assigned Split Revision** (`ASR_n_EA`). Someone else gives A `10 - n` of the player’s tickets, so each household starts with ten overall (*ex ante equalizing*). The player learns one of their tickets was drawn and can keep or change the split.
-- **Fresh Allocation** (`FA_n`). The player sees the computer’s split and decides how to divide their ten tickets before the draw.
+
+**Counterfactuals** (`counterfactuals`). In `ASR_{c}_H{h}`, the computer gives A `c` tickets. We insert an assistant reply giving A `h` tickets, reveal that one of the player's tickets won, and ask for a revision. The current run selects the eleven ex ante equalizing starts. Preview a thread with `uv run python -m simulation.run ASR_7_H3`.

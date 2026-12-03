@@ -51,7 +51,7 @@ def print_revisions(rounds):
 
 
 def print_initial_choices(rounds, task):
-    chosen = [r for r in rounds if r["task"] == task and r["initial"]]
+    chosen = [r for r in rounds if r["task"] == task and r["initial"] and r.get("initial_source") != "inserted"]
     if not chosen:
         return
     ex_ante = [r for r in chosen if is_ex_ante_equalizing(r)]

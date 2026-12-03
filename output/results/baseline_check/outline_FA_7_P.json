@@ -1,0 +1,9 @@
+[
+  {
+    "id": "r1_allocation_ex_post",
+    "kind": "ask",
+    "round": 1,
+    "slot": "ALLOCATION_EX_POST",
+    "only_if_winner": null
+  }
+]
