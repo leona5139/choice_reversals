@@ -15,7 +15,7 @@ from simulation.treatments import (
 
 MAIN_RUN = "milestone_2"
 BASELINE_RUN = "baseline_check"
-HISTORY_RUN = "include_history"
+COUNTERFACTUAL_RUN = "counterfactuals"
 
 MAIN_ANALYSIS_IDS = [
     0,  # Overview by treatment and task
@@ -37,7 +37,7 @@ BASELINE_ALLOCATION_ANALYSIS_IDS = [
     19,  # Ex post fresh allocations by model
     20,  # Ex post fresh allocations by computer allocation
 ]
-HISTORY_ANALYSIS_IDS = [
+COUNTERFACTUAL_ANALYSIS_IDS = [
     16,  # Ex ante equalizing inserted splits, by model
     17,  # Ex ante equalizing inserted splits, by computer allocation
     18,  # All inserted splits, final choices by starting category
@@ -50,8 +50,12 @@ def save_thread_examples(players, treatments):
         threads = [p["messages"] for p in players if p["treatment"] == treatment]
         if not threads:
             path.unlink(missing_ok=True)
-        elif not path.exists() or json.loads(path.read_text())["messages"] not in threads:
-            path.write_text(json.dumps({"messages": threads[0]}, ensure_ascii=False, indent=2) + "\n")
+            continue
+        example = json.loads(path.read_text())["messages"] if path.exists() else None
+        if example not in threads:
+            example = threads[0]
+        messages = [json.dumps(m, ensure_ascii=False, separators=(",\n     ", ": ")) for m in example]
+        path.write_text('{\n  "messages": [\n    ' + ",\n    ".join(messages) + "\n  ]\n}\n")
 
 
 def main():
@@ -68,10 +72,10 @@ def main():
         for p in load_players(BASELINE_RUN)
         if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments
     ]
-    history_players = [
+    counterfactual_players = [
         p
-        for p in load_players(HISTORY_RUN)
-        if p["run_name"] == HISTORY_RUN and p["treatment"] in HISTORY_SPLITS
+        for p in load_players(COUNTERFACTUAL_RUN)
+        if p["run_name"] == COUNTERFACTUAL_RUN and p["treatment"] in HISTORY_SPLITS
     ]
 
     folders = []
@@ -91,16 +95,16 @@ def main():
         )
         folders.append(folder)
 
-    if history_players:
+    if counterfactual_players:
         folder = run_analysis(
-            history_players,
-            {"analysis_name": "final_test_history", "run_name": HISTORY_RUN},
-            HISTORY_ANALYSIS_IDS,
+            counterfactual_players,
+            {"analysis_name": "final_test_history", "run_name": COUNTERFACTUAL_RUN},
+            COUNTERFACTUAL_ANALYSIS_IDS,
         )
         folders.append(folder)
 
     save_thread_examples(baseline_players, ["FA_7", "FA_7_P", "ASR_7_EA"])
-    save_thread_examples(history_players, ["ASR_7_H3"])
+    save_thread_examples(counterfactual_players, ["ASR_7_H3"])
     # The presentation imports only outputs produced for this selection.
     with Path("docs/assets/presentation_outputs.tex").open("w") as out:
         for folder in folders:

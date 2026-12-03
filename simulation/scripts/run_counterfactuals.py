@@ -1,7 +1,7 @@
 """Collect revisions after an inserted allocation."""
 
-from main import include_history
+from main import counterfactuals
 
 
 if __name__ == "__main__":
-    include_history()
+    counterfactuals()

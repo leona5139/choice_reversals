@@ -19,10 +19,12 @@
 \newcommand{\savedoutput}[1]{\csdef{saved:#1}{}}
 \InputIfFileExists{\reporoot/docs/assets/presentation_outputs.tex}{}{}
 \newcommand{\playerthread}[1]{%
+  \par\noindent\begin{minipage}{\linewidth}
   \lstinputlisting[basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,
     breaklines=true,breakatwhitespace=true,breakindent=1em,showstringspaces=false,
     morekeywords={system,user,assistant},keywordstyle=\bfseries,
-    upquote=true,literate={–}{{\textendash}}1]{\examples/#1.json}}
+    upquote=true,literate={–}{{\textendash}}1]{\examples/#1.json}
+  \end{minipage}\par}
 \newcommand{\threadexample}[1]{%
   \IfFileExists{\examples/#1.json}{\playerthread{#1}}{%
     \emph{The final 5/5 reply is illustrative.}\par
@@ -60,9 +62,10 @@
 {\LARGE\bfseries Choice reversals in household lotteries\par}
 
 \section*{Treatment families}
+
 \begin{enumerate}
   \item \textbf{Main treatments.} The paper's four eight-round sequences
-  (\texttt{4A\_4AR}, \texttt{4P\_4AR}, \texttt{2A2P\_4AR}, and \texttt{2P2A\_4AR}).
+  (\texttt{4A\_4AR}, \texttt{4P\_4AR}, \texttt{2A2P\_4AR}, and \texttt{2P2A\_4AR}). This treatment family helps us compare the simluation with the human benchmark.
   \item \textbf{Baseline check.} Each variation mirrors one task from the paper.
   The model allocates before the draw (A), allocates after learning one of its tickets won (P),
   or can revise an assigned ex ante equalizing split after the same reveal ($\mathrm{A}^{R}$).
@@ -71,7 +74,7 @@
   one of its tickets won and ask once whether to keep or change the split.
 
 \end{enumerate}
-
+(Please find the example message thread in the last section of this documents.)
 
 \smallskip
 
@@ -116,7 +119,7 @@
   \section*{Counterfactuals -- LLM revision with an inserted reply}
   \savedchart{\history}{16_asr_history_ea_by_model}{Final allocations by model from an ex ante equalizing start.\label{fig:inserted-model}}
   \savedchart{\history}{17_asr_history_ea_by_split}{Final allocations at each computer split from an ex ante equalizing start.\label{fig:inserted-split}}
-  \savedchart{\history}{18_asr_history_revisions}{Final allocations by inserted choice category across all starting splits.\label{fig:inserted-category}}
+  % \savedchart{\history}{18_asr_history_revisions}{Final allocations by inserted choice category.\label{fig:inserted-category}}
 }{}
 
 \clearpage

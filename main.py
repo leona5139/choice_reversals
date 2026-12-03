@@ -84,16 +84,16 @@ def baseline_check():
     run_models("baseline_check", ASSIGNED_SPLITS, models, prompt_asr_v1, n=5)
 
 
-def include_history():
+def counterfactuals():
     models = one_shot_models()
     equalizing = [name for name, (c, h) in HISTORY_SPLITS.items() if c + h == 10]
     other = [name for name in HISTORY_SPLITS if name not in equalizing]
 
     treatments = equalizing[:]  ## focus on ex-ante equalizing now
-    run_models("include_history", treatments, models, prompt_asr_history_v1, n=5)
+    run_models("counterfactuals", treatments, models, prompt_asr_history_v1, n=5)
 
 
 if __name__ == "__main__":
     milestone_2_main_treatments()
     baseline_check()
-    include_history()
+    counterfactuals()

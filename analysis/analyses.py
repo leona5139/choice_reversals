@@ -89,8 +89,9 @@ def overview(rows, folder):
 
 # Shared panels for Figures 1–3
 
-def choice_order(answer):
-    first = "ex_ante_equalizing" if answer == "initial" else "ex_post_equalizing"
+def choice_order(answer, first=None):
+    if first is None:
+        first = "ex_ante_equalizing" if answer == "initial" else "ex_post_equalizing"
     return (first, *(category for category in CATEGORIES if category != first))
 
 
@@ -583,7 +584,7 @@ def save_split_figure(fig, png, categories, extra_handles=(), ncols=5):
     return png
 
 
-def choices_by_model(rows, folder, answer, stem, heading):
+def choices_by_model(rows, folder, answer, stem, heading, *, first_category=None):
     choices = [r for r in rows if r[f"{answer}_category"] is not None]
     groups = group_rows(choices, MODEL_FIELDS)
     table = [{**dict(zip(MODEL_FIELDS, setup)), "n_choices": len(group), **category_counts(group, answer),
@@ -594,7 +595,7 @@ def choices_by_model(rows, folder, answer, stem, heading):
     labels, _ = model_labels(groups, short=True)
     fig, body = split_figure((9.5, 2 + 0.55 * len(table)), heading)
     ax = body.subplots()
-    categories = choice_order(answer)
+    categories = choice_order(answer, first_category)
     stack_choices(ax, range(len(table)), table, categories, horizontal=True)
     ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
     ax.invert_yaxis()
@@ -603,7 +604,7 @@ def choices_by_model(rows, folder, answer, stem, heading):
     return [csv, save_split_figure(fig, folder / f"{stem}.png", categories)]
 
 
-def choices_by_split(rows, folder, answer, stem, heading):
+def choices_by_split(rows, folder, answer, stem, heading, *, first_category=None):
     midpoint_field = "kept_5_5" if answer == "revision" else "chose_5_5"
     panels = {}
     for setup, group in group_rows(rows, MODEL_FIELDS).items():
@@ -621,7 +622,7 @@ def choices_by_split(rows, folder, answer, stem, heading):
                     (*MODEL_FIELDS, "computer_a", "n_choices", *CATEGORIES, midpoint_field))
     labels, _ = model_labels(panels, short=True)
     midpoint = Line2D([], [], label="Chose 5/5 at midpoint", **MIDPOINT_MARKER)
-    categories = choice_order(answer)
+    categories = choice_order(answer, first_category)
     fig = split_panels(panels, labels, heading, midpoint_field, categories)
     return [csv, save_split_figure(fig, folder / f"{stem}.png", categories, [midpoint], 3)]
 
@@ -643,11 +644,13 @@ def fa_choices_by_split(rows, folder):
 
 
 def fa_ex_post_choices(rows, folder):
-    return choices_by_model(rows, folder, "initial", "19_fa_ex_post_by_model", FA_EX_POST_HEADING)
+    return choices_by_model(rows, folder, "initial", "19_fa_ex_post_by_model", FA_EX_POST_HEADING,
+                            first_category="ex_post_equalizing")
 
 
 def fa_ex_post_choices_by_split(rows, folder):
-    return choices_by_split(rows, folder, "initial", "20_fa_ex_post_by_split", FA_EX_POST_HEADING)
+    return choices_by_split(rows, folder, "initial", "20_fa_ex_post_by_split", FA_EX_POST_HEADING,
+                            first_category="ex_post_equalizing")
 
 
 # 16–18 — Counterfactual revisions with an inserted reply
@@ -659,7 +662,7 @@ def history_ea_choices(rows, folder, by_split=False):
     selected = [r for r in rows if r["initial_a"] == 10 - r["computer_a"] and r["revision_a"] is not None]
     if not selected:
         return []
-    heading = (HISTORY_TITLE, "The inserted reply gives the ex ante equalizing split")
+    heading = (HISTORY_TITLE, "The inserted reply gives the ex ante equalizing split. We then ask for a revision.")
     if by_split:
         return choices_by_split(selected, folder, "revision", "17_asr_history_ea_by_split", heading)
     return choices_by_model(selected, folder, "revision", "16_asr_history_ea_by_model", heading)

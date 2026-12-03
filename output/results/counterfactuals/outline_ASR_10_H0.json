@@ -1,0 +1,30 @@
+[
+  {
+    "id": "instructions",
+    "kind": "message",
+    "round": null,
+    "slot": "INSTRUCTIONS",
+    "only_if_winner": null
+  },
+  {
+    "id": "r1_allocation",
+    "kind": "insert_reply",
+    "round": 1,
+    "slot": "ALLOCATION",
+    "only_if_winner": null
+  },
+  {
+    "id": "r1_group_reveal",
+    "kind": "message",
+    "round": 1,
+    "slot": "GROUP_REVEAL",
+    "only_if_winner": null
+  },
+  {
+    "id": "r1_revision",
+    "kind": "ask",
+    "round": 1,
+    "slot": "REVISION",
+    "only_if_winner": null
+  }
+]

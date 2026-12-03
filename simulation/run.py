@@ -208,9 +208,11 @@ def run_player(treatment, prompts, seed, get_answer):
 
 
 def player_seed(run_name, treatment, player_number):
-    # Keep the same seeds as the baseline players saved before the run was renamed.
+    # Use each run's original name to reproduce the seeds in its saved records.
     if run_name == "baseline_check":
         run_name = "assigned_split_test"
+    elif run_name == "counterfactuals":
+        run_name = "include_history"
     return zlib.crc32(f"{run_name}|{treatment}|{player_number}".encode())
 
 
