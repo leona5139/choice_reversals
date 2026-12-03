@@ -13,6 +13,7 @@
 \newcommand{\reporoot}{.}
 \IfFileExists{docs/assets/milestone2_model_settings.tex}{}{\renewcommand{\reporoot}{../..}}
 \newcommand{\milestone}{\reporoot/output/analysis/final_test_main}
+\newcommand{\humanbenchmark}{\reporoot/output/analysis/human_replication}
 \newcommand{\allocations}{\reporoot/output/analysis/final_test_allocations}
 \newcommand{\history}{\reporoot/output/analysis/final_test_history}
 \newcommand{\examples}{\reporoot/docs/assets/player_data_example}
@@ -45,6 +46,17 @@
   \end{figure}}
 \newcommand{\savedchart}[4][.85\textheight]{%
   \ifcsdef{saved:#3}{\chart[#1]{#2/#3.png}{#4}}{}}
+\newcommand{\benchmarkpair}[3][\linewidth]{%
+  \ifcsdef{saved:#2}{%
+    \clearpage
+    \begin{figure}[H]\centering
+      \caption{Human benchmark --- #3}
+      \makebox[\linewidth]{\includegraphics[width=#1]{\humanbenchmark/#2.png}}
+    \end{figure}
+    \begin{figure}[H]\ContinuedFloat\centering
+      \caption{Milestone 2 LLMs (pooled) --- #3}
+      \makebox[\linewidth]{\includegraphics[width=#1]{\milestone/#2.png}}
+    \end{figure}}{}}
 
 % Include each numbered part, or the full figure when it fits on one page.
 \newcommand{\modelpages}[3][1]{%
@@ -65,7 +77,9 @@
 
 \begin{enumerate}
   \item \textbf{Main treatments.} The paper's four eight-round sequences
-  (\texttt{4A\_4AR}, \texttt{4P\_4AR}, \texttt{2A2P\_4AR}, and \texttt{2P2A\_4AR}). This treatment family helps us compare the simluation with the human benchmark.
+  (\texttt{4A\_4AR}, \texttt{4P\_4AR}, \texttt{2A2P\_4AR}, and \texttt{2P2A\_4AR}).
+  Figures~1--3 compare the human benchmark with choices pooled across Milestone~2 model settings.
+  The frequency axes in Figures~1 and~3 have different upper limits for the two samples.
   \item \textbf{Baseline check.} Each variation mirrors one task from the paper.
   The model allocates before the draw (A), allocates after learning one of its tickets won (P),
   or can revise an assigned ex ante equalizing split after the same reveal ($\mathrm{A}^{R}$).
@@ -93,9 +107,9 @@
 \ifcsdef{saved:09_summary_6_blocks}{%
 \resulttable{Human and model choices across six round blocks.}{%
   \def\plannedonly{}\input{\milestone/09_summary_6_blocks.tex}}}{}
-\savedchart[.31\textheight]{\milestone}{01_fig1_choices}{Initial choices in the ex ante and ex post frames, rounds 1--4.}
-\savedchart{\milestone}{02_fig2_choices}{Initial choices by treatment. The columns show rounds 1--2, 3--4 and 5--8.}
-\savedchart[.33\textheight]{\milestone}{03_fig3_revisions}{Initial choices and revisions in rounds 5--8.}
+\benchmarkpair{01_fig1_choices}{initial choices in the ex ante and ex post frames, rounds 1--4.}
+\benchmarkpair[.9\paperwidth]{02_fig2_choices}{initial choices by treatment in rounds 1--2, 3--4, and 5--8.}
+\benchmarkpair{03_fig3_revisions}{initial choices and revisions in rounds 5--8.}
 \savedchart[.45\textheight]{\milestone}{06_tvd_6_blocks}{Total variation distance from human initial choices.}
 \savedchart{\milestone}{08_5_5_framing_and_revisions}{Share choosing 5/5 in 4A and 4P, and before and after a revision offer.}
 
