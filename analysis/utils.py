@@ -43,7 +43,8 @@ def round_rows(players):
             revision = this_round["revision"]
             draw = this_round["draw"] or {}
             number = this_round["round"]
-            one_shot = this_round["task"] in ("ASR", "FA")
+            inserted = this_round.get("initial_source") == "inserted"
+            one_shot = this_round["task"] in ("ASR", "FA") or inserted
             row = {field: player.get(field) for field in PLAYER_FIELDS}
             row["reasoning"] = player.get("reasoning", "default")
             row.update({
@@ -59,6 +60,8 @@ def round_rows(players):
                 "revision_offered": this_round["task"] in ("AR", "ASR") and draw.get("group") == "participant",
                 "changed": revision != initial if revision is not None else None,
             })
+            if inserted:
+                row["initial_source"] = "inserted"
             # With an even computer split, the two equalizing choices coincide.
             categories_apply = row["computer_a"] != 5
             for name, allocation in (("initial", initial), ("revision", revision), ("final", revision or initial)):
@@ -158,7 +161,9 @@ def equal_split_summary(setup, first, second):
 
 def write_csv(path, rows, fields=None):
     with open(path, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields or list(rows[0]), lineterminator="\n")
+        if fields is None:
+            fields = list(dict.fromkeys(key for row in rows for key in row))
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     return path

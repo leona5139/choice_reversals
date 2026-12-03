@@ -1,38 +1,13 @@
 from llm import LLM
-from prompt import prompt_a, prompt_asr_v1, prompt_fa_v1
+from prompt import prompt_a, prompt_asr_history_v1, prompt_asr_v1, prompt_fa_v1
 from simulation.run import check_compatible, run_many
-from simulation.treatments import ASSIGNED_SPLITS, FRESH_SPLITS, TREATMENTS
-
-
-M2_MODELS = [
-    LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="off"),
-    LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="on"),
-    LLM(
-        "openrouter",
-        "deepseek/deepseek-v4.1-flash-1017",
-        temperature=1,
-        reasoning="off",
-    ),
-    LLM(
-        "openrouter",
-        "deepseek/deepseek-v4.1-flash-1017",
-        temperature=1,
-        reasoning="high",
-    ),
-    LLM("openrouter", "anthropic/claude-haiku-5.5", temperature=1, reasoning="off"),
-    LLM(
-        "openrouter",
-        "anthropic/claude-haiku-5.5",
-        temperature=1,
-        reasoning="medium",
-    ),
-    LLM("openrouter", "google/gemini-3.8-flash", temperature=1, reasoning="medium"),
-    LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
-    LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
-    LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="off"),
-    LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="medium"),
-]
-
+from simulation.treatments import (
+    ASSIGNED_SPLITS,
+    FRESH_EX_POST_SPLITS,
+    FRESH_SPLITS,
+    HISTORY_SPLITS,
+    TREATMENTS,
+)
 
 def run_models(run_name, treatments, models, prompts, n):
     check_compatible(prompts, treatments)
@@ -41,13 +16,40 @@ def run_models(run_name, treatments, models, prompts, n):
             run_many(run_name, treatment, llm, n, prompts)
 
 
-def milestone_2():
-    models = M2_MODELS[:]
+def milestone_2_main_treatments():
+    models = [
+        LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="off"),
+        LLM("openrouter", "google/gemma-4-31b-it", temperature=1, reasoning="on"),
+        LLM(
+            "openrouter",
+            "deepseek/deepseek-v4.1-flash-1017",
+            temperature=1,
+            reasoning="off",
+        ),
+        LLM(
+            "openrouter",
+            "deepseek/deepseek-v4.1-flash-1017",
+            temperature=1,
+            reasoning="high",
+        ),
+        LLM("openrouter", "anthropic/claude-haiku-5.5", temperature=1, reasoning="off"),
+        LLM(
+            "openrouter",
+            "anthropic/claude-haiku-5.5",
+            temperature=1,
+            reasoning="medium",
+        ),
+        LLM("openrouter", "google/gemini-3.8-flash", temperature=1, reasoning="medium"),
+        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
+        LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
+        LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="off"),
+        LLM("openrouter", "qwen/qwen3.8-flash", temperature=1, reasoning="medium"),
+    ]
     run_models("milestone_2", TREATMENTS, models, prompt_a, n=20)
 
 
-def assigned_split_test():
-    models = [
+def one_shot_models():
+    return [
         LLM("openrouter", "anthropic/claude-haiku-5.5", temperature=1, reasoning="off"),
         LLM(
             "openrouter",
@@ -70,10 +72,28 @@ def assigned_split_test():
         LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="off"),
         LLM("openrouter", "openai/gpt-6-luna", temperature=1, reasoning="medium"),
     ]
-    for treatments, prompts in ((ASSIGNED_SPLITS, prompt_asr_v1), (FRESH_SPLITS, prompt_fa_v1)):
-        run_models("assigned_split_test", treatments, models, prompts, n=5)
+
+
+def run_fresh_allocations(treatments, models):
+    run_models("baseline_check", treatments, models, prompt_fa_v1, n=5)
+
+
+def baseline_check():
+    models = one_shot_models()
+    run_fresh_allocations(FRESH_SPLITS | FRESH_EX_POST_SPLITS, models)
+    run_models("baseline_check", ASSIGNED_SPLITS, models, prompt_asr_v1, n=5)
+
+
+def include_history():
+    models = one_shot_models()
+    equalizing = [name for name, (c, h) in HISTORY_SPLITS.items() if c + h == 10]
+    other = [name for name in HISTORY_SPLITS if name not in equalizing]
+
+    treatments = equalizing[:]  ## focus on ex-ante equalizing now
+    run_models("include_history", treatments, models, prompt_asr_history_v1, n=5)
 
 
 if __name__ == "__main__":
-    milestone_2()
-    assigned_split_test()
+    milestone_2_main_treatments()
+    baseline_check()
+    include_history()

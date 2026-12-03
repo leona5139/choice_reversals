@@ -21,10 +21,13 @@ from simulation.treatments import tasks_in
 
 # Shared treatments, plot settings, and model labels
 FIG1_TREATMENTS = ("4A_4AR", "4P_4AR")
+FIG1_FRAMES = ("Panel A: Ex Ante Frame", "Panel B: Ex Post Frame")
 MAIN_TREATMENTS = ("2A2P_4AR", "2P2A_4AR", "4A_4AR", "4P_4AR")
 FIGURE_DPI = 320
 COMPARISON_RED = "#a1421b"
-LABELS = ["Over-\ncompensating", "Ex ante\nequalizing", "Mixed\n", "Ex post\nequalizing", "Reinforcing\n"]
+LABELS = dict(zip(CATEGORIES, ("Over-\ncompensating", "Ex ante\nequalizing", "Mixed\n",
+                               "Ex post\nequalizing", "Reinforcing\n")))
+MODEL_TICKS = {**LABELS, "overcompensating": "Overcom-\npensating", "reinforcing": "Rein-\nforcing"}
 CHOICE_FIELDS = ("treatment", "period", "category", "consistency",
                  "count", "percent", "n_players", "n_respondents", "n_choices")
 REPORT_NAMES = {
@@ -86,9 +89,14 @@ def overview(rows, folder):
 
 # Shared panels for Figures 1–3
 
-def draw_panel(ax, records, title, levels=None, frame="A"):
+def choice_order(answer):
+    first = "ex_ante_equalizing" if answer == "initial" else "ex_post_equalizing"
+    return (first, *(category for category in CATEGORIES if category != first))
+
+
+def draw_panel(ax, records, title, levels=None, frame="A", tick_labels=LABELS):
     ax.set_title(title, fontsize=11)
-    ax.set_xticks(range(len(LABELS)), LABELS, fontsize=9, va="top")
+    ax.set_xticks(range(len(tick_labels)), list(tick_labels.values()), fontsize=9, va="top")
     ax.set_ylim(0, 100)
     ax.set_ylabel("Choices (%)", fontsize=9)
     ax.set_axisbelow(True)
@@ -102,7 +110,7 @@ def draw_panel(ax, records, title, levels=None, frame="A"):
     for level in levels or [None]:
         heights = [sum(r["percent"] for r in records
                        if r["category"] == category and r["consistency"] == level)
-                   for category in CATEGORIES]
+                   for category in tick_labels]
         color = plt.cm.Greys(0.25 + 0.65 * level) if level is not None else "0.3"
         ax.bar(range(5), heights, bottom=bottom, color=color, edgecolor="white", linewidth=0.4)
         bottom = [a + b for a, b in zip(bottom, heights)]
@@ -139,6 +147,66 @@ def save_paper_figure(png, panels, figsize, top, legend_position):
     plt.close(fig)
 
 
+def save_model_page(png, models, field, panels, title, levels, legend_title):
+    ncols = len(panels)
+    width = 10 if ncols == 2 else 12.8
+    row_height = 2.25 if ncols == 2 else 2.55
+    fig = plt.figure(figsize=(width, 1.1 + row_height * len(models)), layout="constrained")
+    if ncols == 3:
+        fig.get_layout_engine().set(h_pad=0.12)
+    fig.suptitle(title, fontsize=14)
+    grid = fig.add_gridspec(1 + 2 * len(models), ncols,
+                            height_ratios=[0.28] + [0.24, 1.75] * len(models))
+    for col, (_, heading) in enumerate(panels):
+        strip = fig.add_subplot(grid[0, col])
+        strip.set(xticks=[], yticks=[], facecolor="0.81")
+        strip.text(0.5, 0.5, heading, ha="center", va="center", fontsize=12)
+
+    for row, (label, group) in enumerate(models):
+        heading = fig.add_subplot(grid[2 * row + 1, :])
+        heading.set_axis_off()
+        heading.text(0.5, 0.5, label, ha="center", va="center", fontsize=12, fontweight="bold")
+        for col, (key, _) in enumerate(panels):
+            records = [r for r in group if r[field] == key]
+            n = records[0]["n_choices"] if records else 0
+            ax = fig.add_subplot(grid[2 * row + 2, col])
+            order = choice_order("revision" if key in ("final", "changes") else "initial")
+            draw_panel(ax, records, f"{n} choices", levels, frame="P" if key == "4P_4AR" else "A",
+                       tick_labels={c: MODEL_TICKS[c] for c in order})
+            ax.set_xlim(-0.4, len(order) - 0.6)
+            ax.tick_params(axis="both", labelsize=11)
+            if col:
+                ax.set_ylabel("")
+                ax.tick_params(axis="y", labelleft=False)
+
+    handles = [Patch(facecolor=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
+    fig.legend(handles=handles, title=legend_title, loc="outside lower center", ncol=4)
+    fig.savefig(png, dpi=FIGURE_DPI)
+    plt.close(fig)
+
+
+def save_model_figures(png, table, by, field, panels, title, per_page, legend_title="Consistency"):
+    groups = group_rows(table, by)
+    labels, shared_settings = model_labels(groups, short=True)
+    models = []
+    for label, group in zip(labels, groups.values()):
+        heading = f"{label} · {shared_settings}" if shared_settings else label.replace("\n", " · ")
+        models.append((heading, group))
+    levels = sorted({r["consistency"] for r in table if r["consistency"] is not None})
+    pages = {png: models}
+    prefix = f"{png.stem}_part_"
+    if len(models) > per_page:
+        for part, start in enumerate(range(0, len(models), per_page), 1):
+            pages[png.with_stem(f"{prefix}{part}")] = models[start:start + per_page]
+    for path, page in pages.items():
+        save_model_page(path, page, field, panels, title, levels, legend_title)
+    # A smaller rerun must not leave old pages for the report to pick up.
+    for old in png.parent.glob(f"{prefix}*.png"):
+        if old.stem.removeprefix(prefix).isdecimal() and old not in pages:
+            old.unlink()
+    return list(pages)
+
+
 # 01, 04 — Figure 1. Initial choices in 4A and 4P, pooled and by model
 
 def figure_1_choices(rows, by=()):
@@ -147,27 +215,13 @@ def figure_1_choices(rows, by=()):
 
 
 def save_figure_1(table, png, suptitle, by=()):
-    if not by:
-        panels = [(title, [r for r in table if r["treatment"] == treatment])
-                  for title, treatment in zip(("Panel A: Ex Ante Frame", "Panel B: Ex Post Frame"), FIG1_TREATMENTS)]
-        save_paper_figure(png, panels, (11, 6.4), 67, "upper right")
-        return
-    levels = sorted({r["consistency"] for r in table if r["consistency"] is not None})
-    groups = group_rows(table, by)
-    labels, settings = model_labels(groups)
-    fig, axes = plt.subplots(len(groups), 2, figsize=(11, 2.8 * len(groups)), squeeze=False,
-                             layout="constrained")
-    fig.suptitle(f"{suptitle}\n{settings}".rstrip(), fontsize=14)
-    for index, (label, group) in enumerate(zip(labels, groups.values())):
-        for col, treatment in enumerate(FIG1_TREATMENTS):
-            records = [r for r in group if r["treatment"] == treatment]
-            n = records[0]["n_choices"] if records else 0
-            title = f"{label}\n{treatment} | {n} choices"
-            draw_panel(axes[index, col], records, title, levels, frame="A" if col == 0 else "P")
-    handles = [Patch(facecolor=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
-    fig.legend(handles=handles, title="Consistency within rounds 1–4", loc="outside lower center", ncol=4)
-    fig.savefig(png, dpi=FIGURE_DPI)
-    plt.close(fig)
+    frames = list(zip(FIG1_TREATMENTS, FIG1_FRAMES))
+    if by:
+        return save_model_figures(png, table, by, "treatment", frames, suptitle, per_page=4,
+                                  legend_title="Consistency within rounds 1–4")
+    panels = [(title, [r for r in table if r["treatment"] == treatment]) for treatment, title in frames]
+    save_paper_figure(png, panels, (11, 6.4), 67, "upper right")
+    return [png]
 
 
 def figure_1(rows, folder, by_model=False):
@@ -176,8 +230,7 @@ def figure_1(rows, folder, by_model=False):
     table = figure_1_choices(rows, by)
     csv = write_csv(folder / f"{stem}.csv", table, (*by, *CHOICE_FIELDS))
     png = folder / f"{stem}.png"
-    save_figure_1(table, png, "Figure 1. Initial choices by model (rounds 1–4)", by)
-    return [csv, png]
+    return [csv, *save_figure_1(table, png, "Figure 1. Initial choices by model (rounds 1–4)", by)]
 
 
 def figure_1_by_model(rows, folder):
@@ -236,23 +289,9 @@ def figure_3(rows, folder, by_model=False):
         panels = [(title, [r for r in table if r["panel"] == panel]) for panel, _, title in FIG3_PANELS]
         save_paper_figure(png, panels, (15, 7.5), 86, "best")
         return files + [png]
-    levels = sorted({r["consistency"] for r in table if r["consistency"] is not None})
-    panel_groups = group_rows(table, by)
-    labels, settings = model_labels(panel_groups)
-    fig, axes = plt.subplots(len(panel_groups), 3, figsize=(15, 2.8 * len(panel_groups)), squeeze=False,
-                             layout="constrained")
-    fig.suptitle(f"Figure 3. Original and final choices by model (all treatments, rounds 5–8)\n{settings}".rstrip(),
-                 fontsize=14)
-    for row, (label, group) in enumerate(zip(labels, panel_groups.values())):
-        for col, (panel, _field, title) in enumerate(FIG3_PANELS):
-            records = [r for r in group if r["panel"] == panel]
-            title = f"{label}\n{title} | {records[0]['n_choices']} choices"
-            draw_panel(axes[row, col], records, title, levels)
-    handles = [Patch(facecolor=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
-    fig.legend(handles=handles, title="Consistency", loc="outside lower center", ncol=4)
-    fig.savefig(png, dpi=FIGURE_DPI)
-    plt.close(fig)
-    return files + [png]
+    panels = [(key, title) for key, _, title in FIG3_PANELS]
+    return files + save_model_figures(png, table, by, "panel", panels,
+                                      "Figure 3. Original and final choices by model (rounds 5–8)", per_page=6)
 
 
 def figure_3_by_model(rows, folder):
@@ -281,7 +320,7 @@ def save_tvd_heatmap(path, setups, blocks, scores):
     reds = LinearSegmentedColormap.from_list("comparison_red", ["#fff8f5", COMPARISON_RED])
     image = ax.imshow(scores, aspect="auto", cmap=reds.with_extremes(bad="0.9"),
                       interpolation="nearest", vmin=0, vmax=1)
-    fig.suptitle(f"Initial choices vs. humans · {len(blocks)} blocks", fontsize=15)
+    fig.suptitle("Initial choices vs. humans", fontsize=15)
     labels, settings = model_labels(setups)
     if settings:
         ax.set_title(settings, loc="left", fontsize=10)
@@ -476,14 +515,17 @@ def comparison_tables_12_blocks(rows, folder):
     return comparison_tables(rows, folder, BLOCKS_12, "13_summary_12_blocks")
 
 
-# 10, 11, 14, 15 — Assigned-split revisions and fresh allocations
+# 10–11, 14–15, 19–20 — Assigned-split revisions and fresh allocations
 
-SPLIT_COLORS = ("#75899b", "#abb79e", "#dcd0b4", "#b18477", "#766774")
-SPLIT_LABELS = ("Overcompensating", "Ex Ante Equalizing", "Mixed", "Ex Post Equalizing", "Reinforcing")
+SPLIT_COLORS = {"overcompensating": "#75899b", "ex_ante_equalizing": "#abb79e", "mixed": "#dcd0b4",
+                "ex_post_equalizing": "#b18477", "reinforcing": "#766774"}
 MIDPOINT_MARKER = dict(marker="D", markerfacecolor="white", color="0.15", linestyle="none")
 ASR_HEADING = ("Baseline choice – LLM revision",
-               "Given the computer’s allocation and an assigned ex ante equalizing split")
-FA_HEADING = ("Baseline choice – LLM allocation", "Given the computer’s split before the draw")
+               "The LLM sees the computer’s allocation and its assigned ex ante equalizing split.\n"
+               "We reveal that one of its tickets won and ask it to keep or revise the split.")
+FA_HEADING = ("Baseline choice – LLM allocation (ex ante frame)", "Given the computer’s split before the draw")
+FA_EX_POST_HEADING = ("Baseline choice – LLM allocation (ex post frame)",
+                      "The LLM sees the computer’s split and learns one of its tickets won.")
 
 
 def category_counts(rows, answer):
@@ -491,10 +533,11 @@ def category_counts(rows, answer):
     return {c: counts[c] for c in CATEGORIES}
 
 
-def stack_choices(ax, positions, records, horizontal=False):
+def stack_choices(ax, positions, records, categories, horizontal=False):
     bottom = [0] * len(records)
-    for category, color in zip(CATEGORIES, SPLIT_COLORS):
-        shares = [100 * row[category] / row["n_choices"] for row in records]
+    for category in categories:
+        color = SPLIT_COLORS[category]
+        shares = [100 * row[category] / row["n_choices"] if row["n_choices"] else 0 for row in records]
         if horizontal:
             ax.barh(positions, shares, left=bottom, height=0.65, color=color)
         else:
@@ -511,14 +554,14 @@ def split_figure(size, heading):
     return fig, body
 
 
-def split_panels(groups, labels, heading, midpoint_field):
+def split_panels(groups, labels, heading, midpoint_field, categories):
     nrows = (len(groups) + 1) // 2
     fig, body = split_figure((10, 2 + 2.65 * nrows), heading)
     axes = body.subplots(nrows, 2, squeeze=False, sharey=True,
                          gridspec_kw={"wspace": 0.09, "hspace": 0.13})
     for i, (ax, label, group) in enumerate(zip(axes.flat, labels, groups.values())):
         unequal = [r for r in group if r["computer_a"] != 5]
-        stack_choices(ax, [r["computer_a"] for r in unequal], unequal)
+        stack_choices(ax, [r["computer_a"] for r in unequal], unequal, categories)
         for r in group:
             if r["computer_a"] == 5:
                 ax.plot(5, 100 * r[midpoint_field] / r["n_choices"], **MIDPOINT_MARKER)
@@ -531,8 +574,8 @@ def split_panels(groups, labels, heading, midpoint_field):
     return fig
 
 
-def save_split_figure(fig, png, extra_handles=(), ncols=5):
-    handles = [Patch(color=color, label=label) for color, label in zip(SPLIT_COLORS, SPLIT_LABELS)]
+def save_split_figure(fig, png, categories, extra_handles=(), ncols=5):
+    handles = [Patch(color=SPLIT_COLORS[c], label=c.replace("_", " ").title()) for c in categories]
     fig.legend(handles=[*handles, *extra_handles], loc="outside lower center", ncols=ncols,
                frameon=False, fontsize=9)
     fig.savefig(png, dpi=FIGURE_DPI)
@@ -551,12 +594,13 @@ def choices_by_model(rows, folder, answer, stem, heading):
     labels, _ = model_labels(groups, short=True)
     fig, body = split_figure((9.5, 2 + 0.55 * len(table)), heading)
     ax = body.subplots()
-    stack_choices(ax, range(len(table)), table, horizontal=True)
+    categories = choice_order(answer)
+    stack_choices(ax, range(len(table)), table, categories, horizontal=True)
     ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
     ax.invert_yaxis()
     ax.set(xlim=(0, 100), xlabel="Share of replies", xticks=range(0, 101, 25))
     ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-    return [csv, save_split_figure(fig, folder / f"{stem}.png")]
+    return [csv, save_split_figure(fig, folder / f"{stem}.png", categories)]
 
 
 def choices_by_split(rows, folder, answer, stem, heading):
@@ -577,8 +621,9 @@ def choices_by_split(rows, folder, answer, stem, heading):
                     (*MODEL_FIELDS, "computer_a", "n_choices", *CATEGORIES, midpoint_field))
     labels, _ = model_labels(panels, short=True)
     midpoint = Line2D([], [], label="Chose 5/5 at midpoint", **MIDPOINT_MARKER)
-    fig = split_panels(panels, labels, heading, midpoint_field)
-    return [csv, save_split_figure(fig, folder / f"{stem}.png", [midpoint], 3)]
+    categories = choice_order(answer)
+    fig = split_panels(panels, labels, heading, midpoint_field, categories)
+    return [csv, save_split_figure(fig, folder / f"{stem}.png", categories, [midpoint], 3)]
 
 
 def asr_choices(rows, folder):
@@ -595,3 +640,61 @@ def fa_choices(rows, folder):
 
 def fa_choices_by_split(rows, folder):
     return choices_by_split(rows, folder, "initial", "15_fa_choices_by_split", FA_HEADING)
+
+
+def fa_ex_post_choices(rows, folder):
+    return choices_by_model(rows, folder, "initial", "19_fa_ex_post_by_model", FA_EX_POST_HEADING)
+
+
+def fa_ex_post_choices_by_split(rows, folder):
+    return choices_by_split(rows, folder, "initial", "20_fa_ex_post_by_split", FA_EX_POST_HEADING)
+
+
+# 16–18 — Counterfactual revisions with an inserted reply
+
+HISTORY_TITLE = "Counterfactuals – LLM revision with an inserted reply"
+
+
+def history_ea_choices(rows, folder, by_split=False):
+    selected = [r for r in rows if r["initial_a"] == 10 - r["computer_a"] and r["revision_a"] is not None]
+    if not selected:
+        return []
+    heading = (HISTORY_TITLE, "The inserted reply gives the ex ante equalizing split")
+    if by_split:
+        return choices_by_split(selected, folder, "revision", "17_asr_history_ea_by_split", heading)
+    return choices_by_model(selected, folder, "revision", "16_asr_history_ea_by_model", heading)
+
+
+def history_ea_choices_by_split(rows, folder):
+    return history_ea_choices(rows, folder, by_split=True)
+
+
+def history_revisions(rows, folder):
+    replies = [r for r in rows if r["revision_offered"] and r["revision_a"] is not None]
+    table = []
+    for category in choice_order("initial"):
+        group = [r for r in replies if r["initial_category"] == category]
+        table.append({"inserted_category": category, "n_choices": len(group), **category_counts(group, "revision")})
+
+    stem = "18_asr_history_revisions"
+    heading = (HISTORY_TITLE, "Final choices by inserted allocation, across model settings")
+    fig, body = split_figure((10, 5.2), heading)
+    ax = body.subplots()
+    categories = choice_order("revision")
+    stack_choices(ax, range(len(table)), table, categories, horizontal=True)
+    labels = [r["inserted_category"].replace("_", " ").title() for r in table]
+    ax.set_yticks(range(len(table)), [f"{label}  (n={r['n_choices']})" for label, r in zip(labels, table)])
+    ax.invert_yaxis()
+    ax.set(xlim=(0, 100), xlabel="Share of final replies", ylabel="Inserted allocation", xticks=range(0, 101, 25))
+    ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+
+    midpoint = [r for r in replies if r["computer_a"] == 5]
+    if midpoint:
+        even = sum(r["revision_a"] == 5 for r in midpoint)
+        table.append({"inserted_category": "computer_5_5", "n_choices": len(midpoint),
+                      "final_5_5": even, "other_final": len(midpoint) - even})
+        body.supxlabel(f"Computer split 5/5 (n={len(midpoint)}) · {even}/{len(midpoint)} final replies chose 5/5",
+                       fontsize=10)
+    csv = write_csv(folder / f"{stem}.csv", table, ("inserted_category", "n_choices", *CATEGORIES,
+                                                    "final_5_5", "other_final"))
+    return [csv, save_split_figure(fig, folder / f"{stem}.png", categories)]

@@ -5,6 +5,8 @@ Preview a treatment with the default prompt or specify a prompt module.
     uv run python -m simulation.run 2A2P_4AR prompt.prompt_a
     uv run python -m simulation.run ASR_0_EA
     uv run python -m simulation.run FA_0
+    uv run python -m simulation.run FA_7_P
+    uv run python -m simulation.run ASR_7_H3
 """
 import importlib
 import json
@@ -18,12 +20,16 @@ from concurrent.futures import ThreadPoolExecutor
 from simulation import game
 from simulation.parse import ask_with_retry
 from simulation.results import RESULTS_ROOT, append_jsonl, load_players
-from simulation.treatments import ONE_SHOT_SPLITS, build_outline, describe, tasks_in
+from simulation.treatments import (
+    FRESH_EX_POST_SPLITS, HISTORY_SPLITS, ONE_SHOT_SPLITS, build_outline, describe, tasks_in,
+)
 
 ROUND_PLACEHOLDERS = {"round", "computer_a", "computer_b"}
 ALLOWED_PLACEHOLDERS = {
     "INSTRUCTIONS": set(),
     "ALLOCATION": ROUND_PLACEHOLDERS,
+    "ALLOCATION_EX_ANTE": ROUND_PLACEHOLDERS,
+    "ALLOCATION_EX_POST": ROUND_PLACEHOLDERS,
     "GROUP_REVEAL": ROUND_PLACEHOLDERS | {"group"},
     "REVISION": ROUND_PLACEHOLDERS | {"group", "choice_a", "choice_b"},
     "OUTCOME_A": ROUND_PLACEHOLDERS | {"group", "ticket", "household"},
@@ -45,12 +51,15 @@ class Conversation:
     def add_information(self, text):
         self.unsent_information.append(text)
 
-    def ask(self, question, get_answer):
+    def add_question(self, question):
         for text in self.unsent_information:
             self.messages.append({"role": "user", "content": text})
         self.unsent_information = []
 
         self.messages.append({"role": "user", "content": question})
+
+    def ask(self, question, get_answer):
+        self.add_question(question)
         choice, reply_text, cost = get_answer(list(self.messages))
         self.messages.append({"role": "assistant", "content": reply_text})
         return choice, cost
@@ -122,8 +131,10 @@ def new_rounds(treatment):
         else:
             computer = game.computer_allocation(round_number)
         initial = draw = None
-        if task == "ASR":
-            initial = {"A": computer["B"], "B": computer["A"]}
+        if task == "ASR" or treatment in HISTORY_SPLITS:
+            initial_a = HISTORY_SPLITS[treatment][1] if treatment in HISTORY_SPLITS else computer["B"]
+            initial = {"A": initial_a, "B": 10 - initial_a}
+        if initial is not None or treatment in FRESH_EX_POST_SPLITS:
             draw = {"group": "participant", "ticket": None}
         rounds[round_number] = {
             "round": round_number,
@@ -134,6 +145,8 @@ def new_rounds(treatment):
             "draw": draw,
             "winner": None,
         }
+        if treatment in HISTORY_SPLITS:
+            rounds[round_number]["initial_source"] = "inserted"
     return rounds
 
 
@@ -155,8 +168,12 @@ def run_player(treatment, prompts, seed, get_answer):
         if step["kind"] == "message":
             conversation.add_information(fill_slot(prompts, step["slot"], this_round))
 
-        elif step["kind"] == "ask":
+        elif step["kind"] in ("ask", "insert_reply"):
             question = fill_slot(prompts, step["slot"], this_round) + "\n\n" + prompts.RESPONSE_FORMAT
+            if step["kind"] == "insert_reply":
+                conversation.add_question(question)
+                conversation.messages.append({"role": "assistant", "content": json.dumps(this_round["initial"])})
+                continue
             choice, cost = conversation.ask(question, get_answer)
             answer_field = "revision" if step["slot"] == "REVISION" else "initial"
             this_round[answer_field] = choice
@@ -191,7 +208,9 @@ def run_player(treatment, prompts, seed, get_answer):
 
 
 def player_seed(run_name, treatment, player_number):
-    # Depends only on the treatment and player number, so every model sees the same draws.
+    # Keep the same seeds as the baseline players saved before the run was renamed.
+    if run_name == "baseline_check":
+        run_name = "assigned_split_test"
     return zlib.crc32(f"{run_name}|{treatment}|{player_number}".encode())
 
 
@@ -257,9 +276,14 @@ def dry_run(treatment, prompts):
     print(f"=== outline: {treatment} ===")
     print(describe(outline))
 
-    print(f"\n=== conversation ({prompts.__name__}; every answer is {example_answer}) ===")
+    print(f"\n=== conversation ({prompts.__name__}; example API reply {example_answer}) ===")
+    inserted = treatment in HISTORY_SPLITS
     for number, message in enumerate(record["messages"], start=1):
-        print(f"\n[{number}] {message['role'].upper()}")
+        role = message["role"].upper()
+        if inserted and role == "ASSISTANT":
+            role += " (inserted)"
+            inserted = False
+        print(f"\n[{number}] {role}")
         print(message["content"])
 
     if record["unsent"]:
@@ -279,7 +303,11 @@ def dry_run(treatment, prompts):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit("usage: uv run python -m simulation.run <treatment> [prompts_module]")
-    task = tasks_in(sys.argv[1])[0]
-    default_prompt = {"ASR": "prompt.prompt_asr_v1", "FA": "prompt.prompt_fa_v1"}.get(task, "prompt.prompt_a")
+    treatment = sys.argv[1]
+    if treatment in HISTORY_SPLITS:
+        default_prompt = "prompt.prompt_asr_history_v1"
+    else:
+        task = tasks_in(treatment)[0]
+        default_prompt = {"ASR": "prompt.prompt_asr_v1", "FA": "prompt.prompt_fa_v1"}.get(task, "prompt.prompt_a")
     prompts_module = sys.argv[2] if len(sys.argv) > 2 else default_prompt
-    dry_run(sys.argv[1], importlib.import_module(prompts_module))
+    dry_run(treatment, importlib.import_module(prompts_module))

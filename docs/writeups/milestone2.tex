@@ -10,8 +10,9 @@
 \newcommand{\head}[1]{\par\vspace{1pt}\noindent\textbf{#1}\hspace{.3em}}
 \newcommand{\titleline}[1]{{\LARGE\bfseries #1\par}\vspace{3pt}}
 \newcommand{\subline}[1]{{\large\bfseries #1\par}}
-\newcommand{\analysispath}{output/analysis/milestone_2}
-\IfFileExists{\analysispath/09_summary_6_blocks.tex}{}{\edef\analysispath{../../\analysispath}}
+\newcommand{\reporoot}{.}
+\IfFileExists{output/analysis/milestone_2/09_summary_6_blocks.tex}{}{\renewcommand{\reporoot}{../..}}
+\newcommand{\analysispath}{\reporoot/output/analysis/milestone_2}
 \begin{document}
 {\small IST 597-005\quad Group 4\quad Milestone 2}\par
 \titleline{Choice reversals in household lotteries}
@@ -38,15 +39,7 @@ Ishan Shivansh Bangroo\quad Zhi-Hong Jian\quad Tara Liu\quad Leona Pierce\footno
 \head{Interface.} We called \url{https://openrouter.ai/api/v1/chat/completions}. The OpenRouter client reads \texttt{OPENROUTER\_API\_KEY} from the environment or local \texttt{.env} and sends it as a bearer credential. Requests supplied the model identifier, conversation messages and temperature 1.0. For reasoning, on/off supplied an enabled flag, medium/high supplied an effort level, and default omitted the override. These are requested settings. The saved histories do not establish which internal computation a provider used.
 
 {\centering\small\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}ll@{}}\toprule
-Model identifier in the records & Reasoning requested\\\midrule
-\texttt{anthropic/claude-haiku-5.5} & off, medium\\
-\texttt{deepseek/deepseek-v4.1-flash-1017} & off, high\\
-\texttt{google/gemini-3.8-flash} & medium\\
-\texttt{google/gemma-4-31b-it} & off, on (earlier sample used default)\\
-\texttt{openai/gpt-6-luna} & off, medium\\
-\texttt{qwen/qwen3.8-flash} & off, medium\\\bottomrule
-\end{tabular}\par}
+\input{\reporoot/docs/assets/milestone2_model_settings.tex}\par}
 
 \head{Records and checks.} Each main setting has 20 conversations per condition. Another 40 Gemma conversations used the default reasoning setting (10 per condition). Appendices B and C identify that earlier sample as Gemma default. The parser reads the last JSON object and accepts two whole, nonnegative counts summing to ten. The runner allows up to four attempts per question. Of the 8,246 accepted replies across all 920 records, 1,758 contained text outside the requested standalone object. All saved replies parsed to the recorded allocations. The full request-attempt log is unavailable.
 

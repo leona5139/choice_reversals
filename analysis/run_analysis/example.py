@@ -1,12 +1,21 @@
 """Run with: uv run python -m analysis.run_analysis.example"""
 
+import json
+from pathlib import Path
+
 from analysis.analyses import MAIN_TREATMENTS
 from analysis.handler import run_analysis
 from simulation.results import load_players
-from simulation.treatments import ONE_SHOT_SPLITS
+from simulation.treatments import (
+    ASSIGNED_SPLITS,
+    FRESH_EX_POST_SPLITS,
+    FRESH_SPLITS,
+    HISTORY_SPLITS,
+)
 
 MAIN_RUN = "milestone_2"
-ALLOCATION_RUN = "assigned_split_test"
+BASELINE_RUN = "baseline_check"
+HISTORY_RUN = "include_history"
 
 MAIN_ANALYSIS_IDS = [
     0,  # Overview by treatment and task
@@ -20,45 +29,85 @@ MAIN_ANALYSIS_IDS = [
     8,  # 5/5 rates before and after revision offers
     9,  # Six-block report table (CSV and TeX)
 ]
-ALLOCATION_ANALYSIS_IDS = [
+BASELINE_ALLOCATION_ANALYSIS_IDS = [
     10,  # Assigned-split revisions by model
     11,  # Assigned-split revisions by computer allocation
-    14,  # Fresh allocations by model
-    15,  # Fresh allocations by computer allocation
+    14,  # Ex ante fresh allocations by model
+    15,  # Ex ante fresh allocations by computer allocation
+    19,  # Ex post fresh allocations by model
+    20,  # Ex post fresh allocations by computer allocation
+]
+HISTORY_ANALYSIS_IDS = [
+    16,  # Ex ante equalizing inserted splits, by model
+    17,  # Ex ante equalizing inserted splits, by computer allocation
+    18,  # All inserted splits, final choices by starting category
 ]
 
 
+def save_thread_examples(players, treatments):
+    for treatment in treatments:
+        path = Path("docs/assets/player_data_example") / f"{treatment.lower()}.json"
+        threads = [p["messages"] for p in players if p["treatment"] == treatment]
+        if not threads:
+            path.unlink(missing_ok=True)
+        elif not path.exists() or json.loads(path.read_text())["messages"] not in threads:
+            path.write_text(json.dumps({"messages": threads[0]}, ensure_ascii=False, indent=2) + "\n")
+
+
 def main():
+    baseline_treatments = (
+        ASSIGNED_SPLITS.keys() | FRESH_SPLITS.keys() | FRESH_EX_POST_SPLITS.keys()
+    )
     main_players = [
         p
         for p in load_players(MAIN_RUN)
         if p["run_name"] == MAIN_RUN and p.get("treatment") in MAIN_TREATMENTS
     ]
-    allocation_players = [
+    baseline_players = [
         p
-        for p in load_players(ALLOCATION_RUN)
-        if p["run_name"] == ALLOCATION_RUN and p.get("treatment") in ONE_SHOT_SPLITS
+        for p in load_players(BASELINE_RUN)
+        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments
     ]
-    if not main_players and not allocation_players:
-        raise SystemExit(f"No matching players in {MAIN_RUN} or {ALLOCATION_RUN}.")
+    history_players = [
+        p
+        for p in load_players(HISTORY_RUN)
+        if p["run_name"] == HISTORY_RUN and p["treatment"] in HISTORY_SPLITS
+    ]
 
+    folders = []
     if main_players:
-        run_analysis(
+        folder = run_analysis(
             main_players,
             {"analysis_name": "final_test_main", "run_name": MAIN_RUN},
             MAIN_ANALYSIS_IDS,
         )
-    else:
-        print(f"No matching players in {MAIN_RUN}.")
+        folders.append(folder)
 
-    if allocation_players:
-        run_analysis(
-            allocation_players,
-            {"analysis_name": "final_test_allocations", "run_name": ALLOCATION_RUN},
-            ALLOCATION_ANALYSIS_IDS,
+    if baseline_players:
+        folder = run_analysis(
+            baseline_players,
+            {"analysis_name": "final_test_allocations", "run_name": BASELINE_RUN},
+            BASELINE_ALLOCATION_ANALYSIS_IDS,
         )
-    else:
-        print(f"No matching players in {ALLOCATION_RUN}.")
+        folders.append(folder)
+
+    if history_players:
+        folder = run_analysis(
+            history_players,
+            {"analysis_name": "final_test_history", "run_name": HISTORY_RUN},
+            HISTORY_ANALYSIS_IDS,
+        )
+        folders.append(folder)
+
+    save_thread_examples(baseline_players, ["FA_7", "FA_7_P", "ASR_7_EA"])
+    save_thread_examples(history_players, ["ASR_7_H3"])
+    # The presentation imports only outputs produced for this selection.
+    with Path("docs/assets/presentation_outputs.tex").open("w") as out:
+        for folder in folders:
+            out.write(f"\\savedoutput{{{folder.name}}}\n")
+            for name in json.loads((folder / "metadata.json").read_text())["files"]:
+                if name.endswith((".png", ".tex")):
+                    out.write(f"\\savedoutput{{{Path(name).stem}}}\n")
 
 
 if __name__ == "__main__":

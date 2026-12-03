@@ -6,7 +6,7 @@ import subprocess
 
 from analysis import analyses
 from analysis.utils import round_rows, write_csv
-from simulation.treatments import ASSIGNED_SPLITS, FRESH_SPLITS
+from simulation.treatments import ASSIGNED_SPLITS, FRESH_EX_POST_SPLITS, FRESH_SPLITS, HISTORY_SPLITS
 
 ANALYSES = {
     # Count initial choices, skips, revision offers, and changes by model setting, treatment, and task.
@@ -42,6 +42,16 @@ ANALYSES = {
     14: (analyses.fa_choices, FRESH_SPLITS),
     # Fresh allocations at each computer split, with a separate 5/5 rate at the midpoint.
     15: (analyses.fa_choices_by_split, FRESH_SPLITS),
+    # Counterfactual revisions by model across unequal computer splits with an ex ante equalizing inserted reply.
+    16: (analyses.history_ea_choices, HISTORY_SPLITS),
+    # The same starting rule by computer split, including the 5/5 midpoint.
+    17: (analyses.history_ea_choices_by_split, HISTORY_SPLITS),
+    # Final choice shares by inserted choice category, pooling models and counting keeps.
+    18: (analyses.history_revisions, HISTORY_SPLITS),
+    # Fresh choices after the winning-group reveal, pooled across unequal computer splits.
+    19: (analyses.fa_ex_post_choices, FRESH_EX_POST_SPLITS),
+    # Ex post fresh choices at each computer split, with the 5/5 rate at the midpoint.
+    20: (analyses.fa_ex_post_choices_by_split, FRESH_EX_POST_SPLITS),
 }
 
 

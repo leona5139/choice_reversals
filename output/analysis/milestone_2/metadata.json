@@ -4,7 +4,7 @@
   "title": "Milestone 2 analysis",
   "selection": "All rounds from milestone_2 for 2A2P_4AR, 2P2A_4AR, 4A_4AR, 4P_4AR",
   "notes": "",
-  "timestamp": "2026-11-25T20:36:29.762164+00:00",
+  "timestamp": "2026-12-02T23:39:22.326461+00:00",
   "analysis_ids": [
     0,
     1,
@@ -943,7 +943,7 @@
     "2P2A_4AR|qwen/qwen3.8-flash|t=1|r=medium|prompt_a|18",
     "2P2A_4AR|qwen/qwen3.8-flash|t=1|r=medium|prompt_a|19"
   ],
-  "git_commit": "4281346ced1e1ba83671490c68b099b6626fd3c8",
+  "git_commit": "cb4af532b85b25e14baa34b6c8c5d48a57cee079",
   "files": [
     "decisions.csv",
     "00_overview.csv",
@@ -955,8 +955,13 @@
     "03_fig3_revisions.png",
     "04_fig1_by_model.csv",
     "04_fig1_by_model.png",
+    "04_fig1_by_model_part_1.png",
+    "04_fig1_by_model_part_2.png",
+    "04_fig1_by_model_part_3.png",
     "05_fig3_by_model.csv",
     "05_fig3_by_model.png",
+    "05_fig3_by_model_part_1.png",
+    "05_fig3_by_model_part_2.png",
     "06_tvd_6_blocks.csv",
     "06_tvd_6_blocks.png",
     "07_5_5_frames.csv",
