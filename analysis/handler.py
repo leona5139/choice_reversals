@@ -6,7 +6,7 @@ import subprocess
 
 from analysis import analyses
 from analysis.utils import round_rows, write_csv
-from simulation.treatments import ASSIGNED_SPLITS, FRESH_EX_POST_SPLITS, FRESH_SPLITS, HISTORY_SPLITS
+from simulation.treatments import ASSIGNED_SPLITS, FRESH_EX_POST_SPLITS, FRESH_SPLITS, HISTORY_SPLITS, STATED_PREFERENCES
 
 ANALYSES = {
     # Count initial choices, skips, revision offers, and changes by model setting, treatment, and task.
@@ -52,6 +52,8 @@ ANALYSES = {
     19: (analyses.fa_ex_post_choices, FRESH_EX_POST_SPLITS),
     # Ex post fresh choices at each computer split, with the 5/5 rate at the midpoint.
     20: (analyses.fa_ex_post_choices_by_split, FRESH_EX_POST_SPLITS),
+    # Stated fairness principles: the question and each model setting's written responses.
+    21: (analyses.stated_preferences, STATED_PREFERENCES),
 }
 
 
@@ -63,14 +65,15 @@ def run_analysis(players, metadata, analysis_ids):
     if unknown:
         raise ValueError(f"unknown analysis IDs: {sorted(unknown)}")
     rows = round_rows(players)
-    if not rows:
+    if not rows and not any(p["treatment"] in STATED_PREFERENCES for p in players):
         raise ValueError("selected players have no saved rounds")
     folder = Path("output") / "analysis" / metadata["analysis_name"]
     folder.mkdir(parents=True, exist_ok=True)
-    files = [write_csv(folder / "decisions.csv", rows)]
+    files = [write_csv(folder / "decisions.csv", rows)] if rows else []
     for number in selected_ids:
         analysis, treatments = ANALYSES[number]
-        eligible = [row for row in rows if row["treatment"] in treatments]
+        records = players if number == 21 else rows
+        eligible = [record for record in records if record["treatment"] in treatments]
         if eligible:
             files += analysis(eligible, folder)
         else:

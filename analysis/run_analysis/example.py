@@ -11,11 +11,13 @@ from simulation.treatments import (
     FRESH_EX_POST_SPLITS,
     FRESH_SPLITS,
     HISTORY_SPLITS,
+    STATED_PREFERENCES,
 )
 
 MAIN_RUN = "milestone_2"
 BASELINE_RUN = "baseline_check"
 COUNTERFACTUAL_RUN = "counterfactuals"
+STATED_PREFERENCE_RUN = "stated_preference"
 
 MAIN_ANALYSIS_IDS = [
     0,  # Overview by treatment and task
@@ -42,6 +44,7 @@ COUNTERFACTUAL_ANALYSIS_IDS = [
     17,  # Ex ante equalizing inserted splits, by computer allocation
     18,  # All inserted splits, final choices by starting category
 ]
+STATED_PREFERENCE_ANALYSIS_IDS = [21]  # Written responses by question and model setting
 
 
 def save_thread_examples(players, treatments):
@@ -78,6 +81,11 @@ def main():
         for p in load_players(COUNTERFACTUAL_RUN)
         if p["run_name"] == COUNTERFACTUAL_RUN and p["treatment"] in HISTORY_SPLITS
     ]
+    stated_players = [
+        p for p in load_players(STATED_PREFERENCE_RUN)
+        if p["run_name"] == STATED_PREFERENCE_RUN and p["treatment"] in STATED_PREFERENCES
+        and p["temperature"] == 0
+    ]
 
     folders = []
     if main_players:
@@ -101,6 +109,14 @@ def main():
             counterfactual_players,
             {"analysis_name": "final_test_history", "run_name": COUNTERFACTUAL_RUN},
             COUNTERFACTUAL_ANALYSIS_IDS,
+        )
+        folders.append(folder)
+
+    if stated_players:
+        folder = run_analysis(
+            stated_players,
+            {"analysis_name": STATED_PREFERENCE_RUN, "run_name": STATED_PREFERENCE_RUN, "temperature": 0},
+            STATED_PREFERENCE_ANALYSIS_IDS,
         )
         folders.append(folder)
 

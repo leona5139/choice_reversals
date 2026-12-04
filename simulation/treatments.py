@@ -44,16 +44,18 @@ def load_instances():
             raise ValueError(f"{path}: {label} splits must be unique integers from 0 to 10")
     history_splits = {f"ASR_{c}_H{h}": (c, h) for c in history["computer_a"] for h in history["inserted_a"]}
     return (names, tickets, {f"ASR_{n}_EA": n for n in splits}, {f"FA_{n}": n for n in fresh},
-            {f"FA_{n}_P": n for n in fresh_post}, history_splits)
+            {f"FA_{n}_P": n for n in fresh_post}, history_splits, data["stated_preferences"])
 
 
 (TREATMENTS, COMPUTER_TICKETS_TO_A, ASSIGNED_SPLITS,
- FRESH_SPLITS, FRESH_EX_POST_SPLITS, HISTORY_SPLITS) = load_instances()
+ FRESH_SPLITS, FRESH_EX_POST_SPLITS, HISTORY_SPLITS, STATED_PREFERENCES) = load_instances()
 ONE_SHOT_SPLITS = (ASSIGNED_SPLITS | FRESH_SPLITS | FRESH_EX_POST_SPLITS
                   | {name: c for name, (c, _) in HISTORY_SPLITS.items()})
 
 
 def tasks_in(treatment):
+    if treatment in STATED_PREFERENCES:
+        return []  # Survey questions have no lottery rounds.
     if treatment in HISTORY_SPLITS:
         return ["AR"]
     if treatment in ASSIGNED_SPLITS:
@@ -109,6 +111,8 @@ def surprise_revision_rounds(round_numbers):
 
 
 def build_outline(treatment):
+    if treatment in STATED_PREFERENCES:
+        return [step("ask", slot=treatment)]
     if treatment in HISTORY_SPLITS:
         return [step("message", slot="INSTRUCTIONS"), step("insert_reply", 1, "ALLOCATION"),
                 step("message", 1, "GROUP_REVEAL"), step("ask", 1, "REVISION")]

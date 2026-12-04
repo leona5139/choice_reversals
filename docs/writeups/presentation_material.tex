@@ -2,7 +2,8 @@
 \usepackage[letterpaper,left=.85in,right=.85in,top=.71in,bottom=.76in,footskip=.36in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\else\usepackage{fontspec}\fi
-\usepackage{booktabs,graphicx,float,caption,listings,xcolor,amssymb,etoolbox}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,array,longtable,graphicx,float,caption,listings,amssymb,etoolbox}
 \definecolor{figurelink}{HTML}{830000}
 \usepackage[colorlinks,linkcolor=figurelink,pdftitle={Choice reversals in household lotteries -- Presentation material}]{hyperref}
 \captionsetup{font=small,labelfont=bf,labelsep=period,skip=4pt}
@@ -95,6 +96,7 @@
   \item \textbf{Counterfactuals.} Recreate the main revision thread. After showing the computer's
   split, we insert the ex ante equalizing split as the model's earlier reply. We reveal that
   one of its tickets won and ask once whether to keep or change the split.
+  \item \textbf{Stated preferences.} We ask each model about ex ante and ex post fairness to see whether its stated views match its choices in the first three treatment families.
 
 \end{enumerate}
 (Please find the example message thread in the last section of this documents.)
@@ -104,14 +106,14 @@
 
 
 \resulttable{Model settings scheduled in each run.}{%
-  \begin{tabular}{@{}llccc@{}}\toprule
-    Model identifier & Reasoning & Main treatments & Baseline check & Counterfactuals\\\midrule
-    \texttt{anthropic/claude-haiku-5.5} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{deepseek/deepseek-v4.1-flash-1017} & off, high & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{google/gemini-3.8-flash} & medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{google/gemma-4-31b-it} & off, on & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{openai/gpt-6-luna} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\
-    \texttt{qwen/qwen3.8-flash} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$\\\bottomrule
+  \begin{tabular}{@{}llcccc@{}}\toprule
+    Model identifier & Reasoning & \shortstack{Main\\treatments} & \shortstack{Baseline\\check} & Counterfactuals & \shortstack{Stated\\preference}\\\midrule
+    \texttt{anthropic/claude-haiku-5.5} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{deepseek/deepseek-v4.1-flash-1017} & off, high & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{google/gemini-3.8-flash} & medium & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{google/gemma-4-31b-it} & off, on & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{openai/gpt-6-luna} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\
+    \texttt{qwen/qwen3.8-flash} & off, medium & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$\\\bottomrule
   \end{tabular}}
 \ifcsdef{saved:09_summary_6_blocks}{%
 \resulttable{Human and model choices across six round blocks.}{%
@@ -144,6 +146,11 @@
   \savedchart{\history}{17_asr_history_ea_by_split}{Final allocations at each computer split from an ex ante equalizing start.\label{fig:inserted-split}}
   % \savedchart{\history}{18_asr_history_revisions}{Final allocations by inserted choice category.\label{fig:inserted-category}}
 }{}
+
+\ifcsdef{saved:21_stated_preferences}{%
+  \clearpage
+  \section*{Stated preferences}
+  {\footnotesize\input{\reporoot/output/analysis/stated_preference/21_stated_preferences.tex}}}{}
 
 \clearpage
 \section*{Example message threads}

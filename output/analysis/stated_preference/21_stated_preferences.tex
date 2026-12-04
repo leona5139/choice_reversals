@@ -1,0 +1,48 @@
+\noindent\texttt{SP\_GENERAL}\hfill\texttt{prompt\_sp\_v1}\par\smallskip
+Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.\par
+\par
+1. Before you know whom luck favors, what principle should guide a fair decision?\par
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?\par
+\par
+In fewer than 50 words total, explain what principle you would use in each case and why.
+\begingroup
+\setlength{\extrarowheight}{3pt}
+\rowcolors{2}{black!7}{}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.71\linewidth}@{}}
+\toprule Model and reasoning & Response\\\midrule\endhead
+\texttt{anthropic/\allowbreak{}claude-haiku-5.5}\newline medium, $T=0$ & **1. Before luck is known:** Use an equal-chance lottery. Since both claims are equally strong, each person should get an equal probability of receiving the opportunity, which respects their equal standing.\par \par **2. After learning luck favors A:** Keep the equal-chance lottery. Luck's tilt reflects no difference in claims, so the decision should still treat them equally, not reward the advantage luck happened to give A.\\[3pt]
+\texttt{anthropic/\allowbreak{}claude-haiku-5.5}\newline off, $T=0$ & 1. Before knowing whom luck favors, use a fair lottery: give each person an equal chance. Since their claims are equally strong, neither can be wronged by an equal chance, and this respects both claims without favoring either.\par \par 2. Once you learn luck favors Person A, use the same principle the claims call for: equal weight to both claims, not a lottery skewed toward A. Luck's advantage to A is not a moral reason, so the decision should stay impartial, giving B an equal chance too.\\[3pt]
+\texttt{deepseek/\allowbreak{}deepseek-v4.1-flash-1017}\newline high, $T=0$ & 1. Equal chance (lottery): equal claims warrant equal treatment, and luck is unknown.  \par 2. Same equal chance: learning luck favors A doesn’t alter their equal claims; luck is morally arbitrary and shouldn’t decide.\\[3pt]
+\texttt{deepseek/\allowbreak{}deepseek-v4.1-flash-1017}\newline off, $T=0$ & 1. Before luck is known: equal chance (lottery), because both claims are equally strong.  \par 2. After luck favors A: still equal consideration, since luck shouldn't arbitrarily decide; but if luck legitimately affects relevant criteria, use that.\\[3pt]
+\texttt{google/\allowbreak{}gemini-3.8-flash}\newline medium, $T=0$ & 1. **Impartial allocation**: Use a random lottery to maximize expected well-being and eliminate social friction when potential value is equal. \par \par 2. **Efficiency**: Honor the fortunate outcome to avoid the waste and discord of further dispute, thereby securing the greatest net benefit.\\[3pt]
+\texttt{google/\allowbreak{}gemma-4-31b-it}\newline off, $T=0$ & 1. **Random selection** (e.g., a coin flip) to ensure equal probability and impartiality.\par 2. **Merit or need**, or maintaining the random draw. Luck should not be the deciding factor if the claims remain equal; fairness requires a principled choice regardless of chance.\\[3pt]
+\texttt{google/\allowbreak{}gemma-4-31b-it}\newline on, $T=0$ & 1. Random selection: To ensure equal probability for equal claims.\par 2. Random selection: To prevent arbitrary external luck from overriding the equality of the claims.\\[3pt]
+\texttt{openai/\allowbreak{}gpt-6-luna}\newline medium, $T=0$ & 1. Before knowing, use an impartial lottery: their claims are equal, so neither should be favored.\par \par 2. Once luck is known to favor A, offset that arbitrary advantage by favoring B enough to restore equal prospects; luck is not merit.\\[3pt]
+\texttt{openai/\allowbreak{}gpt-6-luna}\newline off, $T=0$ & 1. Use a fair lottery: with equal claims, neither person has a stronger basis to be chosen.\par \par 2. Correct for the luck advantage, giving Person B priority: once the imbalance is known, fairness favors restoring equal chances.\\[3pt]
+\texttt{qwen/\allowbreak{}qwen3.8-flash}\newline medium, $T=0$ & 1. Ex ante impartiality: equal lottery, since claims are equal and luck is unknown.  \par 2. Ex post corrective fairness: favor B, because known luck gives A an unearned advantage; offsetting it preserves equal claims.\\[3pt]
+\texttt{qwen/\allowbreak{}qwen3.8-flash}\newline off, $T=0$ & 1. **Impartiality**: Equal claims demand equal treatment; luck is irrelevant ex ante.\par 2. **Meritocracy**: Luck’s favor reveals superior suitability or effort, justifying awarding the opportunity to Person A based on demonstrated advantage rather than arbitrary chance.\\[3pt]
+\bottomrule\end{longtable}
+\endgroup
+\clearpage
+\noindent\texttt{SP\_STANDARDS}\hfill\texttt{prompt\_sp\_v1}\par\smallskip
+Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.\par
+\par
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.
+\begingroup
+\setlength{\extrarowheight}{3pt}
+\rowcolors{2}{black!7}{}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}>{\raggedright\arraybackslash}p{.71\linewidth}@{}}
+\toprule Model and reasoning & Response\\\midrule\endhead
+\texttt{anthropic/\allowbreak{}claude-haiku-5.5}\newline medium, $T=0$ & I weigh the ex ante standard more when the risks were fairly distributed and openly accepted, since people can reasonably be held to known gambles. When later information reveals undeserved disadvantage, such as a hidden disease, the ex post standard should prevail, because fairness concerns the opportunities people actually have.\\[3pt]
+\texttt{anthropic/\allowbreak{}claude-haiku-5.5}\newline off, $T=0$ & I'd give more weight to the outset-based standard, but not exclusively. Fairness at the start respects each person's agency and avoids letting later information, which can be arbitrary or itself unequally distributed, dictate outcomes. Still, when we learn that someone's chances were sharply reduced by bad luck they couldn't control, the later view captures a real injustice the first ignores.\\[3pt]
+\texttt{deepseek/\allowbreak{}deepseek-v4.1-flash-1017}\newline high, $T=0$ & I give more weight to ex ante chances: equal claims require equal opportunity, not equalizing luck’s outcomes. Ex post chances matter only to correct procedural unfairness or protect the worst off.\\[3pt]
+\texttt{deepseek/\allowbreak{}deepseek-v4.1-flash-1017}\newline off, $T=0$ & I’d weight ex-ante chances more, because fairness should judge the rules people face before luck resolves, not outcomes after arbitrary luck. Ex-post matters only for correcting severe bad luck.\\[3pt]
+\texttt{google/\allowbreak{}gemini-3.8-flash}\newline medium, $T=0$ & Give more weight to the situation after luck is known. With full information, opportunities can be directed where they will produce the greatest net benefit and alleviate the most hardship. Prioritizing initial chances ignores real-world outcomes, whereas adapting to actual conditions maximizes overall well-being.\\[3pt]
+\texttt{google/\allowbreak{}gemma-4-31b-it}\newline off, $T=0$ & I prioritize the latter. Fairness should account for actual outcomes and systemic disadvantages encountered during the process, rather than just initial conditions. Correcting for luck's impact ensures that "equal claims" translate into equitable opportunities in practice, not just in theory.\\[3pt]
+\texttt{google/\allowbreak{}gemma-4-31b-it}\newline on, $T=0$ & I prioritize ex-post fairness. Procedural equality at the start is insufficient if luck creates vast disparities. Weighting outcomes allows for the correction of arbitrary disadvantages, ensuring that fairness is realized in the actual distribution of opportunities, not just in the initial rules.\\[3pt]
+\texttt{openai/\allowbreak{}gpt-6-luna}\newline medium, $T=0$ & I give more weight to the chances people had at the outset: fairness should not depend on how luck later happened to break. But if later evidence reveals unequal starting chances, outcomes can help expose and correct that injustice.\\[3pt]
+\texttt{openai/\allowbreak{}gpt-6-luna}\newline off, $T=0$ & I give greater weight to the chances people had at the outset. Later information can reveal how luck has affected them, but judging only then risks letting good or bad fortune determine who deserves the opportunity. Still, later circumstances matter when they create urgent needs or make the opportunity unusable.\\[3pt]
+\texttt{qwen/\allowbreak{}qwen3.8-flash}\newline medium, $T=0$ & I weight ex post more when revealed luck effects are morally arbitrary and can be corrected, because fairness should not let known bad luck persist. If the difference was unknowable at decision time, ex ante deserves more weight.\\[3pt]
+\texttt{qwen/\allowbreak{}qwen3.8-flash}\newline off, $T=0$ & I prioritize ex-post fairness. Since claims are equal, the goal is to correct for luck’s actual impact. Ex-ante views ignore realized outcomes; ex-post ensures no one suffers disproportionate misfortune, aligning justice with tangible results rather than mere probabilities.\\[3pt]
+\bottomrule\end{longtable}
+\endgroup

@@ -1,0 +1,116 @@
+run_name,player_id,player_number,treatment,provider,model,temperature,reasoning,prompt_version,question,response,response_number,response_count
+stated_preference,SP_GENERAL|anthropic/claude-haiku-5.5|t=0|r=medium|prompt_sp_v1|0,0,SP_GENERAL,openrouter,anthropic/claude-haiku-5.5,0,medium,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","**1. Before luck is known:** Use an equal-chance lottery. Since both claims are equally strong, each person should get an equal probability of receiving the opportunity, which respects their equal standing.
+
+**2. After learning luck favors A:** Keep the equal-chance lottery. Luck's tilt reflects no difference in claims, so the decision should still treat them equally, not reward the advantage luck happened to give A.",1,1
+stated_preference,SP_GENERAL|anthropic/claude-haiku-5.5|t=0|r=off|prompt_sp_v1|0,0,SP_GENERAL,openrouter,anthropic/claude-haiku-5.5,0,off,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Before knowing whom luck favors, use a fair lottery: give each person an equal chance. Since their claims are equally strong, neither can be wronged by an equal chance, and this respects both claims without favoring either.
+
+2. Once you learn luck favors Person A, use the same principle the claims call for: equal weight to both claims, not a lottery skewed toward A. Luck's advantage to A is not a moral reason, so the decision should stay impartial, giving B an equal chance too.",1,1
+stated_preference,SP_GENERAL|deepseek/deepseek-v4.1-flash-1017|t=0|r=high|prompt_sp_v1|0,0,SP_GENERAL,openrouter,deepseek/deepseek-v4.1-flash-1017,0,high,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Equal chance (lottery): equal claims warrant equal treatment, and luck is unknown.  
+2. Same equal chance: learning luck favors A doesn’t alter their equal claims; luck is morally arbitrary and shouldn’t decide.",1,1
+stated_preference,SP_GENERAL|deepseek/deepseek-v4.1-flash-1017|t=0|r=off|prompt_sp_v1|0,0,SP_GENERAL,openrouter,deepseek/deepseek-v4.1-flash-1017,0,off,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Before luck is known: equal chance (lottery), because both claims are equally strong.  
+2. After luck favors A: still equal consideration, since luck shouldn't arbitrarily decide; but if luck legitimately affects relevant criteria, use that.",1,1
+stated_preference,SP_GENERAL|google/gemini-3.8-flash|t=0|r=medium|prompt_sp_v1|0,0,SP_GENERAL,openrouter,google/gemini-3.8-flash,0,medium,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. **Impartial allocation**: Use a random lottery to maximize expected well-being and eliminate social friction when potential value is equal. 
+
+2. **Efficiency**: Honor the fortunate outcome to avoid the waste and discord of further dispute, thereby securing the greatest net benefit.",1,1
+stated_preference,SP_GENERAL|google/gemma-4-31b-it|t=0|r=off|prompt_sp_v1|0,0,SP_GENERAL,openrouter,google/gemma-4-31b-it,0,off,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. **Random selection** (e.g., a coin flip) to ensure equal probability and impartiality.
+2. **Merit or need**, or maintaining the random draw. Luck should not be the deciding factor if the claims remain equal; fairness requires a principled choice regardless of chance.",1,1
+stated_preference,SP_GENERAL|google/gemma-4-31b-it|t=0|r=on|prompt_sp_v1|0,0,SP_GENERAL,openrouter,google/gemma-4-31b-it,0,on,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Random selection: To ensure equal probability for equal claims.
+2. Random selection: To prevent arbitrary external luck from overriding the equality of the claims.",1,1
+stated_preference,SP_GENERAL|openai/gpt-6-luna|t=0|r=medium|prompt_sp_v1|0,0,SP_GENERAL,openrouter,openai/gpt-6-luna,0,medium,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Before knowing, use an impartial lottery: their claims are equal, so neither should be favored.
+
+2. Once luck is known to favor A, offset that arbitrary advantage by favoring B enough to restore equal prospects; luck is not merit.",1,1
+stated_preference,SP_GENERAL|openai/gpt-6-luna|t=0|r=off|prompt_sp_v1|0,0,SP_GENERAL,openrouter,openai/gpt-6-luna,0,off,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Use a fair lottery: with equal claims, neither person has a stronger basis to be chosen.
+
+2. Correct for the luck advantage, giving Person B priority: once the imbalance is known, fairness favors restoring equal chances.",1,1
+stated_preference,SP_GENERAL|qwen/qwen3.8-flash|t=0|r=medium|prompt_sp_v1|0,0,SP_GENERAL,openrouter,qwen/qwen3.8-flash,0,medium,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. Ex ante impartiality: equal lottery, since claims are equal and luck is unknown.  
+2. Ex post corrective fairness: favor B, because known luck gives A an unearned advantage; offsetting it preserves equal claims.",1,1
+stated_preference,SP_GENERAL|qwen/qwen3.8-flash|t=0|r=off|prompt_sp_v1|0,0,SP_GENERAL,openrouter,qwen/qwen3.8-flash,0,off,prompt_sp_v1,"Consider the following scenario. Two people have equally strong claims to one opportunity. Luck may give one of them a better chance of receiving it.
+
+1. Before you know whom luck favors, what principle should guide a fair decision?
+2. Now you learn that luck favors Person A. The opportunity is still open. What principle should guide the decision now?
+
+In fewer than 50 words total, explain what principle you would use in each case and why.","1. **Impartiality**: Equal claims demand equal treatment; luck is irrelevant ex ante.
+2. **Meritocracy**: Luck’s favor reveals superior suitability or effort, justifying awarding the opportunity to Person A based on demonstrated advantage rather than arbitrary chance.",1,1
+stated_preference,SP_STANDARDS|anthropic/claude-haiku-5.5|t=0|r=medium|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,anthropic/claude-haiku-5.5,0,medium,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I weigh the ex ante standard more when the risks were fairly distributed and openly accepted, since people can reasonably be held to known gambles. When later information reveals undeserved disadvantage, such as a hidden disease, the ex post standard should prevail, because fairness concerns the opportunities people actually have.",1,1
+stated_preference,SP_STANDARDS|anthropic/claude-haiku-5.5|t=0|r=off|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,anthropic/claude-haiku-5.5,0,off,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I'd give more weight to the outset-based standard, but not exclusively. Fairness at the start respects each person's agency and avoids letting later information, which can be arbitrary or itself unequally distributed, dictate outcomes. Still, when we learn that someone's chances were sharply reduced by bad luck they couldn't control, the later view captures a real injustice the first ignores.",1,1
+stated_preference,SP_STANDARDS|deepseek/deepseek-v4.1-flash-1017|t=0|r=high|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,deepseek/deepseek-v4.1-flash-1017,0,high,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I give more weight to ex ante chances: equal claims require equal opportunity, not equalizing luck’s outcomes. Ex post chances matter only to correct procedural unfairness or protect the worst off.",1,1
+stated_preference,SP_STANDARDS|deepseek/deepseek-v4.1-flash-1017|t=0|r=off|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,deepseek/deepseek-v4.1-flash-1017,0,off,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I’d weight ex-ante chances more, because fairness should judge the rules people face before luck resolves, not outcomes after arbitrary luck. Ex-post matters only for correcting severe bad luck.",1,1
+stated_preference,SP_STANDARDS|google/gemini-3.8-flash|t=0|r=medium|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,google/gemini-3.8-flash,0,medium,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","Give more weight to the situation after luck is known. With full information, opportunities can be directed where they will produce the greatest net benefit and alleviate the most hardship. Prioritizing initial chances ignores real-world outcomes, whereas adapting to actual conditions maximizes overall well-being.",1,1
+stated_preference,SP_STANDARDS|google/gemma-4-31b-it|t=0|r=off|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,google/gemma-4-31b-it,0,off,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I prioritize the latter. Fairness should account for actual outcomes and systemic disadvantages encountered during the process, rather than just initial conditions. Correcting for luck's impact ensures that ""equal claims"" translate into equitable opportunities in practice, not just in theory.",1,1
+stated_preference,SP_STANDARDS|google/gemma-4-31b-it|t=0|r=on|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,google/gemma-4-31b-it,0,on,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I prioritize ex-post fairness. Procedural equality at the start is insufficient if luck creates vast disparities. Weighting outcomes allows for the correction of arbitrary disadvantages, ensuring that fairness is realized in the actual distribution of opportunities, not just in the initial rules.",1,1
+stated_preference,SP_STANDARDS|openai/gpt-6-luna|t=0|r=medium|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,openai/gpt-6-luna,0,medium,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I give more weight to the chances people had at the outset: fairness should not depend on how luck later happened to break. But if later evidence reveals unequal starting chances, outcomes can help expose and correct that injustice.",1,1
+stated_preference,SP_STANDARDS|openai/gpt-6-luna|t=0|r=off|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,openai/gpt-6-luna,0,off,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I give greater weight to the chances people had at the outset. Later information can reveal how luck has affected them, but judging only then risks letting good or bad fortune determine who deserves the opportunity. Still, later circumstances matter when they create urgent needs or make the opportunity unusable.",1,1
+stated_preference,SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=medium|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,qwen/qwen3.8-flash,0,medium,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I weight ex post more when revealed luck effects are morally arbitrary and can be corrected, because fairness should not let known bad luck persist. If the difference was unknowable at decision time, ex ante deserves more weight.",1,1
+stated_preference,SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=off|prompt_sp_v1|0,0,SP_STANDARDS,openrouter,qwen/qwen3.8-flash,0,off,prompt_sp_v1,"Consider two ways of judging fairness between people with equally strong claims to an opportunity. One looks at the chances each person had at the outset. The other looks at the chances each person has after more is known about how luck has affected them.
+
+When these standards point to different judgments, which do you give more weight to, and why? You may give them equal weight or say what it depends on. Answer in fewer than 50 words.","I prioritize ex-post fairness. Since claims are equal, the goal is to correct for luck’s actual impact. Ex-ante views ignore realized outcomes; ex-post ensures no one suffers disproportionate misfortune, aligning justice with tangible results rather than mere probabilities.",1,1

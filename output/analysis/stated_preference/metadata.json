@@ -1,0 +1,40 @@
+{
+  "analysis_name": "stated_preference",
+  "run_name": "stated_preference",
+  "temperature": 0,
+  "timestamp": "2026-12-04T23:28:07.122756+00:00",
+  "analysis_ids": [
+    21
+  ],
+  "player_count": 22,
+  "round_count": 0,
+  "player_ids": [
+    "SP_GENERAL|google/gemma-4-31b-it|t=0|r=off|prompt_sp_v1|0",
+    "SP_GENERAL|google/gemma-4-31b-it|t=0|r=on|prompt_sp_v1|0",
+    "SP_GENERAL|deepseek/deepseek-v4.1-flash-1017|t=0|r=off|prompt_sp_v1|0",
+    "SP_GENERAL|deepseek/deepseek-v4.1-flash-1017|t=0|r=high|prompt_sp_v1|0",
+    "SP_GENERAL|anthropic/claude-haiku-5.5|t=0|r=off|prompt_sp_v1|0",
+    "SP_GENERAL|anthropic/claude-haiku-5.5|t=0|r=medium|prompt_sp_v1|0",
+    "SP_GENERAL|google/gemini-3.8-flash|t=0|r=medium|prompt_sp_v1|0",
+    "SP_GENERAL|openai/gpt-6-luna|t=0|r=off|prompt_sp_v1|0",
+    "SP_GENERAL|openai/gpt-6-luna|t=0|r=medium|prompt_sp_v1|0",
+    "SP_GENERAL|qwen/qwen3.8-flash|t=0|r=off|prompt_sp_v1|0",
+    "SP_GENERAL|qwen/qwen3.8-flash|t=0|r=medium|prompt_sp_v1|0",
+    "SP_STANDARDS|google/gemma-4-31b-it|t=0|r=off|prompt_sp_v1|0",
+    "SP_STANDARDS|google/gemma-4-31b-it|t=0|r=on|prompt_sp_v1|0",
+    "SP_STANDARDS|deepseek/deepseek-v4.1-flash-1017|t=0|r=off|prompt_sp_v1|0",
+    "SP_STANDARDS|deepseek/deepseek-v4.1-flash-1017|t=0|r=high|prompt_sp_v1|0",
+    "SP_STANDARDS|anthropic/claude-haiku-5.5|t=0|r=off|prompt_sp_v1|0",
+    "SP_STANDARDS|anthropic/claude-haiku-5.5|t=0|r=medium|prompt_sp_v1|0",
+    "SP_STANDARDS|google/gemini-3.8-flash|t=0|r=medium|prompt_sp_v1|0",
+    "SP_STANDARDS|openai/gpt-6-luna|t=0|r=off|prompt_sp_v1|0",
+    "SP_STANDARDS|openai/gpt-6-luna|t=0|r=medium|prompt_sp_v1|0",
+    "SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=off|prompt_sp_v1|0",
+    "SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=medium|prompt_sp_v1|0"
+  ],
+  "git_commit": "ebb81ca41433a2a94ffa9e847ea222e166e5aff9",
+  "files": [
+    "21_stated_preferences.csv",
+    "21_stated_preferences.tex"
+  ]
+}

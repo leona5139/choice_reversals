@@ -1,6 +1,7 @@
 """Experiment figures and summary tables."""
 from collections import Counter, defaultdict
 from decimal import Decimal, ROUND_HALF_UP
+from importlib import import_module
 from math import isnan, nan
 from textwrap import fill
 
@@ -14,10 +15,11 @@ from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
 
 from analysis.utils import (
-    CATEGORIES, MODEL_FIELDS, SETUP_FIELDS, block_tvds, choice_distribution, complete_mean,
+    CATEGORIES, MODEL_FIELDS, PLAYER_FIELDS, SETUP_FIELDS, block_tvds, choice_distribution, complete_mean,
     equal_split_summary, group_rows, marginal_distribution, player_key, round_rows, write_csv,
 )
 from human_benchmark.process_sessions import load_human_players
+from simulation.run import question_text
 from simulation.treatments import tasks_in
 
 # Shared treatments, plot settings, and model labels
@@ -464,22 +466,26 @@ REPORT_RATES = ("initial_4a_5_5_percent", "initial_4p_5_5_percent", "before_5_5_
                 "after_5_5_percent", "changed_percent")
 
 
+def tex_escape(text):
+    escapes = str.maketrans({c: "\\" + c for c in "&%$#_{}"} | {
+        "\\": r"\textbackslash{}", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
+    })
+    return text.translate(escapes)
+
+
 def write_summary_tex(path, rows):
     def number(value, unit):
         if value is None:
             return "---"
         return str(Decimal(str(value)).quantize(Decimal(unit), rounding=ROUND_HALF_UP))
 
-    escapes = str.maketrans({c: "\\" + c for c in "&%$#_{}"} | {
-        "\\": r"\textbackslash{}", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}",
-    })
     labels, _ = model_labels([tuple(r[k] for k in MODEL_FIELDS) for r in rows[1:]], short=True)
     lines = [r"\begin{tabular}{@{}lrrrrrr@{}}\toprule",
              r" & Mean & \multicolumn{2}{c}{Initial 5/5 (\%)} & \multicolumn{3}{c}{Eligible rounds 5--8 (\%)}\\",
              r"\cmidrule(lr){3-4}\cmidrule(l){5-7}",
              r"Setting & TVD & 4A & 4P & 5/5 before & 5/5 after & Changed\\\midrule"]
     for row, label in zip(rows, ["Human benchmark", *labels]):
-        label = label.translate(escapes)
+        label = tex_escape(label)
         if "\n" in label:
             label = r"\shortstack[l]{" + label.replace("\n", r"\\") + "}"
         human = row["sample"] == "human"
@@ -723,3 +729,57 @@ def history_revisions(rows, folder):
     csv = write_csv(folder / f"{stem}.csv", table, ("inserted_category", "n_choices", *CATEGORIES,
                                                     "final_5_5", "other_final"))
     return [csv, save_split_figure(fig, folder / f"{stem}.png", categories)]
+
+
+# 21 — Stated preferences
+
+def stated_preferences(players, folder):
+    responses = []
+    for player in players:
+        question = None
+        for message in player["messages"]:
+            if message["role"] == "user":
+                question = message["content"]
+            elif message["role"] == "assistant":
+                responses.append({
+                    **{field: player[field] for field in PLAYER_FIELDS},
+                    "question": question, "response": message["content"],
+                })
+
+    table, lines = [], []
+    questions = group_rows(responses, ("treatment", "prompt_version", "question"))
+    for (treatment, version, sent_question), group in questions.items():
+        if lines:
+            lines.append(r"\clearpage")
+        question = question_text(import_module(f"prompt.{version}"), treatment)
+        if sent_question and sent_question != question:
+            print(f"{treatment} differs from {version} on disk. Showing the question as sent.")
+            question = sent_question
+        lines.extend([
+            rf"\noindent\texttt{{{tex_escape(treatment)}}}\hfill\texttt{{{tex_escape(version)}}}\par\smallskip",
+            tex_escape(question).replace("\n", "\\par\n"),
+            r"\begingroup",
+            r"\setlength{\extrarowheight}{3pt}",
+            r"\rowcolors{2}{black!7}{}",
+            r"\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}"
+            r">{\raggedright\arraybackslash}p{.71\linewidth}@{}}",
+            r"\toprule Model and reasoning & Response\\\midrule\endhead",
+        ])
+        settings = group_rows(group, ("provider", "model", "temperature", "reasoning"))
+        for (_, model, temperature, reasoning), replies in settings.items():
+            count = len(replies)
+            if count > 1:
+                print(f"Multiple responses detected for {treatment}, {version}, {model} ({reasoning}, T={temperature}): {count}")
+                lines.append(rf"\multicolumn{{2}}{{@{{}}l}}{{\emph{{Multiple responses detected ({count})}}}}\\")
+            model_id = tex_escape(model).replace("/", r"/\allowbreak{}")
+            label = rf"\texttt{{{model_id}}}\newline {tex_escape(reasoning)}, $T={temperature}$"
+            for number, row in enumerate(sorted(replies, key=lambda r: r["player_number"]), start=1):
+                table.append({**row, "response_number": number, "response_count": count})
+                answer = tex_escape(row["response"]).replace("\n", r"\par ")
+                lines.append(rf"{label} & {answer}\\[3pt]")
+        lines.extend([r"\bottomrule\end{longtable}", r"\endgroup"])
+
+    stem = "21_stated_preferences"
+    tex = folder / f"{stem}.tex"
+    tex.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return [write_csv(folder / f"{stem}.csv", table), tex]

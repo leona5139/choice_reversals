@@ -1,0 +1,9 @@
+[
+  {
+    "id": "sp_general",
+    "kind": "ask",
+    "round": null,
+    "slot": "SP_GENERAL",
+    "only_if_winner": null
+  }
+]

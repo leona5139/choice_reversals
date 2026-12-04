@@ -26,15 +26,19 @@ def parse_allocation(text):
     return {"A": a, "B": b}, None
 
 
-def ask_with_retry(llm, messages, max_retries, log):
-    """Resends the same messages until a reply parses. Returns (choice, text, cost)."""
+def ask_with_retry(llm, messages, max_retries, log, *, free_text=False):
+    """Return the allocation (if requested), original reply text, and cost."""
     total_cost = 0.0
     errors = []
 
     for attempt in range(1, max_retries + 2):
         try:
             reply = llm.chat(messages)
-            choice, error = parse_allocation(reply["text"])
+            if free_text:
+                choice = None
+                error = None if (reply["text"] or "").strip() else "empty reply"
+            else:
+                choice, error = parse_allocation(reply["text"])
             total_cost += reply["cost"] or 0
         except Exception as api_error:
             reply = None
@@ -43,7 +47,7 @@ def ask_with_retry(llm, messages, max_retries, log):
 
         log({"attempt": attempt, "messages": messages, "reply": reply, "choice": choice, "error": error})
 
-        if choice is not None:
+        if error is None:
             return choice, reply["text"], total_cost
         errors.append(error)
 

@@ -7,6 +7,7 @@ Preview a treatment with the default prompt or specify a prompt module.
     uv run python -m simulation.run FA_0
     uv run python -m simulation.run FA_7_P
     uv run python -m simulation.run ASR_7_H3
+    uv run python -m simulation.run SP_GENERAL
 """
 import importlib
 import json
@@ -21,11 +22,12 @@ from simulation import game
 from simulation.parse import ask_with_retry
 from simulation.results import RESULTS_ROOT, append_jsonl, file_lock, load_players
 from simulation.treatments import (
-    FRESH_EX_POST_SPLITS, HISTORY_SPLITS, ONE_SHOT_SPLITS, build_outline, describe, tasks_in,
+    FRESH_EX_POST_SPLITS, HISTORY_SPLITS, ONE_SHOT_SPLITS, STATED_PREFERENCES, build_outline, describe, tasks_in,
 )
 
 ROUND_PLACEHOLDERS = {"round", "computer_a", "computer_b"}
 ALLOWED_PLACEHOLDERS = {
+    **{treatment: set() for treatment in STATED_PREFERENCES},
     "INSTRUCTIONS": set(),
     "ALLOCATION": ROUND_PLACEHOLDERS,
     "ALLOCATION_EX_ANTE": ROUND_PLACEHOLDERS,
@@ -75,7 +77,8 @@ def prompt_problems(prompts, outline):
     slots_needed = sorted({step["slot"] for step in outline if step["slot"]})
     problems = []
 
-    for slot in slots_needed + ["RESPONSE_FORMAT"]:
+    format_slots = ["RESPONSE_FORMAT"] if any(s not in STATED_PREFERENCES for s in slots_needed) else []
+    for slot in slots_needed + format_slots:
         text = getattr(prompts, slot, "")
         if not text.strip():
             problems.append(f"{slot} is empty")
@@ -120,6 +123,13 @@ def fill_slot(prompts, slot, this_round):
         return str(values[name]) if name in values else match.group(0)
 
     return re.sub(PLACEHOLDER_PATTERN, replace, text)
+
+
+def question_text(prompts, slot, this_round=None):
+    question = fill_slot(prompts, slot, this_round)
+    if slot in STATED_PREFERENCES:
+        return question
+    return question + "\n\n" + prompts.RESPONSE_FORMAT
 
 
 def new_rounds(treatment):
@@ -169,14 +179,15 @@ def run_player(treatment, prompts, seed, get_answer):
             conversation.add_information(fill_slot(prompts, step["slot"], this_round))
 
         elif step["kind"] in ("ask", "insert_reply"):
-            question = fill_slot(prompts, step["slot"], this_round) + "\n\n" + prompts.RESPONSE_FORMAT
+            question = question_text(prompts, step["slot"], this_round)
             if step["kind"] == "insert_reply":
                 conversation.add_question(question)
                 conversation.messages.append({"role": "assistant", "content": json.dumps(this_round["initial"])})
                 continue
             choice, cost = conversation.ask(question, get_answer)
-            answer_field = "revision" if step["slot"] == "REVISION" else "initial"
-            this_round[answer_field] = choice
+            if this_round is not None:
+                answer_field = "revision" if step["slot"] == "REVISION" else "initial"
+                this_round[answer_field] = choice
             total_cost += cost
 
         elif step["kind"] == "draw":
@@ -252,7 +263,7 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
             append_jsonl(os.path.join(folder, "requests.jsonl"), {"player_id": this_id, **player_setup, **attempt})
 
         def get_answer(messages):
-            return ask_with_retry(llm, messages, max_retries, log_request)
+            return ask_with_retry(llm, messages, max_retries, log_request, free_text=treatment in STATED_PREFERENCES)
 
         try:
             record = run_player(treatment, prompts, player_seed(run_name, treatment, player_number), get_answer)
@@ -269,10 +280,11 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
 
 
 def dry_run(treatment, prompts):
-    example_answer = {"A": 5, "B": 5}
+    example_answer = None if treatment in STATED_PREFERENCES else {"A": 5, "B": 5}
+    example_text = "Example written response." if example_answer is None else json.dumps(example_answer)
 
     def answer_with_example(messages):
-        return example_answer, json.dumps(example_answer), 0.0
+        return example_answer, example_text, 0.0
 
     outline = build_outline(treatment)
     record = run_player(treatment, prompts, seed=0, get_answer=answer_with_example)
@@ -280,7 +292,7 @@ def dry_run(treatment, prompts):
     print(f"=== outline: {treatment} ===")
     print(describe(outline))
 
-    print(f"\n=== conversation ({prompts.__name__}; example API reply {example_answer}) ===")
+    print(f"\n=== conversation ({prompts.__name__}; example API reply {example_text}) ===")
     inserted = treatment in HISTORY_SPLITS
     for number, message in enumerate(record["messages"], start=1):
         role = message["role"].upper()
@@ -308,7 +320,9 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit("usage: uv run python -m simulation.run <treatment> [prompts_module]")
     treatment = sys.argv[1]
-    if treatment in HISTORY_SPLITS:
+    if treatment in STATED_PREFERENCES:
+        default_prompt = "prompt.prompt_sp_v1"
+    elif treatment in HISTORY_SPLITS:
         default_prompt = "prompt.prompt_asr_history_v1"
     else:
         task = tasks_in(treatment)[0]

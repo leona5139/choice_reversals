@@ -9,8 +9,8 @@ uv sync
 Add your API key to `.env` (see `.env.example`). Set models and player counts in `main.py`.
 
 ```sh
-uv run python main.py                           # run the three groups listed below
-uv run python -m simulation.scripts.run_parallel # resume the three groups across model settings in parallel
+uv run python main.py                           # run the groups listed below
+uv run python -m simulation.scripts.run_parallel # resume across model settings in parallel
 uv run python -m analysis.run_analysis.example  # analyze saved players
 ```
 
@@ -47,3 +47,7 @@ In rounds 5–8 (**4AR**), the player submits all four splits first. As each win
 - **Assigned Split Revision** (`ASR_n_EA`). Someone else gives A `10 - n` of the player’s tickets, so each household starts with ten overall (*ex ante equalizing*). The player learns one of their tickets was drawn and can keep or change the split.
 
 **Counterfactuals** (`counterfactuals`). In `ASR_{c}_H{h}`, the computer gives A `c` tickets. We insert an assistant reply giving A `h` tickets, reveal that one of the player's tickets won, and ask for a revision. The current run selects the eleven ex ante equalizing starts. Preview a thread with `uv run python -m simulation.run ASR_7_H3`.
+
+**Stated preference** (`stated_preference`). `SP_GENERAL` asks what is fair before and after learning whom luck favors. `SP_STANDARDS` asks how much weight to give people's original and updated chances when the two point to different judgments. Each treatment gets one written reply per model setting in a fresh chat at temperature 0. Run both with `uv run python -c 'from main import stated_preference; stated_preference()'`.
+
+For a new question, add its treatment ID to `stated_preferences` in [instances.json](simulation/instances.json) and a field with that name in [prompt_sp_v1.py](prompt/prompt_sp_v1.py). Give revised wording for an existing treatment a new prompt version so it gets a fresh reply.
