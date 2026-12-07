@@ -174,10 +174,9 @@ def save_model_page(png, models, field, panels, title, levels, legend_title):
             records = [r for r in group if r[field] == key]
             n = records[0]["n_choices"] if records else 0
             ax = fig.add_subplot(grid[2 * row + 2, col])
-            order = choice_order("revision" if key in ("final", "changes") else "initial")
             draw_panel(ax, records, f"{n} choices", levels, frame="P" if key == "4P_4AR" else "A",
-                       tick_labels={c: MODEL_TICKS[c] for c in order})
-            ax.set_xlim(-0.4, len(order) - 0.6)
+                       tick_labels=MODEL_TICKS)
+            ax.set_xlim(-0.4, len(MODEL_TICKS) - 0.6)
             ax.tick_params(axis="both", labelsize=11)
             if col:
                 ax.set_ylabel("")
