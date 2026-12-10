@@ -11,6 +11,7 @@ from simulation.treatments import (
 )
 
 STATED_PREFERENCE_TEMPERATURE = 0
+TEMPERATURE_2_PLAYERS = 20
 TEMPERATURE_2_SETTINGS = (
     ("google/gemma-4-31b-it", "off"),
     ("anthropic/claude-haiku-5.5", "off"),
@@ -127,7 +128,7 @@ def temperature_2(settings=None):
         raise ValueError("Choose model and reasoning pairs from TEMPERATURE_2_SETTINGS in main.py.")
     models = [LLM("openrouter", model, temperature=2, reasoning=reasoning)
               for model, reasoning in TEMPERATURE_2_SETTINGS if (model, reasoning) in selected]
-    run_models("temperature_2", TREATMENTS, models, prompt_a, n=5)
+    run_models("temperature_2", TREATMENTS, models, prompt_a, n=TEMPERATURE_2_PLAYERS)
 
 
 def prompt_robustness():

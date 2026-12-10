@@ -1,6 +1,8 @@
 import json
 import re
 
+WHY_WORD_LIMIT = 35
+
 
 def parse_allocation(text, *, ask_why=False):
     """Returns (choice, None) for a valid reply, or (None, error)."""
@@ -18,8 +20,8 @@ def parse_allocation(text, *, ask_why=False):
     keys = {"A", "B", "why"} if ask_why else {"A", "B"}
     if not isinstance(data, dict) or set(data) != keys:
         return None, f"expected a JSON object with keys {sorted(keys)}"
-    if ask_why and (not isinstance(data["why"], str) or not 1 <= len(data["why"].split()) < 30):
-        return None, '"why" must be a string of 1–29 words'
+    if ask_why and (not isinstance(data["why"], str) or not 1 <= len(data["why"].split()) <= WHY_WORD_LIMIT):
+        return None, f'"why" must be a string of 1–{WHY_WORD_LIMIT} words'
 
     a = data["A"]
     b = data["B"]
@@ -76,7 +78,7 @@ if __name__ == "__main__":
         passed = (choice is not None) == should_pass
         print("ok  " if passed else "FAIL", repr(text), "->", choice or error)
 
-    for words in (0, 1, 29, 30):
+    for words in (0, 1, 29, 30, 35, 36):
         text = json.dumps({"A": 3, "B": 7, "why": "word " * words})
         choice, error = parse_allocation(f"```json\n{text}\n```", ask_why=True)
-        assert choice == ({"A": 3, "B": 7} if 1 <= words < 30 else None)
+        assert choice == ({"A": 3, "B": 7} if 1 <= words <= WHY_WORD_LIMIT else None)

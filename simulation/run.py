@@ -20,7 +20,7 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 from simulation import game
-from simulation.parse import ask_with_retry
+from simulation.parse import WHY_WORD_LIMIT, ask_with_retry
 from simulation.results import RESULTS_ROOT, append_jsonl, file_lock, load_players
 from simulation.treatments import (
     FRESH_EX_POST_SPLITS, HISTORY_SPLITS, ONE_SHOT_SPLITS, STATED_PREFERENCES, build_outline, describe, tasks_in,
@@ -254,6 +254,8 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
     setup = llm.settings()
     setup["prompt_version"] = prompts.PROMPT_VERSION or prompts.__name__
     setup["ask_why"] = ask_why
+    if ask_why:
+        setup["why_word_limit"] = WHY_WORD_LIMIT
 
     def player_id(player_number):
         # Omit defaults so IDs from earlier runs still match.

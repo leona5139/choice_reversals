@@ -58,6 +58,8 @@ ANALYSES = {
     22: (analyses.figure_1_comparison, analyses.FIG1_TREATMENTS),
     # Figure 3 on a common scale, with pooled LLM choices above the human benchmark.
     23: (analyses.figure_3_comparison, analyses.MAIN_TREATMENTS),
+    # Temperature 1 vs 2 for 4A, 4P, pooled AR initial choices, and pooled responses to revision offers.
+    24: (analyses.temperature_choices, analyses.MAIN_TREATMENTS),
 }
 
 

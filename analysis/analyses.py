@@ -587,6 +587,65 @@ def comparison_tables_12_blocks(rows, folder):
     return comparison_tables(rows, folder, BLOCKS_12, "13_summary_12_blocks")
 
 
+# 24 — Choice distributions and variation at temperatures 1 and 2
+
+TEMPERATURE_SAMPLES = {
+    "4A": r"4A \quad (\texttt{4A\_4AR})",
+    "4P": r"4P \quad (\texttt{4P\_4AR})",
+    "AR_initial": r"$\mathrm{A}^{R}$ pooled --- initial choices",
+    "AR_revision": r"$\mathrm{A}^{R}$ pooled --- responses to revision offers",
+}
+
+
+def temperature_choices(rows, folder):
+    fields = ("model", "reasoning", "temperature")
+    summary, detail = [], []
+    for setting, group in group_rows(rows, fields).items():
+        setup = dict(zip(fields, setting))
+        categories = defaultdict(Counter)
+        varied, eligible = Counter(), Counter()
+        for (treatment, number, computer_a), decisions in group_rows(group, ("treatment", "round", "computer_a")).items():
+            if number <= 4:
+                if treatment not in FIG1_TREATMENTS:
+                    continue
+                stages = [(treatment.split("_")[0], "initial")]
+            else:
+                stages = [("AR_initial", "initial"), ("AR_revision", "revision")]
+            for sample, stage in stages:
+                answers = [r for r in decisions if r[f"{stage}_a"] is not None]
+                if not answers:
+                    continue
+                splits = Counter(r[f"{stage}_a"] for r in answers)
+                categories[sample].update(r[f"{stage}_category"] for r in answers)
+                eligible[sample] += len(answers) >= 2
+                varied[sample] += len(splits) > 1
+                detail.append({**setup, "sample": sample, "treatment": treatment, "round": number, "stage": stage,
+                               "computer_a": computer_a, "n_choices": len(answers), "distinct_splits": len(splits),
+                               "splits": ", ".join(f"{a}/{10 - a} ({n})" for a, n in sorted(splits.items()))})
+        for sample, counts in categories.items():
+            summary.append({**setup, "sample": sample, "n_choices": counts.total(), **{c: counts[c] for c in CATEGORIES},
+                            "varied_cases": varied[sample], "eligible_cases": eligible[sample]})
+
+    lines = [r"\begin{tabular}{@{}lrrrrrrrr@{}}\toprule",
+             r" & & & \multicolumn{5}{c}{Share of choices (\%)} & \\",
+             r"\cmidrule(lr){4-8}",
+             r"Model (reasoning) & $T$ & Choices & Overcompensating & \shortstack{Ex ante\\equalizing}"
+             r" & Mixed & \shortstack{Ex post equalizing\\(5/5)} & Reinforcing & \shortstack{Varied\\cases}\\\midrule"]
+    for sample, title in TEMPERATURE_SAMPLES.items():
+        lines.append(rf"\addlinespace\multicolumn{{9}}{{@{{}}l}}{{\textbf{{{title}}}}}\\")
+        for row in (r for r in summary if r["sample"] == sample):
+            model = REPORT_NAMES.get(row["model"], row["model"])
+            label = tex_escape(f"{model} ({row['reasoning']})") if row["temperature"] == 1 else ""
+            cells = [label, str(row["temperature"]), str(row["n_choices"])]
+            cells.extend(f"{100 * row[c] / row['n_choices']:.1f}" for c in CATEGORIES)
+            cells.append(f"{row['varied_cases']}/{row['eligible_cases']}")
+            lines.append(" & ".join(cells) + r"\\")
+    tex = folder / "24_temperature_choices.tex"
+    tex.write_text("\n".join([*lines, r"\bottomrule\end{tabular}"]) + "\n")
+    return [write_csv(folder / "24_temperature_choices.csv", summary),
+            write_csv(folder / "24_temperature_choices_by_round.csv", detail), tex]
+
+
 # 10–11, 14–15, 19–20 — Assigned-split revisions and fresh allocations
 
 SPLIT_COLORS = {"overcompensating": "#75899b", "ex_ante_equalizing": "#abb79e", "mixed": "#dcd0b4",

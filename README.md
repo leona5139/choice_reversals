@@ -29,7 +29,7 @@ For analysis settings and outputs, see [analysis/README.md](analysis/README.md).
 
 ## Robustness runs
 
-Each run repeats the four main treatments with the same lottery draws as Milestone 2 players 0–4.
+Each run repeats the four main treatments and reuses the Milestone 2 lottery draws for the same player numbers.
 
 ```sh
 uv run python -m simulation.scripts.run_ask_why
@@ -37,8 +37,8 @@ uv run python -m simulation.scripts.run_temperature_2
 uv run python -m simulation.scripts.run_prompt_b
 ```
 
-- `ask_why` uses all 11 settings and saves each 1–29 word explanation in `messages`. Preview it offline with `uv run python -m simulation.run 4A_4AR --ask-why`.
-- `temperature_2` uses the model and reasoning pairs in `TEMPERATURE_2_SETTINGS` in [main.py](main.py). Use `--setting MODEL REASONING` to run a subset.
+- `ask_why` asks all 11 settings for an explanation in fewer than 30 words and accepts up to 35. Explanations are saved in `messages`. Earlier records without `why_word_limit` used a limit of 29. Preview with `uv run python -m simulation.run 4A_4AR --ask-why`.
+- `temperature_2` runs 20 players per main treatment for each setting in `TEMPERATURE_2_SETTINGS`. Use `--setting MODEL REASONING` to run a subset. [Run configuration](main.py)
 - `prompt_robustness` uses all 11 settings. Edit [prompt B](prompt/prompt_b.py) before running it.
 
 `python main.py` runs the original batches, then `ask_why` and `temperature_2`.

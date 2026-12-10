@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.55em}
+\raggedbottom
+
+\newcommand{\results}{output/analysis}
+\IfFileExists{analysis/handler.py}{}{\renewcommand{\results}{../../output/analysis}}
+\newcommand{\plotfile}[1]{\par\centering
+  \includegraphics[width=\linewidth,height=.95\textheight,keepaspectratio]{#1}\par}
+% The by-model figures split into numbered pages as more settings are added.
+\newcommand{\plotparts}[4]{%
+  {\plotfile{\results/#1/#2_part_#3.png}}%
+  \IfFileExists{\results/#1/#2_part_\inteval{#3+1}.png}
+    {\clearpage{\small\itshape #4 (continued)\par}%
+     \plotparts{#1}{#2}{\inteval{#3+1}}{#4}}{}}
+\newcommand{\modelplot}[3]{%
+  \IfFileExists{\results/#1/#2_part_1.png}
+    {\plotparts{#1}{#2}{1}{#3}}{{\plotfile{\results/#1/#2.png}}}}
+
+\begin{document}
+{\small IST 597-005\quad Group 4}\par
+{\LARGE\bfseries Robustness checks on lottery choices\par}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Ticket allocations at temperatures 1 and 2}\label{tab:temperature}
+\smallskip
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.12}
+\input{\results/temperature_comparison/24_temperature_choices.tex}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+4A and 4P use rounds 1--4. Everyone chooses in 4A. In 4P, players choose only
+when their group wins. $\mathrm{A}^{R}$ pools rounds 5--8 across all four treatments.
+Revision responses include both keeps and changes. The two temperatures use
+matched lottery draws (target $n=20$ per setting and treatment).
+\textit{Varied cases} gives the number of rounds where players chose different
+splits, out of rounds with at least two responses in the same treatment and stage.
+\end{minipage}
+\end{table}
+
+\clearpage
+\newgeometry{left=.38in,right=.38in,top=.5in,bottom=.6in,footskip=.3in}
+\section*{Choices when asked why}
+\input{\results/ask_why/sample.tex}
+\modelplot{ask_why}{04_fig1_by_model}{Initial choices when asked why}
+\clearpage
+\modelplot{ask_why}{05_fig3_by_model}{Revisions when asked why}
+\end{document}
