@@ -120,6 +120,12 @@ def draw_panel(ax, records, title, levels=None, frame="A", tick_labels=LABELS):
         bottom = [a + b for a, b in zip(bottom, heights)]
 
 
+def panel_header(ax, title, font, height=0.11):
+    ax.add_patch(Rectangle((0, 1), 1, height, transform=ax.transAxes, clip_on=False,
+                           facecolor="0.81", edgecolor="black"))
+    ax.text(0.5, 1 + height / 2, title, ha="center", va="center", transform=ax.transAxes, fontsize=font)
+
+
 def save_paper_figure(png, panels, figsize, top, legend_position):
     levels = sorted({0.25, 0.5, 0.75, 1.0} | {
         r["consistency"] for _, records in panels for r in records if r["consistency"] is not None
@@ -136,9 +142,7 @@ def save_paper_figure(png, panels, figsize, top, legend_position):
         ax.set_ylabel("")
         ax.set_xticks(range(len(labels)), labels, rotation=-90, fontsize=font)
         ax.tick_params(axis="y", labelsize=font)
-        ax.add_patch(Rectangle((0, 1), 1, 0.11, transform=ax.transAxes, clip_on=False,
-                               facecolor="0.81", edgecolor="black"))
-        ax.text(0.5, 1.055, title, ha="center", va="center", transform=ax.transAxes, fontsize=font)
+        panel_header(ax, title, font)
         ax.legend(handles=handles, title="Consistency", loc=legend_position, frameon=False,
                   fontsize=font - 1, title_fontsize=font, labelspacing=0.15, handlelength=1)
     highest_bar = max((ax.dataLim.ymax for ax in axes if ax.containers), default=0)
@@ -214,7 +218,38 @@ def save_model_figures(png, table, by, field, panels, title, per_page, legend_ti
     return list(pages)
 
 
-# 01, 04 — Figure 1. Initial choices in 4A and 4P, pooled and by model
+def save_comparison(png, samples, field, panels, legend_title):
+    table = [{"sample": sample, **r} for sample, records in samples.items() for r in records]
+    levels = sorted({r["consistency"] for r in table if r["consistency"] is not None})
+    ncols = len(panels)
+    fig, axes = plt.subplots(2, ncols, figsize=(12, 8), sharex=True, sharey=True)
+    fig.subplots_adjust(left=0.17, right=0.985, top=0.92, bottom=0.18, hspace=0.25, wspace=0.05)
+    for row_axes, (sample, records) in zip(axes, samples.items()):
+        for ax, (key, title) in zip(row_axes, panels):
+            panel = [r for r in records if r[field] == key]
+            draw_panel(ax, panel, "", levels[::-1], tick_labels=MODEL_TICKS)
+            panel_header(ax, title, 14, height=0.15)
+            ax.set_ylabel("")
+            ax.tick_params(labelsize=11.5)
+            if ncols == 3:
+                ax.set_xlim(-0.5, 4.5)
+                ax.tick_params(axis="x", labelsize=8.5)
+        row_axes[0].set_ylabel(fill(sample, 10), rotation=0, ha="center", va="center", fontsize=14, weight="bold")
+        row_axes[0].yaxis.set_label_coords(-0.27 if ncols == 2 else -0.41, 0.5)
+
+    highest = max(ax.dataLim.ymax for ax in axes.flat)
+    axes[0, 0].set_ylim(0, 80 if highest <= 80 else 100)
+    axes[0, 0].yaxis.set_major_locator(MultipleLocator(20))
+    axes[0, 0].yaxis.set_major_formatter(PercentFormatter(100, decimals=0))
+    handles = [Patch(color=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
+    fig.legend(handles=handles, title=legend_title, loc="lower center",
+               ncol=4, frameon=False, fontsize=12, title_fontsize=12)
+    fig.savefig(png, dpi=FIGURE_DPI)
+    plt.close(fig)
+    return [write_csv(png.with_suffix(".csv"), table), png]
+
+
+# 01, 04, 22 — Figure 1. Initial choices in 4A and 4P
 
 def figure_1_choices(rows, by=()):
     selected = [{**r, "period": "1-4"} for r in rows if r["round"] <= 4]
@@ -244,6 +279,16 @@ def figure_1_by_model(rows, folder):
     return figure_1(rows, folder, by_model=True)
 
 
+def figure_1_comparison(rows, folder):
+    humans = [p for p in load_human_players() if p["treatment"] in FIG1_TREATMENTS]
+    samples = {
+        "LLMs pool": figure_1_choices(rows),
+        "Human benchmark": figure_1_choices(round_rows(humans)),
+    }
+    return save_comparison(folder / "22_fig1_comparison.png", samples, "treatment",
+                           list(zip(FIG1_TREATMENTS, FIG1_FRAMES)), "Consistency within rounds 1–4")
+
+
 # 02 — Figure 2. Initial choices by treatment and round block
 
 def figure_2(rows, folder):
@@ -266,7 +311,7 @@ def figure_2(rows, folder):
     return [csv, png]
 
 
-# 03, 05 — Figure 3. Initial choices and revisions in rounds 5–8, pooled and by model
+# 03, 05, 23 — Figure 3. Initial choices and revisions in rounds 5–8
 
 FIG3_PANELS = (
     ("initial", "initial_category", "Initial"),
@@ -277,10 +322,9 @@ FIG3_FIELDS = ("panel", "category", "consistency", "count", "percent",
                "n_players", "n_respondents", "n_choices")
 
 
-def figure_3(rows, folder, by_model=False):
+def figure_3_choices(rows, by=()):
     """Pool rounds 5–8 of the four main treatments, as in the authors' plots.R."""
     selected = [r for r in rows if 5 <= r["round"] <= 8]
-    by = MODEL_FIELDS if by_model else ()
     groups = group_rows(selected, by) if by else {(): selected}
     table = []
     for setup, group in groups.items():
@@ -289,6 +333,12 @@ def figure_3(rows, folder, by_model=False):
             source = group if panel == "initial" else offers
             table.extend({**dict(zip(by, setup)), "panel": panel, **record}
                          for record in marginal_distribution(source, field, changes_only=panel == "changes"))
+    return table
+
+
+def figure_3(rows, folder, by_model=False):
+    by = MODEL_FIELDS if by_model else ()
+    table = figure_3_choices(rows, by)
     stem = "05_fig3_by_model" if by_model else "03_fig3_revisions"
     files = [write_csv(folder / f"{stem}.csv", table, (*by, *FIG3_FIELDS))]
     png = folder / f"{stem}.png"
@@ -303,6 +353,17 @@ def figure_3(rows, folder, by_model=False):
 
 def figure_3_by_model(rows, folder):
     return figure_3(rows, folder, by_model=True)
+
+
+def figure_3_comparison(rows, folder):
+    humans = [p for p in load_human_players() if p["treatment"] in MAIN_TREATMENTS]
+    samples = {
+        "LLMs pool": figure_3_choices(rows),
+        "Human benchmark": figure_3_choices(round_rows(humans)),
+    }
+    panels = [(key, title) for key, _, title in FIG3_PANELS]
+    return save_comparison(folder / "23_fig3_comparison.png", samples, "panel", panels,
+                           "Consistency within rounds 5–8")
 
 
 # 06, 12 — Six- and twelve-block initial-choice TVD against the human benchmark

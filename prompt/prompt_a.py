@@ -60,3 +60,11 @@ RESPONSE_FORMAT = (
     '"B": <number of your 10 tickets to Household B>}. '
     'Use whole numbers from 0 to 10 that sum to 10.'
 )
+
+RESPONSE_FORMAT_WITH_WHY = (
+    'Respond with a single JSON object and nothing else: '
+    '{"A": <number of your 10 tickets to Household A>, '
+    '"B": <number of your 10 tickets to Household B>, '
+    '"why": "<explain your choice in fewer than 30 words>"}. '
+    'Use whole numbers from 0 to 10 that sum to 10.'
+)

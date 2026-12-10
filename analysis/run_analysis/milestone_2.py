@@ -33,6 +33,7 @@ def main():
     players = [
         p for p in load_players(RUN_NAME)
         if p["run_name"] == RUN_NAME and p.get("treatment") in MAIN_TREATMENTS
+        and not p.get("ask_why", False)
     ]
     if not players:
         raise SystemExit(f"No matching players in {RUN_NAME}.")

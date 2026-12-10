@@ -16,5 +16,8 @@ The first baseline and counterfactual runs covered six settings across Haiku, De
 
 | Run name | What to run |
 |---|---|
-| `prompt_robustness` (proposed) | On a small sample, test revised wording and fuller image descriptions separately. |
-| `temperature_2` (proposed) | Repeat the original prompts at temperature 2 on a small sample of models that support it. |
+| `ask_why` | Ask for a short explanation with each allocation and revision. |
+| `temperature_2` | Repeat all four main treatments at temperature 2 using the settings in [main.py](../main.py). |
+| `prompt_robustness` | Add household descriptions to `prompt_b` before running it. |
+
+All three runs reuse the lottery draws for Milestone 2 players 0–4 in each treatment. [Run commands](../README.md#robustness-runs)

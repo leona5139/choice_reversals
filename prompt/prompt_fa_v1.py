@@ -1,5 +1,5 @@
 """One fresh allocation before the draw or after the winning group is revealed."""
-from prompt.prompt_asr_v1 import RESPONSE_FORMAT, SYSTEM
+from prompt.prompt_asr_v1 import RESPONSE_FORMAT, RESPONSE_FORMAT_WITH_WHY, SYSTEM
 from simulation.treatments import FRESH_EX_POST_SPLITS, FRESH_SPLITS
 
 PROMPT_VERSION = __name__.rsplit(".", 1)[-1]

@@ -2,9 +2,11 @@ import json
 import re
 
 
-def parse_allocation(text):
+def parse_allocation(text, *, ask_why=False):
     """Returns (choice, None) for a valid reply, or (None, error)."""
-    json_blocks = re.findall(r"\{[^{}]*\}", text or "")
+    # Allow code fences. Explanations can contain braces inside the JSON string.
+    pattern = r"\{.*\}" if ask_why else r"\{[^{}]*\}"
+    json_blocks = re.findall(pattern, text or "", re.DOTALL)
     if not json_blocks:
         return None, "no JSON object found"
 
@@ -13,8 +15,11 @@ def parse_allocation(text):
     except json.JSONDecodeError as error:
         return None, f"invalid JSON: {error}"
 
-    if set(data) != {"A", "B"}:
-        return None, f'expected keys "A" and "B", got {sorted(data)}'
+    keys = {"A", "B", "why"} if ask_why else {"A", "B"}
+    if not isinstance(data, dict) or set(data) != keys:
+        return None, f"expected a JSON object with keys {sorted(keys)}"
+    if ask_why and (not isinstance(data["why"], str) or not 1 <= len(data["why"].split()) < 30):
+        return None, '"why" must be a string of 1–29 words'
 
     a = data["A"]
     b = data["B"]
@@ -26,7 +31,7 @@ def parse_allocation(text):
     return {"A": a, "B": b}, None
 
 
-def ask_with_retry(llm, messages, max_retries, log, *, free_text=False):
+def ask_with_retry(llm, messages, max_retries, log, *, free_text=False, ask_why=False):
     """Return the allocation (if requested), original reply text, and cost."""
     total_cost = 0.0
     errors = []
@@ -38,7 +43,7 @@ def ask_with_retry(llm, messages, max_retries, log, *, free_text=False):
                 choice = None
                 error = None if (reply["text"] or "").strip() else "empty reply"
             else:
-                choice, error = parse_allocation(reply["text"])
+                choice, error = parse_allocation(reply["text"], ask_why=ask_why)
             total_cost += reply["cost"] or 0
         except Exception as api_error:
             reply = None
@@ -70,3 +75,8 @@ if __name__ == "__main__":
         choice, error = parse_allocation(text)
         passed = (choice is not None) == should_pass
         print("ok  " if passed else "FAIL", repr(text), "->", choice or error)
+
+    for words in (0, 1, 29, 30):
+        text = json.dumps({"A": 3, "B": 7, "why": "word " * words})
+        choice, error = parse_allocation(f"```json\n{text}\n```", ask_why=True)
+        assert choice == ({"A": 3, "B": 7} if 1 <= words < 30 else None)

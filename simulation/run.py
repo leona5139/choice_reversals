@@ -3,18 +3,19 @@
 Preview a treatment with the default prompt or specify a prompt module.
     uv run python -m simulation.run 2A2P_4AR
     uv run python -m simulation.run 2A2P_4AR prompt.prompt_a
+    uv run python -m simulation.run 4A_4AR --ask-why
     uv run python -m simulation.run ASR_0_EA
     uv run python -m simulation.run FA_0
     uv run python -m simulation.run FA_7_P
     uv run python -m simulation.run ASR_7_H3
     uv run python -m simulation.run SP_GENERAL
 """
+import argparse
 import importlib
 import json
 import os
 import random
 import re
-import sys
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 
@@ -73,11 +74,15 @@ def check_compatible(prompts, treatments):
         raise ValueError(f"{prompts.PROMPT_VERSION} does not support {', '.join(unsupported)}")
 
 
-def prompt_problems(prompts, outline):
+def prompt_problems(prompts, outline, *, ask_why=False):
     slots_needed = sorted({step["slot"] for step in outline if step["slot"]})
     problems = []
 
     format_slots = ["RESPONSE_FORMAT"] if any(s not in STATED_PREFERENCES for s in slots_needed) else []
+    if ask_why:
+        if not format_slots:
+            return ["ask_why requires an allocation or revision"]
+        format_slots.append("RESPONSE_FORMAT_WITH_WHY")
     for slot in slots_needed + format_slots:
         text = getattr(prompts, slot, "")
         if not text.strip():
@@ -125,11 +130,12 @@ def fill_slot(prompts, slot, this_round):
     return re.sub(PLACEHOLDER_PATTERN, replace, text)
 
 
-def question_text(prompts, slot, this_round=None):
+def question_text(prompts, slot, this_round=None, *, ask_why=False):
     question = fill_slot(prompts, slot, this_round)
     if slot in STATED_PREFERENCES:
         return question
-    return question + "\n\n" + prompts.RESPONSE_FORMAT
+    response_format = prompts.RESPONSE_FORMAT_WITH_WHY if ask_why else prompts.RESPONSE_FORMAT
+    return question + "\n\n" + response_format
 
 
 def new_rounds(treatment):
@@ -160,7 +166,7 @@ def new_rounds(treatment):
     return rounds
 
 
-def run_player(treatment, prompts, seed, get_answer):
+def run_player(treatment, prompts, seed, get_answer, *, ask_why=False):
     """get_answer(messages) returns (choice, reply_text, cost)."""
     check_compatible(prompts, [treatment])
     rng = random.Random(seed)
@@ -179,7 +185,7 @@ def run_player(treatment, prompts, seed, get_answer):
             conversation.add_information(fill_slot(prompts, step["slot"], this_round))
 
         elif step["kind"] in ("ask", "insert_reply"):
-            question = question_text(prompts, step["slot"], this_round)
+            question = question_text(prompts, step["slot"], this_round, ask_why=ask_why and step["kind"] == "ask")
             if step["kind"] == "insert_reply":
                 conversation.add_question(question)
                 conversation.messages.append({"role": "assistant", "content": json.dumps(this_round["initial"])})
@@ -219,20 +225,24 @@ def run_player(treatment, prompts, seed, get_answer):
 
 
 def player_seed(run_name, treatment, player_number):
-    # Use each run's original name to reproduce the seeds in its saved records.
+    # Renamed runs keep their draws. Robustness runs repeat the Milestone 2 draws.
     if run_name == "baseline_check":
         run_name = "assigned_split_test"
     elif run_name == "counterfactuals":
         run_name = "include_history"
+    elif run_name in ("ask_why", "temperature_2", "prompt_robustness"):
+        run_name = "milestone_2"
     return zlib.crc32(f"{run_name}|{treatment}|{player_number}".encode())
 
 
-def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=10):
+def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, workers=10, *, ask_why=False):
     """Saves each player as it finishes. Rerunning skips players that are already saved."""
     from tqdm import tqdm
 
+    if not isinstance(ask_why, bool):
+        raise TypeError("ask_why must be True or False")
     outline = build_outline(treatment)
-    problems = prompt_problems(prompts, outline)
+    problems = prompt_problems(prompts, outline, ask_why=ask_why)
     if problems:
         raise ValueError(f"fix prompt module {prompts.__name__} first:\n  " + "\n  ".join(problems))
 
@@ -243,11 +253,13 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
 
     setup = llm.settings()
     setup["prompt_version"] = prompts.PROMPT_VERSION or prompts.__name__
+    setup["ask_why"] = ask_why
 
     def player_id(player_number):
-        # Default reasoning is left out so IDs from earlier runs still match.
+        # Omit defaults so IDs from earlier runs still match.
         reasoning = "" if llm.reasoning == "default" else f"|r={llm.reasoning}"
-        return f"{treatment}|{llm.model}|t={llm.temperature}{reasoning}|{setup['prompt_version']}|{player_number}"
+        why = "|ask_why" if ask_why else ""
+        return f"{treatment}|{llm.model}|t={llm.temperature}{reasoning}|{setup['prompt_version']}{why}|{player_number}"
 
     already_saved = {player["player_id"] for player in load_players(run_name)}
     to_run = [n for n in range(n_players) if player_id(n) not in already_saved]
@@ -263,10 +275,12 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
             append_jsonl(os.path.join(folder, "requests.jsonl"), {"player_id": this_id, **player_setup, **attempt})
 
         def get_answer(messages):
-            return ask_with_retry(llm, messages, max_retries, log_request, free_text=treatment in STATED_PREFERENCES)
+            return ask_with_retry(llm, messages, max_retries, log_request,
+                                  free_text=treatment in STATED_PREFERENCES, ask_why=ask_why)
 
         try:
-            record = run_player(treatment, prompts, player_seed(run_name, treatment, player_number), get_answer)
+            seed = player_seed(run_name, treatment, player_number)
+            record = run_player(treatment, prompts, seed, get_answer, ask_why=ask_why)
         except Exception as error:
             progress.write(f"{this_id} failed and will rerun next time: {error}")
             return
@@ -279,15 +293,20 @@ def run_many(run_name, treatment, llm, n_players, prompts, max_retries=3, worker
     progress.close()
 
 
-def dry_run(treatment, prompts):
+def dry_run(treatment, prompts, *, ask_why=False):
     example_answer = None if treatment in STATED_PREFERENCES else {"A": 5, "B": 5}
-    example_text = "Example written response." if example_answer is None else json.dumps(example_answer)
+    if example_answer is None:
+        example_text = "Example written response."
+    elif ask_why:
+        example_text = json.dumps({**example_answer, "why": "I split my tickets equally between the households."})
+    else:
+        example_text = json.dumps(example_answer)
 
     def answer_with_example(messages):
         return example_answer, example_text, 0.0
 
     outline = build_outline(treatment)
-    record = run_player(treatment, prompts, seed=0, get_answer=answer_with_example)
+    record = run_player(treatment, prompts, seed=0, get_answer=answer_with_example, ask_why=ask_why)
 
     print(f"=== outline: {treatment} ===")
     print(describe(outline))
@@ -309,7 +328,7 @@ def dry_run(treatment, prompts):
     if record["payment"]["round"] is not None:
         print(f"payment: {record['payment']}")
 
-    problems = prompt_problems(prompts, outline)
+    problems = prompt_problems(prompts, outline, ask_why=ask_why)
     if problems:
         print("\n=== fix before a real run ===")
         for problem in problems:
@@ -317,9 +336,12 @@ def dry_run(treatment, prompts):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit("usage: uv run python -m simulation.run <treatment> [prompts_module]")
-    treatment = sys.argv[1]
+    parser = argparse.ArgumentParser(description="Preview a treatment without sending API requests.")
+    parser.add_argument("treatment")
+    parser.add_argument("prompts_module", nargs="?")
+    parser.add_argument("--ask-why", action="store_true")
+    args = parser.parse_args()
+    treatment = args.treatment
     if treatment in STATED_PREFERENCES:
         default_prompt = "prompt.prompt_sp_v1"
     elif treatment in HISTORY_SPLITS:
@@ -327,5 +349,4 @@ if __name__ == "__main__":
     else:
         task = tasks_in(treatment)[0]
         default_prompt = {"ASR": "prompt.prompt_asr_v1", "FA": "prompt.prompt_fa_v1"}.get(task, "prompt.prompt_a")
-    prompts_module = sys.argv[2] if len(sys.argv) > 2 else default_prompt
-    dry_run(treatment, importlib.import_module(prompts_module))
+    dry_run(treatment, importlib.import_module(args.prompts_module or default_prompt), ask_why=args.ask_why)

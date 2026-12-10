@@ -1,4 +1,5 @@
 """One revision of a split assigned before the winning group was known."""
+from prompt.prompt_a import RESPONSE_FORMAT_WITH_WHY
 from simulation.treatments import ASSIGNED_SPLITS
 
 PROMPT_VERSION = __name__.rsplit(".", 1)[-1]

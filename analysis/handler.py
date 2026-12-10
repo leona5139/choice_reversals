@@ -54,6 +54,10 @@ ANALYSES = {
     20: (analyses.fa_ex_post_choices_by_split, FRESH_EX_POST_SPLITS),
     # Stated fairness principles: the question and each model setting's written responses.
     21: (analyses.stated_preferences, STATED_PREFERENCES),
+    # Figure 1 on a common scale, with pooled LLM choices above the human benchmark.
+    22: (analyses.figure_1_comparison, analyses.FIG1_TREATMENTS),
+    # Figure 3 on a common scale, with pooled LLM choices above the human benchmark.
+    23: (analyses.figure_3_comparison, analyses.MAIN_TREATMENTS),
 }
 
 

@@ -14,7 +14,7 @@ uv run python -m simulation.scripts.run_parallel # resume across model settings 
 uv run python -m analysis.run_analysis.example  # analyze saved players
 ```
 
-For the two new batches, run one command in each terminal from the repo root.
+Run individual batches from the repo root.
 
 ```sh
 uv run python -m simulation.scripts.run_baseline_ex_post
@@ -26,6 +26,22 @@ Stop the active runner before switching. Both resume from saved players. Select 
 If you are not using uv for package management, remove `uv run` and call `python` directly.
 
 For analysis settings and outputs, see [analysis/README.md](analysis/README.md).
+
+## Robustness runs
+
+Each run repeats the four main treatments with the same lottery draws as Milestone 2 players 0–4.
+
+```sh
+uv run python -m simulation.scripts.run_ask_why
+uv run python -m simulation.scripts.run_temperature_2
+uv run python -m simulation.scripts.run_prompt_b
+```
+
+- `ask_why` uses all 11 settings and saves each 1–29 word explanation in `messages`. Preview it offline with `uv run python -m simulation.run 4A_4AR --ask-why`.
+- `temperature_2` uses the model and reasoning pairs in `TEMPERATURE_2_SETTINGS` in [main.py](main.py). Use `--setting MODEL REASONING` to run a subset.
+- `prompt_robustness` uses all 11 settings. Edit [prompt B](prompt/prompt_b.py) before running it.
+
+`python main.py` runs the original batches, then `ask_why` and `temperature_2`.
 
 ## Treatments
 

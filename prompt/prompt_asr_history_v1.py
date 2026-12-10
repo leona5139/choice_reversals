@@ -1,6 +1,6 @@
 """One Aᴿ revision after an inserted allocation in round 1."""
 from prompt import prompt_a
-from prompt.prompt_a import ALLOCATION, GROUP_REVEAL, RESPONSE_FORMAT, REVISION, SYSTEM
+from prompt.prompt_a import ALLOCATION, GROUP_REVEAL, RESPONSE_FORMAT, RESPONSE_FORMAT_WITH_WHY, REVISION, SYSTEM
 from simulation.treatments import HISTORY_SPLITS
 
 PROMPT_VERSION = __name__.rsplit(".", 1)[-1]

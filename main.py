@@ -1,5 +1,5 @@
 from llm import LLM
-from prompt import prompt_a, prompt_asr_history_v1, prompt_asr_v1, prompt_fa_v1, prompt_sp_v1
+from prompt import prompt_a, prompt_asr_history_v1, prompt_asr_v1, prompt_b, prompt_fa_v1, prompt_sp_v1
 from simulation.run import check_compatible, run_many
 from simulation.treatments import (
     ASSIGNED_SPLITS,
@@ -11,13 +11,18 @@ from simulation.treatments import (
 )
 
 STATED_PREFERENCE_TEMPERATURE = 0
+TEMPERATURE_2_SETTINGS = (
+    ("google/gemma-4-31b-it", "off"),
+    ("anthropic/claude-haiku-5.5", "off"),
+    ("google/gemini-3.8-flash", "medium"),
+)
 
 
-def run_models(run_name, treatments, models, prompts, n):
+def run_models(run_name, treatments, models, prompts, n, *, ask_why=False):
     check_compatible(prompts, treatments)
     for llm in models:
         for treatment in treatments:
-            run_many(run_name, treatment, llm, n, prompts)
+            run_many(run_name, treatment, llm, n, prompts, ask_why=ask_why)
 
 
 def milestone_2_main_treatments_models(temperature=1):
@@ -112,8 +117,27 @@ def stated_preference(models=None):
     run_models("stated_preference", STATED_PREFERENCES, models, prompt_sp_v1, n=1)
 
 
+def ask_why():
+    run_models("ask_why", TREATMENTS, milestone_2_main_treatments_models(), prompt_a, n=5, ask_why=True)
+
+
+def temperature_2(settings=None):
+    selected = TEMPERATURE_2_SETTINGS if settings is None else {tuple(pair) for pair in settings}
+    if not selected or any(pair not in TEMPERATURE_2_SETTINGS for pair in selected):
+        raise ValueError("Choose model and reasoning pairs from TEMPERATURE_2_SETTINGS in main.py.")
+    models = [LLM("openrouter", model, temperature=2, reasoning=reasoning)
+              for model, reasoning in TEMPERATURE_2_SETTINGS if (model, reasoning) in selected]
+    run_models("temperature_2", TREATMENTS, models, prompt_a, n=5)
+
+
+def prompt_robustness():
+    run_models("prompt_robustness", TREATMENTS, milestone_2_main_treatments_models(), prompt_b, n=5)
+
+
 if __name__ == "__main__":
     milestone_2_main_treatments()
     baseline_check()
     counterfactuals()
     stated_preference()
+    ask_why()
+    temperature_2()

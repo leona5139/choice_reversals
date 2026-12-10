@@ -30,6 +30,8 @@ MAIN_ANALYSIS_IDS = [
     7,  # Initial 5/5 rates across frames
     8,  # 5/5 rates before and after revision offers
     9,  # Six-block report table (CSV and TeX)
+    22,  # Figure 1 comparison for slides
+    23,  # Figure 3 comparison for slides
 ]
 BASELINE_ALLOCATION_ANALYSIS_IDS = [
     10,  # Assigned-split revisions by model
@@ -69,10 +71,11 @@ def main():
         p
         for p in load_players(MAIN_RUN)
         if p["run_name"] == MAIN_RUN and p.get("treatment") in MAIN_TREATMENTS
+        and not p.get("ask_why", False)
     ]
     baseline_by_id = {}
     for p in load_players(BASELINE_RUN):
-        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments:
+        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments and not p.get("ask_why", False):
             # Overlapping runs can save a player twice. Keep the first completed record.
             baseline_by_id.setdefault(p["player_id"], p)
     baseline_players = list(baseline_by_id.values())
@@ -80,11 +83,12 @@ def main():
         p
         for p in load_players(COUNTERFACTUAL_RUN)
         if p["run_name"] == COUNTERFACTUAL_RUN and p["treatment"] in HISTORY_SPLITS
+        and not p.get("ask_why", False)
     ]
     stated_players = [
         p for p in load_players(STATED_PREFERENCE_RUN)
         if p["run_name"] == STATED_PREFERENCE_RUN and p["treatment"] in STATED_PREFERENCES
-        and p["temperature"] == 0
+        and p["temperature"] == 0 and not p.get("ask_why", False)
     ]
 
     folders = []
