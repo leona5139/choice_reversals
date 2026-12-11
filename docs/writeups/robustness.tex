@@ -19,6 +19,8 @@
      \plotparts{#1}{#2}{\inteval{#3+1}}{#4}}{}}
 \newcommand{\reversalreasons}{%
   \par\medskip{\normalsize\bfseries Reported reasons for the choice reversal}\par\nobreak}
+% Keep the draft counts in the model files while the categories are under review.
+\newcommand{\reasoncounts}[1]{}
 \newcommand{\askwhymodel}[2]{%
   \subsection*{#1}
   {\centering\setlength{\parskip}{0pt}
@@ -26,7 +28,7 @@
     \medskip
     \includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{\results/ask_why/#2/25_fig3.png}\par}
   % Add notes under docs/writeups/ask_why/<model ID>/<reasoning>.tex.
-  \InputIfFileExists{\reporoot/docs/writeups/ask_why/#2.tex}{\subsubsection*{Reason counts}}{\reversalreasons}
+  \InputIfFileExists{\reporoot/docs/writeups/ask_why/#2.tex}{}{\reversalreasons}
   \clearpage}
 \newcommand{\baselinecheck}[4]{%
   \clearpage
@@ -62,8 +64,8 @@ Draws are matched across temperatures ($n=20$ per model setting and treatment).
 \clearpage
 \newgeometry{left=.38in,right=.38in,top=.5in,bottom=.6in,footskip=.3in}
 \section*{Choices when asked why}
-\subsection*{Instructions for each subagent}
-We send the following instructions to GPT-6.2 Astra (Max) subagents. Each subagent reads every reply for one model and reasoning mode and summarizes the stated reasons for keeping or changing an allocation at revision.
+\subsection*{Review instructions (excerpt)}
+Each GPT-6.2 Astra (Max) subagent read the saved replies for one model and reasoning mode and summarized why allocations changed or stayed the same.
 
 {\small
 \begin{verbatim}
@@ -74,24 +76,17 @@ output/analysis/ask_why/{model_id}/{reasoning_mode}/. Use the saved group sizes.
 
 Read every "why" for this setting in output/results/ask_why/players.jsonl.
 Match player_id, round and stage to output/analysis/ask_why/decisions.csv.
-Use its categories and revision flags. Code Figure 1 initial replies and
-Figure 3 revision replies once per panel. Read each offer with its initial reply.
-
-Code the ticket set used. An equal split alone leaves it unclear. For fairness,
-code equal winning chances, no basis to favor a household, or both if stated.
-If neither is stated, name another reason (such as equal ticket totals) or
-use "No fairness reason given". A description of who benefits alone belongs
-in this last row. Flag any claim that conflicts with the recorded split.
+Use its categories and revision flags. Read each offer with its initial reply.
+Flag any claim that conflicts with the recorded split.
 
 Return plain TeX for docs/writeups/ask_why/{model_id}/{reasoning_mode}.tex
-using the template below. Fill every placeholder. Use 0 for zero counts
-and -- for an empty group. Add or omit other-reason rows as needed.
+using the template below. Fill every placeholder.
 Explain switches, keeps at 5/5 and keeps at unequal splits. Say when none
 occurred. Use short exact quotes and record their sources in TeX comments.
 Include at most one notable case from these groups, or omit the paragraph.
 \end{verbatim}
 }
-\noindent\textbf{TeX reply format}\par
+\noindent\textbf{TeX format for the written summary}\par
 {\footnotesize\verbatiminput{\reporoot/docs/writeups/ask_why/review_template.tex}}
 \newpage
 \input{\results/ask_why/25_models.tex}
