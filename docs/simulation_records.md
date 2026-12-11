@@ -17,7 +17,6 @@ The first baseline and counterfactual runs covered six settings across Haiku, De
 
 | Run name | What to run |
 |---|---|
-| `temperature_2` | Repeat all four main treatments at temperature 2, with 20 players per model setting and treatment. [Settings](../main.py) |
 | `prompt_robustness` | Add household descriptions to `prompt_b` before running it. |
 
 The robustness runs reuse the Milestone 2 lottery draws for the same player numbers. [Run commands](../README.md#robustness-runs)

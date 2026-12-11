@@ -1,13 +1,13 @@
 {
   "analysis_name": "temperature_2",
   "run_name": "temperature_2",
-  "timestamp": "2026-12-10T04:42:32.850724+00:00",
+  "timestamp": "2026-12-11T00:26:10.292549+00:00",
   "analysis_ids": [
     4,
     5
   ],
-  "player_count": 238,
-  "round_count": 1904,
+  "player_count": 240,
+  "round_count": 1920,
   "player_ids": [
     "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|1",
     "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|4",
@@ -246,9 +246,11 @@
     "2P2A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|15",
     "2P2A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|14",
     "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|15",
-    "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|6"
+    "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|6",
+    "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|3",
+    "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|18"
   ],
-  "git_commit": "8f53d24027350e84c5201105ee3d5495ed770bff",
+  "git_commit": "48fd95f4ab21796e65e75ca165310360e2ba951d",
   "files": [
     "decisions.csv",
     "04_fig1_by_model.csv",

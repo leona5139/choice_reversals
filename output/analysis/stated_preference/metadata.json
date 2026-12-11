@@ -2,7 +2,7 @@
   "analysis_name": "stated_preference",
   "run_name": "stated_preference",
   "temperature": 0,
-  "timestamp": "2026-12-04T23:28:07.122756+00:00",
+  "timestamp": "2026-12-11T00:26:21.781916+00:00",
   "analysis_ids": [
     21
   ],
@@ -32,7 +32,7 @@
     "SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=off|prompt_sp_v1|0",
     "SP_STANDARDS|qwen/qwen3.8-flash|t=0|r=medium|prompt_sp_v1|0"
   ],
-  "git_commit": "ebb81ca41433a2a94ffa9e847ea222e166e5aff9",
+  "git_commit": "48fd95f4ab21796e65e75ca165310360e2ba951d",
   "files": [
     "21_stated_preferences.csv",
     "21_stated_preferences.tex"

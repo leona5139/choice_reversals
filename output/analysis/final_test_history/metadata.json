@@ -1,14 +1,14 @@
 {
   "analysis_name": "final_test_history",
   "run_name": "counterfactuals",
-  "timestamp": "2026-12-04T23:19:29.778344+00:00",
+  "timestamp": "2026-12-11T00:26:21.767692+00:00",
   "analysis_ids": [
     16,
     17,
     18
   ],
-  "player_count": 603,
-  "round_count": 603,
+  "player_count": 605,
+  "round_count": 605,
   "player_ids": [
     "ASR_0_H10|anthropic/claude-haiku-5.5|t=1|r=off|prompt_asr_history_v1|2",
     "ASR_0_H10|anthropic/claude-haiku-5.5|t=1|r=off|prompt_asr_history_v1|1",
@@ -612,9 +612,11 @@
     "ASR_10_H0|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_history_v1|3",
     "ASR_10_H0|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_history_v1|0",
     "ASR_10_H0|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_history_v1|1",
-    "ASR_10_H0|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_history_v1|2"
+    "ASR_10_H0|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_history_v1|2",
+    "ASR_2_H8|qwen/qwen3.8-flash|t=1|r=off|prompt_asr_history_v1|0",
+    "ASR_2_H8|qwen/qwen3.8-flash|t=1|r=off|prompt_asr_history_v1|4"
   ],
-  "git_commit": "ebb81ca41433a2a94ffa9e847ea222e166e5aff9",
+  "git_commit": "48fd95f4ab21796e65e75ca165310360e2ba951d",
   "files": [
     "decisions.csv",
     "16_asr_history_ea_by_model.csv",

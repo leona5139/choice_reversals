@@ -111,7 +111,7 @@ qwen/qwen3.8-flash,1,medium,prompt_asr_history_v1,counterfactuals,9,5,0,0,0,5,0,
 qwen/qwen3.8-flash,1,medium,prompt_asr_history_v1,counterfactuals,10,5,0,3,0,2,0,
 qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,0,5,0,5,0,0,0,
 qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,1,5,0,5,0,0,0,
-qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,2,3,0,3,0,0,0,
+qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,2,5,0,5,0,0,0,
 qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,3,5,0,5,0,0,0,
 qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,4,5,0,5,0,0,0,
 qwen/qwen3.8-flash,1,off,prompt_asr_history_v1,counterfactuals,5,5,,,,,,5

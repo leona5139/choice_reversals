@@ -4,12 +4,12 @@
     "milestone_2",
     "temperature_2"
   ],
-  "timestamp": "2026-12-10T04:42:31.911696+00:00",
+  "timestamp": "2026-12-11T00:45:10.047031+00:00",
   "analysis_ids": [
     24
   ],
-  "player_count": 476,
-  "round_count": 3808,
+  "player_count": 480,
+  "round_count": 3840,
   "player_ids": [
     "4A_4AR|anthropic/claude-haiku-5.5|t=1|r=off|prompt_a|2",
     "4A_4AR|anthropic/claude-haiku-5.5|t=1|r=off|prompt_a|3",
@@ -93,6 +93,7 @@
     "4P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|19",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|2",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|1",
+    "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|3",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|0",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|4",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|5",
@@ -107,6 +108,7 @@
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|14",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|15",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|16",
+    "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|18",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|17",
     "2A2P_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|19",
     "2P2A_4AR|google/gemma-4-31b-it|t=1|r=off|prompt_a|0",
@@ -486,9 +488,11 @@
     "2P2A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|15",
     "2P2A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|14",
     "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|15",
-    "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|6"
+    "4A_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|6",
+    "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|3",
+    "2A2P_4AR|google/gemma-4-31b-it|t=2|r=off|prompt_a|18"
   ],
-  "git_commit": "8f53d24027350e84c5201105ee3d5495ed770bff",
+  "git_commit": "48fd95f4ab21796e65e75ca165310360e2ba951d",
   "files": [
     "decisions.csv",
     "24_temperature_choices.csv",
