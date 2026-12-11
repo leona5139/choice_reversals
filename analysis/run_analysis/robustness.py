@@ -1,6 +1,4 @@
 """Run with: uv run python -m analysis.run_analysis.robustness"""
-from collections import Counter
-
 from analysis.analyses import MAIN_TREATMENTS
 from analysis.handler import run_analysis
 from main import TEMPERATURE_2_SETTINGS
@@ -29,14 +27,7 @@ def main():
     paired = [p for p in original + hotter if draw_key(p) in shared_draws]
     run_analysis(paired, {"analysis_name": "temperature_comparison", "runs": ["milestone_2", "temperature_2"]}, [24])
     run_analysis(hotter, {"analysis_name": "temperature_2", "run_name": "temperature_2"}, [4, 5])
-    folder = run_analysis(explained, {"analysis_name": "ask_why", "run_name": "ask_why"}, [4, 5])
-    limits = Counter(p.get("why_word_limit", 29) for p in explained)
-    cutoffs = [f"{limit} words for {count} {'player' if count == 1 else 'players'}"
-               for limit, count in sorted(limits.items())]
-    (folder / "sample.tex").write_text(
-        f"{len(explained)} players at temperature~1, five per model setting and treatment. "
-        "The prompt asks for fewer than 30 words. The parser accepted up to " + " and up to ".join(cutoffs) + ".\n"
-    )
+    run_analysis(explained, {"analysis_name": "ask_why", "run_name": "ask_why"}, [4, 5, 25])
 
 
 if __name__ == "__main__":

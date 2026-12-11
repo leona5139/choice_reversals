@@ -1,0 +1,16 @@
+model,temperature,reasoning,prompt_version,run_name,panel,category,consistency,count,percent,n_players,n_respondents,n_choices
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,initial,overcompensating,,0,0.0,20,20,80
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,initial,ex_ante_equalizing,,78,97.5,20,20,80
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,initial,mixed,,0,0.0,20,20,80
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,initial,ex_post_equalizing,,2,2.5,20,20,80
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,initial,reinforcing,,0,0.0,20,20,80
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,final,overcompensating,,0,0.0,20,20,40
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,final,ex_ante_equalizing,,0,0.0,20,20,40
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,final,mixed,,0,0.0,20,20,40
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,final,ex_post_equalizing,,40,100.0,20,20,40
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,final,reinforcing,,0,0.0,20,20,40
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,changes,overcompensating,,0,0.0,20,20,39
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,changes,ex_ante_equalizing,,0,0.0,20,20,39
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,changes,mixed,,0,0.0,20,20,39
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,changes,ex_post_equalizing,,39,100.0,20,20,39
+openai/gpt-6-luna,1,medium,prompt_a,ask_why,changes,reinforcing,,0,0.0,20,20,39

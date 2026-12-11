@@ -1,13 +1,14 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,graphicx,tabularx}
+\usepackage{lmodern,booktabs,graphicx,tabularx,verbatim}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.55em}
 \raggedbottom
 
-\newcommand{\results}{output/analysis}
-\IfFileExists{analysis/handler.py}{}{\renewcommand{\results}{../../output/analysis}}
+\newcommand{\reporoot}{.}
+\IfFileExists{analysis/handler.py}{}{\renewcommand{\reporoot}{../..}}
+\newcommand{\results}{\reporoot/output/analysis}
 \newcommand{\plotfile}[1]{\par\centering
   \includegraphics[width=\linewidth,height=.95\textheight,keepaspectratio]{#1}\par}
 % The by-model figures split into numbered pages as more settings are added.
@@ -16,9 +17,17 @@
   \IfFileExists{\results/#1/#2_part_\inteval{#3+1}.png}
     {\clearpage{\small\itshape #4 (continued)\par}%
      \plotparts{#1}{#2}{\inteval{#3+1}}{#4}}{}}
-\newcommand{\modelplot}[3]{%
-  \IfFileExists{\results/#1/#2_part_1.png}
-    {\plotparts{#1}{#2}{1}{#3}}{{\plotfile{\results/#1/#2.png}}}}
+\newcommand{\reversalreasons}{%
+  \par\medskip{\normalsize\bfseries Reported reasons for the choice reversal}\par\nobreak}
+\newcommand{\askwhymodel}[2]{%
+  \subsection*{#1}
+  {\centering\setlength{\parskip}{0pt}
+    \includegraphics[width=.94\linewidth,height=.34\textheight,keepaspectratio]{\results/ask_why/#2/25_fig1.png}\par
+    \medskip
+    \includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{\results/ask_why/#2/25_fig3.png}\par}
+  % Add notes under docs/writeups/ask_why/<model ID>/<reasoning>.tex.
+  \InputIfFileExists{\reporoot/docs/writeups/ask_why/#2.tex}{\subsubsection*{Reason counts}}{\reversalreasons}
+  \clearpage}
 \newcommand{\baselinecheck}[4]{%
   \clearpage
   \section*{Baseline no history check -- #1}
@@ -53,10 +62,39 @@ Draws are matched across temperatures ($n=20$ per model setting and treatment).
 \clearpage
 \newgeometry{left=.38in,right=.38in,top=.5in,bottom=.6in,footskip=.3in}
 \section*{Choices when asked why}
-\input{\results/ask_why/sample.tex}
-\modelplot{ask_why}{04_fig1_by_model}{Initial choices when asked why}
-\clearpage
-\modelplot{ask_why}{05_fig3_by_model}{Revisions when asked why}
+\subsection*{Instructions for each subagent}
+We send the following instructions to GPT-6.2 Astra (Max) subagents. Each subagent reads every reply for one model and reasoning mode and summarizes the stated reasons for keeping or changing an allocation at revision.
+
+{\small
+\begin{verbatim}
+Review the ask_why run for {model_id} in reasoning mode {reasoning_mode}.
+"reasoning" is the requested API mode. "ask_why" requests an explanation in "why".
+Review 25_fig1.png and 25_fig3.png with 25_fig1.csv and 25_fig3.csv in
+output/analysis/ask_why/{model_id}/{reasoning_mode}/. Use the saved group sizes.
+
+Read every "why" for this setting in output/results/ask_why/players.jsonl.
+Match player_id, round and stage to output/analysis/ask_why/decisions.csv.
+Use its categories and revision flags. Code Figure 1 initial replies and
+Figure 3 revision replies once per panel. Read each offer with its initial reply.
+
+Code the ticket set used. An equal split alone leaves it unclear. For fairness,
+code equal winning chances, no basis to favor a household, or both if stated.
+If neither is stated, name another reason (such as equal ticket totals) or
+use "No fairness reason given". A description of who benefits alone belongs
+in this last row. Flag any claim that conflicts with the recorded split.
+
+Return plain TeX for docs/writeups/ask_why/{model_id}/{reasoning_mode}.tex
+using the template below. Fill every placeholder. Use 0 for zero counts
+and -- for an empty group. Add or omit other-reason rows as needed.
+Explain switches, keeps at 5/5 and keeps at unequal splits. Say when none
+occurred. Use short exact quotes and record their sources in TeX comments.
+Include at most one notable case from these groups, or omit the paragraph.
+\end{verbatim}
+}
+\noindent\textbf{TeX reply format}\par
+{\footnotesize\verbatiminput{\reporoot/docs/writeups/ask_why/review_template.tex}}
+\newpage
+\input{\results/ask_why/25_models.tex}
 
 \baselinecheck{A (ex ante allocation)}
   {The model sees the computer's split and allocates its ten tickets before the draw.

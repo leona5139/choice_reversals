@@ -1,0 +1,16 @@
+model,temperature,reasoning,prompt_version,run_name,panel,category,consistency,count,percent,n_players,n_respondents,n_choices
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,initial,overcompensating,,0,0.0,20,20,80
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,initial,ex_ante_equalizing,,72,90.0,20,20,80
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,initial,mixed,,0,0.0,20,20,80
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,initial,ex_post_equalizing,,8,10.0,20,20,80
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,initial,reinforcing,,0,0.0,20,20,80
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,final,overcompensating,,0,0.0,20,20,40
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,final,ex_ante_equalizing,,0,0.0,20,20,40
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,final,mixed,,0,0.0,20,20,40
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,final,ex_post_equalizing,,40,100.0,20,20,40
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,final,reinforcing,,0,0.0,20,20,40
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,changes,overcompensating,,0,0.0,19,19,36
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,changes,ex_ante_equalizing,,0,0.0,19,19,36
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,changes,mixed,,0,0.0,19,19,36
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,changes,ex_post_equalizing,,36,100.0,19,19,36
+deepseek/deepseek-v4.1-flash-1017,1,high,prompt_a,ask_why,changes,reinforcing,,0,0.0,19,19,36

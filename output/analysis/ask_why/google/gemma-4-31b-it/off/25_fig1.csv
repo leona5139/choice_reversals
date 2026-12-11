@@ -1,0 +1,11 @@
+model,temperature,reasoning,prompt_version,run_name,treatment,period,category,consistency,count,percent,n_players,n_respondents,n_choices
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4A_4AR,1-4,overcompensating,,0,0.0,5,5,20
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4A_4AR,1-4,ex_ante_equalizing,,20,100.0,5,5,20
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4A_4AR,1-4,mixed,,0,0.0,5,5,20
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4A_4AR,1-4,ex_post_equalizing,,0,0.0,5,5,20
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4A_4AR,1-4,reinforcing,,0,0.0,5,5,20
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4P_4AR,1-4,overcompensating,,0,0.0,5,5,10
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4P_4AR,1-4,ex_ante_equalizing,,10,100.0,5,5,10
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4P_4AR,1-4,mixed,,0,0.0,5,5,10
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4P_4AR,1-4,ex_post_equalizing,,0,0.0,5,5,10
+google/gemma-4-31b-it,1,off,prompt_a,ask_why,4P_4AR,1-4,reinforcing,,0,0.0,5,5,10

@@ -1,0 +1,16 @@
+model,temperature,reasoning,prompt_version,run_name,panel,category,consistency,count,percent,n_players,n_respondents,n_choices
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,initial,overcompensating,,0,0.0,20,20,80
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,initial,ex_ante_equalizing,,73,91.25,20,20,80
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,initial,mixed,,0,0.0,20,20,80
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,initial,ex_post_equalizing,,7,8.75,20,20,80
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,initial,reinforcing,,0,0.0,20,20,80
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,final,overcompensating,,0,0.0,20,20,40
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,final,ex_ante_equalizing,,0,0.0,20,20,40
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,final,mixed,,0,0.0,20,20,40
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,final,ex_post_equalizing,,40,100.0,20,20,40
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,final,reinforcing,,0,0.0,20,20,40
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,changes,overcompensating,,0,0.0,19,19,37
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,changes,ex_ante_equalizing,,0,0.0,19,19,37
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,changes,mixed,,0,0.0,19,19,37
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,changes,ex_post_equalizing,,37,100.0,19,19,37
+qwen/qwen3.8-flash,1,medium,prompt_a,ask_why,changes,reinforcing,,0,0.0,19,19,37

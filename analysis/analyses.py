@@ -186,8 +186,9 @@ def save_model_page(png, models, field, panels, title, levels, legend_title):
                 ax.set_ylabel("")
                 ax.tick_params(axis="y", labelleft=False)
 
-    handles = [Patch(facecolor=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
-    fig.legend(handles=handles, title=legend_title, loc="outside lower center", ncol=4)
+    if levels:
+        handles = [Patch(facecolor=plt.cm.Greys(0.25 + 0.65 * level), label=f"{level:.0%}") for level in levels]
+        fig.legend(handles=handles, title=legend_title, loc="outside lower center", ncol=4)
     fig.savefig(png, dpi=FIGURE_DPI)
     plt.close(fig)
 
@@ -251,9 +252,9 @@ def save_comparison(png, samples, field, panels, legend_title):
 
 # 01, 04, 22 — Figure 1. Initial choices in 4A and 4P
 
-def figure_1_choices(rows, by=()):
+def figure_1_choices(rows, by=(), *, with_consistency=True):
     selected = [{**r, "period": "1-4"} for r in rows if r["round"] <= 4]
-    return choice_distribution(selected, with_consistency=True, by=by)
+    return choice_distribution(selected, with_consistency=with_consistency, by=by)
 
 
 def save_figure_1(table, png, suptitle, by=()):
@@ -266,17 +267,17 @@ def save_figure_1(table, png, suptitle, by=()):
     return [png]
 
 
-def figure_1(rows, folder, by_model=False):
+def figure_1(rows, folder, by_model=False, *, stem=None, show_model_legend=False):
     by = MODEL_FIELDS if by_model else ()
-    stem = "04_fig1_by_model" if by_model else "01_fig1_choices"
-    table = figure_1_choices(rows, by)
+    stem = stem or ("04_fig1_by_model" if by_model else "01_fig1_choices")
+    table = figure_1_choices(rows, by, with_consistency=not by_model or show_model_legend)
     csv = write_csv(folder / f"{stem}.csv", table, (*by, *CHOICE_FIELDS))
     png = folder / f"{stem}.png"
     return [csv, *save_figure_1(table, png, "Figure 1. Initial choices by model (rounds 1–4)", by)]
 
 
-def figure_1_by_model(rows, folder):
-    return figure_1(rows, folder, by_model=True)
+def figure_1_by_model(rows, folder, *, show_legend=False):
+    return figure_1(rows, folder, by_model=True, show_model_legend=show_legend)
 
 
 def figure_1_comparison(rows, folder):
@@ -322,7 +323,7 @@ FIG3_FIELDS = ("panel", "category", "consistency", "count", "percent",
                "n_players", "n_respondents", "n_choices")
 
 
-def figure_3_choices(rows, by=()):
+def figure_3_choices(rows, by=(), *, with_consistency=True):
     """Pool rounds 5–8 of the four main treatments, as in the authors' plots.R."""
     selected = [r for r in rows if 5 <= r["round"] <= 8]
     groups = group_rows(selected, by) if by else {(): selected}
@@ -332,14 +333,15 @@ def figure_3_choices(rows, by=()):
         for panel, field, _title in FIG3_PANELS:
             source = group if panel == "initial" else offers
             table.extend({**dict(zip(by, setup)), "panel": panel, **record}
-                         for record in marginal_distribution(source, field, changes_only=panel == "changes"))
+                         for record in marginal_distribution(source, field, changes_only=panel == "changes",
+                                                             with_consistency=with_consistency))
     return table
 
 
-def figure_3(rows, folder, by_model=False):
+def figure_3(rows, folder, by_model=False, *, stem=None, show_model_legend=False):
     by = MODEL_FIELDS if by_model else ()
-    table = figure_3_choices(rows, by)
-    stem = "05_fig3_by_model" if by_model else "03_fig3_revisions"
+    table = figure_3_choices(rows, by, with_consistency=not by_model or show_model_legend)
+    stem = stem or ("05_fig3_by_model" if by_model else "03_fig3_revisions")
     files = [write_csv(folder / f"{stem}.csv", table, (*by, *FIG3_FIELDS))]
     png = folder / f"{stem}.png"
     if not by_model:
@@ -351,8 +353,8 @@ def figure_3(rows, folder, by_model=False):
                                       "Figure 3. Original and final choices by model (rounds 5–8)", per_page=6)
 
 
-def figure_3_by_model(rows, folder):
-    return figure_3(rows, folder, by_model=True)
+def figure_3_by_model(rows, folder, *, show_legend=False):
+    return figure_3(rows, folder, by_model=True, show_model_legend=show_legend)
 
 
 def figure_3_comparison(rows, folder):
@@ -364,6 +366,28 @@ def figure_3_comparison(rows, folder):
     panels = [(key, title) for key, _, title in FIG3_PANELS]
     return save_comparison(folder / "23_fig3_comparison.png", samples, "panel", panels,
                            "Consistency within rounds 5–8")
+
+
+# 25 — Figures 1 and 3 for each model and reasoning setting
+
+def model_choice_figures(rows, folder):
+    files, sections = [], []
+    settings = group_rows(rows, ("model", "reasoning"))
+    for model, reasoning in sorted(settings, key=lambda pair: (pair[0], pair[1] != "off")):
+        group = settings[model, reasoning]
+        subdir = f"{model}/{reasoning}"
+        if any(part in ("", ".", "..") for part in subdir.split("/")):
+            raise ValueError(f"Invalid model setting for a report folder: {subdir!r}")
+        model_folder = folder / subdir
+        model_folder.mkdir(parents=True, exist_ok=True)
+        initial = [r for r in group if r["treatment"] in FIG1_TREATMENTS]
+        files.extend(figure_1(initial, model_folder, by_model=True, stem="25_fig1"))
+        files.extend(figure_3(group, model_folder, by_model=True, stem="25_fig3"))
+        label = tex_escape(f"{REPORT_NAMES.get(model, model)} (reasoning {reasoning})")
+        sections.append(rf"\askwhymodel{{{label}}}{{{subdir}}}")
+    index = folder / "25_models.tex"
+    index.write_text("\n".join(sections) + "\n", encoding="utf-8")
+    return [*files, index]
 
 
 # 06, 12 — Six- and twelve-block initial-choice TVD against the human benchmark

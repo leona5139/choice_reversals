@@ -1,0 +1,16 @@
+model,temperature,reasoning,prompt_version,run_name,panel,category,consistency,count,percent,n_players,n_respondents,n_choices
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,initial,overcompensating,,18,22.5,20,20,80
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,initial,ex_ante_equalizing,,33,41.25,20,20,80
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,initial,mixed,,2,2.5,20,20,80
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,initial,ex_post_equalizing,,27,33.75,20,20,80
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,initial,reinforcing,,0,0.0,20,20,80
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,final,overcompensating,,8,20.0,20,20,40
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,final,ex_ante_equalizing,,15,37.5,20,20,40
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,final,mixed,,1,2.5,20,20,40
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,final,ex_post_equalizing,,16,40.0,20,20,40
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,final,reinforcing,,0,0.0,20,20,40
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,changes,overcompensating,,0,0.0,3,3,5
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,changes,ex_ante_equalizing,,0,0.0,3,3,5
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,changes,mixed,,1,20.0,3,3,5
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,changes,ex_post_equalizing,,4,80.0,3,3,5
+anthropic/claude-haiku-5.5,1,off,prompt_a,ask_why,changes,reinforcing,,0,0.0,3,3,5

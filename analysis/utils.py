@@ -87,20 +87,23 @@ def group_rows(rows, fields):
 def marginal_distribution(rows, category_field, *, changes_only=False, with_consistency=True):
     """For changes, measure each player's consistency across all eligible responses."""
     per_player = {}
-    for row in rows:
-        category = row[category_field]
-        if category is not None:
-            per_player.setdefault(player_key(row), Counter())[category] += 1
+    if with_consistency:
+        for row in rows:
+            category = row[category_field]
+            if category is not None:
+                per_player.setdefault(player_key(row), Counter())[category] += 1
     if changes_only:
         rows = [r for r in rows if r["changed"] is True]
     choices = [r for r in rows if r[category_field] is not None]
     counts = Counter()
     for row in choices:
         category = row[category_field]
-        own = per_player[player_key(row)]
-        level = own[category] / own.total() if with_consistency else None
+        level = None
+        if with_consistency:
+            own = per_player[player_key(row)]
+            level = own[category] / own.total()
         counts[category, level] += 1
-    levels = sorted({level for _, level in counts}) or [None]
+    levels = sorted({level for _, level in counts}) if with_consistency and counts else [None]
     n_players = len({player_key(r) for r in rows})
     n_respondents = len({player_key(r) for r in choices})
     table = []

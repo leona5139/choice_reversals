@@ -60,6 +60,8 @@ ANALYSES = {
     23: (analyses.figure_3_comparison, analyses.MAIN_TREATMENTS),
     # Temperature 1 vs 2 for 4A, 4P, pooled AR initial choices, and pooled responses to revision offers.
     24: (analyses.temperature_choices, analyses.MAIN_TREATMENTS),
+    # Figures 1 and 3 in separate folders for each model and reasoning setting, plus a TeX index.
+    25: (analyses.model_choice_figures, analyses.MAIN_TREATMENTS),
 }
 
 
@@ -96,7 +98,7 @@ def run_analysis(players, metadata, analysis_ids):
         "round_count": len(rows),
         "player_ids": [p["player_id"] for p in players],
         "git_commit": commit,
-        "files": [p.name for p in files],
+        "files": [p.relative_to(folder).as_posix() for p in files],
     }
     (folder / "metadata.json").write_text(json.dumps(details, indent=2) + "\n")
     print(f"Saved analysis to {folder}")

@@ -23,7 +23,7 @@ uv run python -m analysis.run_analysis.pilot_1
 - `02_fig2_choices.csv` / `.png`: all treatments, rounds 1–2, 3–4, and 5–8.
 - `03_fig3_revisions.csv` / `.png` pool rounds 5–8 of all four treatments. The panels show all initial choices, responses to revision offers (including keeps), and changed allocations. Both revision panels measure consistency over each player’s full set of responses to offers.
 - `22_fig1_comparison` and `23_fig3_comparison` stack pooled LLMs above humans on a common scale. Each saves a slide-sized PNG and a CSV.
-- `04_fig1_by_model` and `05_fig3_by_model` show Figures 1 and 3 for each model setting. Large figures also have numbered PNGs with four or six settings per page, respectively.
+- `04_fig1_by_model` and `05_fig3_by_model` show category shares for each model setting. Pass `show_legend=True` to either by-model function to include within-player consistency. Large figures also have numbered PNGs with four or six settings per page, respectively.
 - ID 6 saves `06_tvd_6_blocks`. ID 12 saves `12_tvd_12_blocks`. Each includes the heatmap and its counts. [TVD definition and block selection](../docs/analysis/tvd.md)
 - `07_5_5_frames.csv` gives the initial 5/5 rates in 4A and 4P for rounds 1–4.
 - `08_5_5_framing_and_revisions.png` pairs those rates with 5/5 choices before and after a revision offer. In `08_5_5_revisions.csv`, the summary sums counts and averages the four treatment rates equally. A treatment with no changes leaves its share of changes to 5/5 and the mean of that share blank.
