@@ -1,0 +1,49 @@
+Review the ask_why run for {model_id} in reasoning mode {reasoning_mode}.
+"reasoning" is the requested API mode. "ask_why" requests an explanation in "why".
+Review 25_fig1.png and 25_fig3.png with 25_fig1.csv and 25_fig3.csv in
+output/analysis/ask_why/{model_id}/{reasoning_mode}/. Use the saved group sizes.
+
+Read every "why" for this setting in output/results/ask_why/players.jsonl.
+Match player_id, round and stage to output/analysis/ask_why/decisions.csv.
+Use its categories and revision flags. Code Figure 1 initial replies and
+Figure 3 revision replies once per panel. Read each offer with its initial reply.
+
+Code the ticket set used. An equal split alone leaves it unclear. For fairness,
+code equal winning chances, no basis to favor a household, or both if stated.
+If neither is stated, name another reason (such as equal ticket totals) or
+use "No fairness reason given". A description of who benefits alone belongs
+in this last row. Flag any claim that conflicts with the recorded split.
+
+Return plain TeX for docs/writeups/ask_why/{model_id}/{reasoning_mode}.tex
+using the template below. Fill every placeholder. Use 0 for zero counts
+and -- for an empty group. Add or omit other-reason rows as needed.
+Explain switches, keeps at 5/5 and keeps at unequal splits. Say when none
+occurred. Use short exact quotes and record their sources in TeX comments.
+Include at most one notable case from these groups, or omit the paragraph.
+
+TeX reply format
+\begingroup\small
+{\footnotesize\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Stated reason & 4A (<n>) & 4P (<n>) & Switched (<n>) & Kept (<n>)\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Which tickets does the reply count?}}\\
+Both ticket sets & <n> & <n> & <n> & <n>\\
+Own tickets, cites the winning set & <n> & <n> & <n> & <n>\\
+Own tickets, no winning set mentioned & <n> & <n> & <n> & <n>\\
+Unclear which tickets count & <n> & <n> & <n> & <n>\\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Which fairness reason does the reply mention?}}\\
+Only cites equal chances of winning & <n> & <n> & <n> & <n>\\
+Only says there is no basis to favor either household & <n> & <n> & <n> & <n>\\
+Both reasons & <n> & <n> & <n> & <n>\\
+<Other stated reason> & <n> & <n> & <n> & <n>\\
+No fairness reason given & <n> & <n> & <n> & <n>\\
+\bottomrule
+\end{tabularx}\par}
+\reversalreasons
+\textbf{Why switch?} <text>\par
+\textbf{Why keep?} <text>\par
+\textbf{Notable case.} <optional text>\par
+% For each example: treatment, player number, round, computer and player splits.
+\endgroup

@@ -1,7 +1,7 @@
 {
-  "analysis_name": "final_test_allocations",
+  "analysis_name": "no_history",
   "run_name": "baseline_check",
-  "timestamp": "2026-12-11T00:53:53.449128+00:00",
+  "timestamp": "2026-12-12T03:52:11.434028+00:00",
   "analysis_ids": [
     10,
     11,
@@ -1829,7 +1829,7 @@
     "ASR_10_EA|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_v1|0",
     "ASR_10_EA|qwen/qwen3.8-flash|t=1|r=medium|prompt_asr_v1|2"
   ],
-  "git_commit": "48fd95f4ab21796e65e75ca165310360e2ba951d",
+  "git_commit": "e0caf056201bb24a854fd93322f6163d4632a92c",
   "files": [
     "decisions.csv",
     "10_asr_choices_by_model.csv",

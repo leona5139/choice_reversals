@@ -4,7 +4,7 @@
   "selection": "Completed responses in the four main lottery treatments",
   "source": "human_benchmark/raw/code and data files/data/de-identified",
   "player_data": "human_benchmark/processed/players.jsonl",
-  "timestamp": "2026-11-25T20:36:24.873887+00:00",
+  "timestamp": "2026-12-12T03:52:02.451335+00:00",
   "analysis_ids": [
     1,
     2,
@@ -253,7 +253,7 @@
     "R_3JA4zMWsWACCHqd",
     "R_0JpeXPM6PoV3LWR"
   ],
-  "git_commit": "4281346ced1e1ba83671490c68b099b6626fd3c8",
+  "git_commit": "e0caf056201bb24a854fd93322f6163d4632a92c",
   "files": [
     "decisions.csv",
     "01_fig1_choices.csv",

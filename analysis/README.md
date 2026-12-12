@@ -33,7 +33,7 @@ uv run python -m analysis.run_analysis.pilot_1
 
 - Counterfactuals (IDs 16–18) use an inserted reply. IDs 16 and 17 start from an ex ante equalizing split. ID 18 groups final replies, including keeps, by the inserted choice category. The 5/5 computer split is reported separately.
 
-`uv run python -m analysis.run_analysis.example` reads the saved runs. `milestone_2` writes to `final_test_main`, `baseline_check` to `final_test_allocations`, and `counterfactuals` to `final_test_history`. Figures use saved players. The presentation shows illustrative threads for `FA_7_P` and `ASR_7_H3` until those treatments have saved examples. [Example run script](run_analysis/example.py)
+`uv run python -m analysis.run_analysis.example` reads the saved runs. `milestone_2` writes to `final_test_main`, `baseline_check` to `no_history`, and `counterfactuals` to `final_test_history`. Figures use saved players. The presentation shows illustrative threads for `FA_7_P` and `ASR_7_H3` until those treatments have saved examples. [Example run script](run_analysis/example.py)
 
 ID 21 groups stated preferences at temperature 0 by question. It saves all replies in one CSV and a separate TeX table for each question in `output/analysis/stated_preference/`. Multiple replies from the same model setting are flagged and shown together.
 

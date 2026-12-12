@@ -19,15 +19,24 @@ def draw_key(player):
     return (player["model"], player["reasoning"], player["treatment"], player["player_number"], player["seed"])
 
 
-def main():
+def load_temperature_players():
     original = select_players("milestone_2", 1, settings=TEMPERATURE_2_SETTINGS)
     hotter = select_players("temperature_2", 2, settings=TEMPERATURE_2_SETTINGS)
-    explained = select_players("ask_why", 1, ask_why=True)
     shared_draws = {draw_key(p) for p in original} & {draw_key(p) for p in hotter}
     paired = [p for p in original + hotter if draw_key(p) in shared_draws]
+    return paired, hotter
+
+
+def run_ask_why():
+    explained = select_players("ask_why", 1, ask_why=True)
+    run_analysis(explained, {"analysis_name": "ask_why", "run_name": "ask_why"}, [4, 5, 25])
+
+
+def main():
+    paired, hotter = load_temperature_players()
     run_analysis(paired, {"analysis_name": "temperature_comparison", "runs": ["milestone_2", "temperature_2"]}, [24])
     run_analysis(hotter, {"analysis_name": "temperature_2", "run_name": "temperature_2"}, [4, 5])
-    run_analysis(explained, {"analysis_name": "ask_why", "run_name": "ask_why"}, [4, 5, 25])
+    run_ask_why()
 
 
 if __name__ == "__main__":

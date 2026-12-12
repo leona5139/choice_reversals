@@ -16,7 +16,7 @@
 \IfFileExists{docs/assets/milestone2_model_settings.tex}{}{\renewcommand{\reporoot}{../..}}
 \newcommand{\milestone}{\reporoot/output/analysis/final_test_main}
 \newcommand{\humanbenchmark}{\reporoot/output/analysis/human_replication}
-\newcommand{\allocations}{\reporoot/output/analysis/final_test_allocations}
+\newcommand{\allocations}{\reporoot/output/analysis/no_history}
 \newcommand{\history}{\reporoot/output/analysis/final_test_history}
 \newcommand{\examples}{\reporoot/docs/assets/player_data_example}
 \newcommand{\savedoutput}[1]{\csdef{saved:#1}{}}
@@ -134,7 +134,7 @@
 \ifcsdef{saved:05_fig3_by_model}{\clearpage
   \modelpages{05_fig3_by_model}{Initial and final choices by model setting. The third column includes only changed allocations}}{}
 
-\ifcsdef{saved:final_test_allocations}{%
+\ifcsdef{saved:no_history}{%
   \section*{Baseline choices}
   \savedchart{\allocations}{14_fa_choices_by_model}{Ex ante allocations by model setting.\label{fig:ante-model}}
   \savedchart{\allocations}{19_fa_ex_post_by_model}{Ex post allocations by model setting.\label{fig:post-model}}

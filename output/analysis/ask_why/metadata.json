@@ -1,7 +1,7 @@
 {
   "analysis_name": "ask_why",
   "run_name": "ask_why",
-  "timestamp": "2026-12-11T01:28:58.194229+00:00",
+  "timestamp": "2026-12-12T03:52:20.904606+00:00",
   "analysis_ids": [
     4,
     5,
@@ -231,7 +231,7 @@
     "2P2A_4AR|anthropic/claude-haiku-5.5|t=1|r=medium|prompt_a|ask_why|1",
     "2P2A_4AR|anthropic/claude-haiku-5.5|t=1|r=medium|prompt_a|ask_why|2"
   ],
-  "git_commit": "f43f870e6dd9ca07dd20fe512d01e9cc56377290",
+  "git_commit": "e0caf056201bb24a854fd93322f6163d4632a92c",
   "files": [
     "decisions.csv",
     "04_fig1_by_model.csv",

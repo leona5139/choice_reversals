@@ -62,6 +62,8 @@ ANALYSES = {
     24: (analyses.temperature_choices, analyses.MAIN_TREATMENTS),
     # Figures 1 and 3 in separate folders for each model and reasoning setting, plus a TeX index.
     25: (analyses.model_choice_figures, analyses.MAIN_TREATMENTS),
+    # Initial choices by frame and revision rates pooled across all offers, with hand-coded types.
+    26: (analyses.behavioral_types, analyses.MAIN_TREATMENTS),
 }
 
 

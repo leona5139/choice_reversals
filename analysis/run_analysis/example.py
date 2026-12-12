@@ -63,22 +63,26 @@ def save_thread_examples(players, treatments):
         path.write_text('{\n  "messages": [\n    ' + ",\n    ".join(messages) + "\n  ]\n}\n")
 
 
-def main():
+def load_baseline_players():
     baseline_treatments = (
         ASSIGNED_SPLITS.keys() | FRESH_SPLITS.keys() | FRESH_EX_POST_SPLITS.keys()
     )
+    baseline_by_id = {}
+    for p in load_players(BASELINE_RUN):
+        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments and not p.get("ask_why", False):
+            # Overlapping runs can save a player twice. Keep the first completed record.
+            baseline_by_id.setdefault(p["player_id"], p)
+    return list(baseline_by_id.values())
+
+
+def main():
     main_players = [
         p
         for p in load_players(MAIN_RUN)
         if p["run_name"] == MAIN_RUN and p.get("treatment") in MAIN_TREATMENTS
         and not p.get("ask_why", False)
     ]
-    baseline_by_id = {}
-    for p in load_players(BASELINE_RUN):
-        if p["run_name"] == BASELINE_RUN and p["treatment"] in baseline_treatments and not p.get("ask_why", False):
-            # Overlapping runs can save a player twice. Keep the first completed record.
-            baseline_by_id.setdefault(p["player_id"], p)
-    baseline_players = list(baseline_by_id.values())
+    baseline_players = load_baseline_players()
     counterfactual_players = [
         p
         for p in load_players(COUNTERFACTUAL_RUN)
@@ -103,7 +107,7 @@ def main():
     if baseline_players:
         folder = run_analysis(
             baseline_players,
-            {"analysis_name": "final_test_allocations", "run_name": BASELINE_RUN},
+            {"analysis_name": "no_history", "run_name": BASELINE_RUN},
             BASELINE_ALLOCATION_ANALYSIS_IDS,
         )
         folders.append(folder)

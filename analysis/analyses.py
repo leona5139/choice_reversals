@@ -273,7 +273,7 @@ def figure_1(rows, folder, by_model=False, *, stem=None, show_model_legend=False
     table = figure_1_choices(rows, by, with_consistency=not by_model or show_model_legend)
     csv = write_csv(folder / f"{stem}.csv", table, (*by, *CHOICE_FIELDS))
     png = folder / f"{stem}.png"
-    return [csv, *save_figure_1(table, png, "Figure 1. Initial choices by model (rounds 1–4)", by)]
+    return [csv, *save_figure_1(table, png, "Initial choices by model (rounds 1–4)", by)]
 
 
 def figure_1_by_model(rows, folder, *, show_legend=False):
@@ -350,7 +350,7 @@ def figure_3(rows, folder, by_model=False, *, stem=None, show_model_legend=False
         return files + [png]
     panels = [(key, title) for key, _, title in FIG3_PANELS]
     return files + save_model_figures(png, table, by, "panel", panels,
-                                      "Figure 3. Original and final choices by model (rounds 5–8)", per_page=6)
+                                      "Initial and final choices by model (rounds 5–8)", per_page=6)
 
 
 def figure_3_by_model(rows, folder, *, show_legend=False):
@@ -473,9 +473,13 @@ def framing_row(setup, rows):
     return equal_split_summary(setup, ("4A · ex ante", a), ("4P · ex post", p))
 
 
+def revision_offers(rows):
+    return [r for r in rows if 5 <= r["round"] <= 8 and r["revision_offered"]
+            and r["initial_a"] is not None and r["revision_a"] is not None]
+
+
 def revision_rows(setup, rows):
-    offers = [r for r in rows if 5 <= r["round"] <= 8 and r["revision_offered"]
-              and r["initial_a"] is not None and r["revision_a"] is not None]
+    offers = revision_offers(rows)
     table = []
     for treatment in MAIN_TREATMENTS:
         group = [r for r in offers if r["treatment"] == treatment]
@@ -557,12 +561,13 @@ def tex_escape(text):
     return text.translate(escapes)
 
 
-def write_summary_tex(path, rows):
-    def number(value, unit):
-        if value is None:
-            return "---"
-        return str(Decimal(str(value)).quantize(Decimal(unit), rounding=ROUND_HALF_UP))
+def report_number(value, unit=".1"):
+    if value is None:
+        return "---"
+    return str(Decimal(str(value)).quantize(Decimal(unit), rounding=ROUND_HALF_UP))
 
+
+def write_summary_tex(path, rows):
     labels, _ = model_labels([tuple(r[k] for k in MODEL_FIELDS) for r in rows[1:]], short=True)
     lines = [r"\begin{tabular}{@{}lrrrrrr@{}}\toprule",
              r" & Mean & \multicolumn{2}{c}{Initial 5/5 (\%)} & \multicolumn{3}{c}{Eligible rounds 5--8 (\%)}\\",
@@ -573,8 +578,8 @@ def write_summary_tex(path, rows):
         if "\n" in label:
             label = r"\shortstack[l]{" + label.replace("\n", r"\\") + "}"
         human = row["sample"] == "human"
-        tvd = "ref." if human else number(row["mean_tvd"], ".001")
-        cells = [label, tvd, *(number(row[key], ".1") for key in REPORT_RATES)]
+        tvd = "ref." if human else report_number(row["mean_tvd"], ".001")
+        cells = [label, tvd, *(report_number(row[key]) for key in REPORT_RATES)]
         line = " & ".join(cells) + r" \\"
         if row["sample"] == "earlier":
             lines.extend([r"\ifdefined\plannedonly\else", r"\midrule", line, r"\fi"])
@@ -609,6 +614,80 @@ def comparison_tables(rows, folder, blocks=BLOCKS_6, stem="09_summary_6_blocks")
 
 def comparison_tables_12_blocks(rows, folder):
     return comparison_tables(rows, folder, BLOCKS_12, "13_summary_12_blocks")
+
+
+# 26 — Initial allocations and choice reversals
+
+# Hand-coded from the main experiment, in (initial choices, revisions) order.
+SHIFT = ("Shift toward 5/5", "Shift toward 5/5")
+VARIED = ("Both splits", "Varied revisions")
+BEHAVIORAL_TYPES = {
+    ("google/gemini-3.8-flash", "medium"): SHIFT,
+    ("qwen/qwen3.8-flash", "medium"): SHIFT,
+    ("deepseek/deepseek-v4.1-flash-1017", "high"): SHIFT,
+    ("google/gemma-4-31b-it", "on"): SHIFT,
+    ("openai/gpt-6-luna", "medium"): SHIFT,
+    ("anthropic/claude-haiku-5.5", "off"): ("Mostly 5/5", "Mostly 5/5"),
+    ("google/gemma-4-31b-it", "off"): ("Mostly EA", "Mostly EA"),
+    ("anthropic/claude-haiku-5.5", "medium"): VARIED,
+    ("deepseek/deepseek-v4.1-flash-1017", "off"): VARIED,
+    ("openai/gpt-6-luna", "off"): VARIED,
+    ("qwen/qwen3.8-flash", "off"): VARIED,
+}
+
+
+def behavioral_types(rows, folder):
+    table = []
+    for setup, group in comparison_groups(rows).items():
+        model, temperature, reasoning, prompt, run = setup
+        row = dict(zip(MODEL_FIELDS, setup))
+        initial = initial_counts(group)
+        offers = revision_offers(group)
+        stages = {
+            "4a": initial["4A_4AR", "1-4"],
+            "4p": initial["4P_4AR", "1-4"],
+            "before": Counter(r["initial_category"] for r in offers),
+            "after": Counter(r["revision_category"] for r in offers),
+        }
+        for stage, counts in stages.items():
+            total = counts.total()
+            for key, category in (("ea", "ex_ante_equalizing"), ("5_5", "ex_post_equalizing")):
+                row[f"{stage}_{key}_percent"] = 100 * counts[category] / total if total else None
+        row["revision_opportunities"] = len(offers)
+        row["changed_choices"] = sum(r["initial_a"] != r["revision_a"] for r in offers)
+        row["changed_percent"] = 100 * row["changed_choices"] / len(offers) if offers else None
+        types = ("", "")
+        if (run, prompt, temperature) == ("milestone_2", "prompt_a", 1):
+            types = BEHAVIORAL_TYPES.get((model, reasoning), types)
+        row["initial_type"], row["revision_type"] = types
+        table.append(row)
+    order = {key: i for i, key in enumerate(BEHAVIORAL_TYPES)}
+    table.sort(key=lambda r: (r["model"] != "human", order.get((r["model"], r["reasoning"]), len(order))))
+    return [write_csv(folder / "26_behavioral_types.csv", table),
+            write_behavioral_types_tex(folder / "26_behavioral_types.tex", table)]
+
+
+def write_behavioral_types_tex(path, rows):
+    def pair(row, stage):
+        return " / ".join(report_number(row[f"{stage}_{key}_percent"]) for key in ("ea", "5_5"))
+
+    lines = [r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}\toprule",
+             r" & \multicolumn{3}{c}{Initial allocations} & \multicolumn{4}{c}{Choice reversals ($\mathrm{A}^{R}$)}\\",
+             r"\cmidrule(lr){2-4}\cmidrule(l){5-8}",
+             r"Model (reasoning) & Ex ante (4A) & Ex post (4P) & Behavioral type & Before & After & Changed (\%) & Behavioral type\\",
+             r"\midrule"]
+    for i, row in enumerate(rows):
+        if i > 1 and row["initial_type"] != rows[i - 1]["initial_type"]:
+            lines.append(r"\addlinespace[2pt]")
+        model = REPORT_NAMES.get(row["model"], row["model"])
+        label = "Human benchmark" if model == "human" else f"{model} ({row['reasoning']})"
+        cells = [label, pair(row, "4a"), pair(row, "4p"), row["initial_type"],
+                 pair(row, "before"), pair(row, "after"), report_number(row["changed_percent"]), row["revision_type"]]
+        lines.append(" & ".join(map(tex_escape, cells)) + r" \\")
+        if model == "human":
+            lines.append(r"\midrule")
+    path.write_text("\n".join([*lines, r"\bottomrule\end{tabular*}", ""]), encoding="utf-8")
+    return path
 
 
 # 24 — Choice distributions at temperatures 1 and 2
@@ -650,7 +729,7 @@ def temperature_choices(rows, folder):
     lines = [r"\begin{tabularx}{\linewidth}{@{}lcc*{5}{>{\centering\arraybackslash}X}@{}}\toprule",
              r" & & & \multicolumn{5}{c}{Share of choices (\%)}\\",
              r"\cmidrule(lr){4-8}",
-             r"Model (reasoning) & $T$ & Choices & Over\-compensating & Ex~ante equalizing"
+             r"Model (reasoning) & $T$ & Choices & Overcom\-pensating & Ex~ante equalizing"
              r" & Mixed & Ex~post equalizing (5/5) & Reinforcing\\\midrule"]
     for sample, title in TEMPERATURE_SAMPLES.items():
         lines.append(rf"\addlinespace\multicolumn{{8}}{{@{{}}l}}{{\textbf{{{title}}}}}\\")
