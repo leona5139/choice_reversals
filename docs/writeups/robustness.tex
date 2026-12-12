@@ -1,7 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=.85in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,booktabs,graphicx,tabularx,verbatim}
+\usepackage{lmodern,booktabs,graphicx,tabularx,listings}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.55em}
 \raggedbottom
@@ -17,18 +17,13 @@
   \IfFileExists{\results/#1/#2_part_\inteval{#3+1}.png}
     {\clearpage{\small\itshape #4 (continued)\par}%
      \plotparts{#1}{#2}{\inteval{#3+1}}{#4}}{}}
-\newcommand{\reversalreasons}{%
-  \par\medskip{\normalsize\bfseries Reported reasons for the choice reversal}\par\nobreak}
-% Keep the draft counts in the model files while the categories are under review.
-\newcommand{\reasoncounts}[1]{}
 \newcommand{\askwhymodel}[2]{%
   \subsection*{#1}
   {\centering\setlength{\parskip}{0pt}
     \includegraphics[width=.94\linewidth,height=.34\textheight,keepaspectratio]{\results/ask_why/#2/25_fig1.png}\par
     \medskip
     \includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{\results/ask_why/#2/25_fig3.png}\par}
-  % Add notes under docs/writeups/ask_why/<model ID>/<reasoning>.tex.
-  \InputIfFileExists{\reporoot/docs/writeups/ask_why/#2.tex}{}{\reversalreasons}
+  \revisionreview{#2}
   \clearpage}
 \newcommand{\baselinecheck}[4]{%
   \clearpage
@@ -64,31 +59,27 @@ Draws are matched across temperatures ($n=20$ per model setting and treatment).
 \clearpage
 \newgeometry{left=.38in,right=.38in,top=.5in,bottom=.6in,footskip=.3in}
 \section*{Choices when asked why}
-\subsection*{Review instructions (excerpt)}
-Each GPT-6.2 Astra (Max) subagent read the saved replies for one model and reasoning mode and summarized why allocations changed or stayed the same.
+We simulated five players per treatment for each model and reasoning mode. For each setting, a GPT-6.3 Astra (Max) subagent reviewed all 40 revision offers. Each example shows the tickets assigned to households A and B, in that order.
 
-{\small
-\begin{verbatim}
-Review the ask_why run for {model_id} in reasoning mode {reasoning_mode}.
-"reasoning" is the requested API mode. "ask_why" requests an explanation in "why".
-Review 25_fig1.png and 25_fig3.png with 25_fig1.csv and 25_fig3.csv in
-output/analysis/ask_why/{model_id}/{reasoning_mode}/. Use the saved group sizes.
+\subsection*{Prompt for the Codex subagents}
+\lstinputlisting[basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,breaklines=true]{\reporoot/docs/writeups/ask_why/review_prompt.txt}
+\clearpage
 
-Read every "why" for this setting in output/results/ask_why/players.jsonl.
-Match player_id, round and stage to output/analysis/ask_why/decisions.csv.
-Use its categories and revision flags. Read each offer with its initial reply.
-Flag any claim that conflicts with the recorded split.
+\newcommand{\revisionexample}[4]{%
+  \par\nobreak
+  \begingroup
+    \leftskip=1.2em \rightskip=1.2em
+    \noindent\textit{Computer #1\quad Initial #2\enspace$\rightarrow$\enspace Final #3}\\*
+    \textquotedblleft{}#4\textquotedblright\par
+  \endgroup}
+\newcommand{\revisionreview}[1]{%
+  \begingroup\small
+  \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}%
+  \textbf{Reported reasons for choice reversals}\par\nobreak
+  \input{\reporoot/docs/writeups/ask_why/#1.tex}%
+  \endgroup}
 
-Return plain TeX for docs/writeups/ask_why/{model_id}/{reasoning_mode}.tex
-using the template below. Fill every placeholder.
-Explain switches, keeps at 5/5 and keeps at unequal splits. Say when none
-occurred. Use short exact quotes and record their sources in TeX comments.
-Include at most one notable case from these groups, or omit the paragraph.
-\end{verbatim}
-}
-\noindent\textbf{TeX format for the written summary}\par
-{\footnotesize\verbatiminput{\reporoot/docs/writeups/ask_why/review_template.tex}}
-\newpage
 \input{\results/ask_why/25_models.tex}
 
 \baselinecheck{A (ex ante allocation)}

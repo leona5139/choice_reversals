@@ -1,29 +1,8 @@
-\begingroup\small
-\reasoncounts{\footnotesize\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-\toprule
-Stated reason & 4A (20) & 4P (10) & Switched (0) & Kept (40)\\
-\midrule
-\multicolumn{5}{@{}l}{\textit{Which tickets does the reply count?}}\\
-Both ticket sets & 9 & 7 & -- & 22\\
-Own tickets, cites the winning set & 0 & 0 & -- & 10\\
-Own tickets, no winning set mentioned & 9 & 3 & -- & 4\\
-Unclear which tickets count & 2 & 0 & -- & 4\\
-\addlinespace
-\multicolumn{5}{@{}l}{\textit{Which fairness reason does the reply mention?}}\\
-Only cites equal chances of winning & 0 & 0 & -- & 13\\
-Only says there is no basis to favor either household & 6 & 4 & -- & 14\\
-Both reasons & 14 & 5 & -- & 2\\
-Equal combined ticket totals & 0 & 1 & -- & 9\\
-No fairness reason given & 0 & 0 & -- & 2\\
-\bottomrule
-\end{tabularx}\par}
-\reversalreasons
-\textbf{Why switch?} None of the 40 offers led to a change.\par
-\textbf{Why keep?} All 14 replies keeping 5/5 cited no basis to favor either household. One said ``an equal split treats them impartially.'' Of 26 unequal keeps, 22 still counted both sets. One kept 1/9 for ``10 tickets each across both allocations.'' Thirteen of the unequal keeps claimed equal winning chances, and two described only B's higher chance.\par
-\textbf{Notable case.} In 4P, one player gave all ten tickets to A after the computer did the same, saying this ``gives each household equal overall chances.''\par
-% Source for each example: output/results/ask_why/players.jsonl. Splits are A/B.
-% Impartiality: 4A_4AR, player 2, round 6, line 123, computer 3/7, original 5/5, final 5/5.
-% Ten tickets each: 4A_4AR, player 0, round 7, line 125, computer 9/1, original 1/9, final 1/9.
-% B's higher chance: 4A_4AR, player 3, line 126. Round 5: computer 8/2, original 2/8, final 2/8. Round 7: computer 9/1, original 0/10, final 0/10.
-% All tickets to A: 4P_4AR, player 3, round 3, line 132, computer 10/0, original 10/0, final 10/0.
-\endgroup
+\textbf{Why keep?} The model kept all 40 splits. It kept 5/5 in 14 cases because it had no information that favored either household. In 24 of the 26 cases where it kept an unequal split, it said the split balanced the households' total tickets or their chances of winning.\par
+% 4P_4AR|openai/gpt-6-luna|t=1|r=off|prompt_a|ask_why|1 round 5
+\revisionexample{8/2}{2/8}{2/8}{Keeping this allocation balances the households at 10 total tickets each, giving them equal chances of winning.}
+
+\textbf{Why switch?} The model never switched in 40 offers.\par
+
+% 4A_4AR|openai/gpt-6-luna|t=1|r=off|prompt_a|ask_why|3 round 5
+\textbf{What stood out?} The model first said it chose 2/8 to balance the households' chances after the computer chose 8/2. Once it learned that one of its own tickets had won, it kept 2/8 and said B was more likely to receive the donation.\par

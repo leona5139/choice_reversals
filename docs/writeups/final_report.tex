@@ -178,14 +178,19 @@ In the human experiment, 68.6\% of initial choices in rounds with a revision off
 Using the same broad criteria as in Section~\ref{sec:initial-allocations}, we find that the 11 model--reasoning mode pairs fall into the same four groups (Table~\ref{tab:behavioral-types}). The five pairs that show a shift toward 5/5 across frames also do so in A$^R$. For each of these pairs, most rounds with a revision offer start with an ex-ante equalizing split and end with a 5/5 split. For the remaining model--reasoning mode pairs, revision rates are relatively low, ranging from 0\% to 29.4\%. Haiku~5.5 (off) initially chooses 5/5 in 155 of 160 such rounds and never revises, even in the five rounds where it starts with an unequal split. Gemma (off) always starts with the ex-ante equalizing split and keeps it 90.6\% of the time. We see no common revision pattern among the remaining four pairs. For example, Qwen (off) revises only twice in 160 opportunities, while the share of 5/5 splits for Luna (off) falls from 48.8\% to 34.4\% after the reveal.
 
 
-To better understand why some models rarely revise their allocations, we reran the four main treatments for all 11 model--reasoning mode pairs. This time, we asked the models to explain each choice in fewer than 30 words, along with their decision. Given all the responses from a model, we ask a GPT-6.3 Astra (Max) subagent in Codex read the initial and final allocations and both explanations for every revision offer in A$^R$. We asked the subagents to summarize the reasons the models gave for keeping or changing their allocations and to flag any notable cases. Appendix~\ref{app:ask-why} includes the prompt and the summaries.
+To understand why models kept or changed their allocations, we repeated the four main treatments and asked the models to explain their choices (Appendix~\ref{app:ask-why}).
+
+[Discuss the reasons models gave for keeping or changing their splits in A$^R$. How do these explanations relate to the revision patterns in Table~\ref{tab:behavioral-types}?]
 
 [Briefly mention that three model--reasoning mode pairs showed little variation in their choices at temperature~1. We reran all four main treatments for these pairs at temperature~2 and still found little variation (see Table~\ref{tab:temperature} in Appendix~\ref{app:sensitivity}).]
+
+[Briefly discuss the no-history experiment. We tested all possible computer allocations. Explain how the behavioral types held up without chat history.]
 
 
 \subsection{Counterfactuals}
 \label{sec:counterfactuals}
 
+[Follow Leona's presentation. Haiku~5.5 (off) usually started and ended with 5/5. Did it prefer 5/5, or did it simply stick with its initial choice? Briefly describe how we tested this by inserting an ex-ante equalizing split and what we found.]
 % \subsection{Reasoning Analysis}
 
 \section{Discussion}
@@ -451,15 +456,27 @@ The three panels show all 956 initial choices, the 478 final choices after a rev
 \section{Choices with explanations}
 \label{app:ask-why}
 
-\subsection*{Prompt for the Codex subagents}
-We simulated five players per treatment for each model--reasoning mode pair. Each subagent reviewed all 40 revision offers for one pair.
+We simulated five players per treatment for each model and reasoning mode. For each setting, a GPT-6.3 Astra (Max) subagent reviewed all 40 revision offers. Each example shows the tickets assigned to households A and B, in that order.
 
+\subsection*{Prompt for the Codex subagents}
 \lstinputlisting[basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
   showstringspaces=false,breaklines=true]{\reporoot/docs/writeups/ask_why/review_prompt.txt}
 \clearpage
 
-\newcommand{\reasoncounts}[1]{}
-\newcommand{\reversalreasons}{\par\smallskip\noindent\textbf{Reported reasons for choice reversals}\par\nobreak}
+\newcommand{\revisionexample}[4]{%
+  \par\nobreak
+  \begingroup
+    \leftskip=1.2em \rightskip=1.2em
+    \noindent\textit{Computer #1\quad Initial #2\enspace$\rightarrow$\enspace Final #3}\\*
+    \textquotedblleft{}#4\textquotedblright\par
+  \endgroup}
+\newcommand{\revisionreview}[1]{%
+  \begingroup\small
+  \setlength{\parindent}{0pt}\setlength{\parskip}{4pt}%
+  \textbf{Reported reasons for choice reversals}\par\nobreak
+  \input{\reporoot/docs/writeups/ask_why/#1.tex}%
+  \endgroup}
+
 \newcommand{\askwhymodel}[2]{%
   \subsection{#1}\label{sec:ask-why-#2}
   \begin{figure}[H]
@@ -471,7 +488,7 @@ We simulated five players per treatment for each model--reasoning mode pair. Eac
   \caption{Initial allocations (top) and revisions (bottom) with explanations.}
   \label{fig:ask-why-#2}
   \end{figure}
-  \input{\reporoot/docs/writeups/ask_why/#2.tex}
+  \revisionreview{#2}
   \clearpage}
 \input{\results/ask_why/25_models.tex}
 

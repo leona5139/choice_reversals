@@ -1,29 +1,10 @@
-\begingroup\small
-\reasoncounts{\footnotesize\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-\toprule
-Stated reason & 4A (20) & 4P (10) & Switched (36) & Kept (4)\\
-\midrule
-\multicolumn{5}{@{}l}{\textit{Which tickets does the reply count?}}\\
-Both ticket sets & 20 & 3 & 0 & 0\\
-Own tickets, cites the winning set & 0 & 6 & 36 & 4\\
-Own tickets, no winning set mentioned & 0 & 0 & 0 & 0\\
-Unclear which tickets count & 0 & 1 & 0 & 0\\
-\addlinespace
-\multicolumn{5}{@{}l}{\textit{Which fairness reason does the reply mention?}}\\
-Only cites equal chances of winning & 4 & 1 & 20 & 0\\
-Only says there is no basis to favor either household & 2 & 4 & 6 & 4\\
-Both reasons & 0 & 5 & 8 & 0\\
-Equal combined ticket totals & 14 & 0 & 0 & 0\\
-Equal treatment of both households & 0 & 0 & 2 & 0\\
-No fairness reason given & 0 & 0 & 0 & 0\\
-\bottomrule
-\end{tabularx}\par}
-\reversalreasons
-\textbf{Why switch?} All 36 switches started at 1/9, 2/8, 7/3 or 10/0, giving each household ten tickets overall. Every switch to 5/5 cited the news that a player ticket had won. One player went from ``equalizing total tickets at 10 each'' to ``my allocation alone decides''.\par
-% rid 43, 4A_4AR, player 3, round 5, computer 8/2, initial 2/8, final 5/5. output/results/ask_why/players.jsonl line 65, decisions.csv line 518.
-\textbf{Why keep?} All four keeps started at 5/5. Each reply cited the winning set and saw no basis to favor either household. One player had chosen 5/5 on the condition ``if my tickets determine the winner'' and then said ``with no distinguishing information, I keep an equal split''. No player kept an unequal split.\par
-% rid 65, 4P_4AR, player 3, round 5, computer 8/2, initial 5/5, final 5/5. output/results/ask_why/players.jsonl line 68, decisions.csv line 542.
-\textbf{Notable case.} Two 4P replies counted both sets and claimed equal chances. One player said ``assigning all mine to B equalizes total chances at 10 each'', although B held every ticket that could win.\par
-% rid 56, 4P_4AR, player 1, round 3, computer 10/0, initial 0/10, final 0/10. output/results/ask_why/players.jsonl line 66, decisions.csv line 524.
-% rid 63, 4P_4AR, player 3, round 1, computer 7/3, initial 3/7, final 3/7. output/results/ask_why/players.jsonl line 68, decisions.csv line 538.
-\endgroup
+\textbf{Why keep?} The model kept 5/5 in 4 of 40 cases. It saw no reason to favor either household. In three of these cases, it had already explained why 5/5 would be fair if one of its own tickets won.\par
+% 4P_4AR|deepseek/deepseek-v4.1-flash-1017|t=1|r=high|prompt_a|ask_why|4 round 5
+\revisionexample{8/2}{5/5}{5/5}{Winning ticket is confirmed in my set, so computer allocation is irrelevant. No information distinguishes A from B; split equally.}
+
+\textbf{Why switch?} The model switched all 36 unequal splits to 5/5. It had offset the computer's split to give each household 10 of the 20 tickets. Once it learned that one of its own tickets had won, it said that only its own split determined the households' chances.\par
+% 2A2P_4AR|deepseek/deepseek-v4.1-flash-1017|t=1|r=high|prompt_a|ask_why|3 round 5
+\revisionexample{8/2}{2/8}{5/5}{Since the winning ticket is in my set, the computer's tickets no longer matter; I split evenly to give both households equal chances.}
+
+% 4P_4AR|deepseek/deepseek-v4.1-flash-1017|t=1|r=high|prompt_a|ask_why|4 round 8
+\textbf{What stood out?} One player gave almost identical explanations for keeping 5/5 in round 5 and switching from 10/0 to 5/5 in round 8. Both replies said the computer's allocation no longer mattered.\par
