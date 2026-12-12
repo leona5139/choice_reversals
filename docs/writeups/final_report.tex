@@ -1,3 +1,4 @@
+% !TeX program = pdflatex
 % Single paper style: 12 pt Pagella with readable spacing.
 % Builds with pdflatex (TeX Gyre Pagella, as on Overleaf) or with xelatex/lualatex
 % (the same fonts loaded through fontspec). Run the engine twice for the references.
@@ -85,10 +86,20 @@
 
 \begin{document}
 \maketitle
-
+  
 \noindent Project repository \url{https://github.com/leona5139/choice_reversals}
 
 \section{Introduction}
+
+Fairness has long been a central concern in economics because decisions about scarce resources often involve competing claims and uncertain outcomes. Judgments of fairness, on the other hand, is often a vary subject with the situation, the information available when a choice is made, and whose judgment is elicited. For example, a rule that gives two parties equal chances before an uncertain event may point to a different allocation once new information changes which chances matter. \href{https://doi.org/10.1086/705549}{Andreoni et al.\ (2020)} study this tension in a lottery-based allocation experiment. They find that human participants often choose an allocation that equalizes chances before a reveal and favor a different allocation after it. Their findings motivate examining fairness through decisions made at different stages of the same problem.
+
+If large language models are to assist with decisions in which fairness matters, it is important to ask how closely their choices follow human judgments across those stages. A model may describe a fairness principle persuasively while applying it differently when the information or the framing of a choice changes. It may also respond differently when asked to revise its own earlier decision. We therefore study human--AI alignment as a comparison of observed allocation patterns in a defined task, including both initial choices and revisions. This behavioral comparison cannot by itself establish a model's underlying conception of fairness.
+
+This report includes an experiment on this problem, whose setting adapts the household lottery in Andreoni et al.\ (2020), where the following experiment on human subjects was tested. A computer assigns ten of twenty tickets between two households, and a model assigns the other ten; one ticket determines which household would receive a donation. The task distinguishes equality of chances across all twenty tickets before the reveal from equality of chances within the model's ten tickets after it learns that the winning ticket is in that set. 
+
+We compare language model choices with the human benchmark in four eight-round treatment sequences. Initial ex-ante and ex-post allocations show how choices differ across information conditions, while opportunities to revise an earlier allocation show whether a simulated player changes its own choice after the reveal. The study covers eleven model--reasoning-mode settings across six model families, with twenty simulated players per setting and treatment.
+
+The comparisons reveal substantial variation across model settings. Five of the eleven shift toward an equal split of their own tickets both in the ex-post initial-choice frame and after a revision opportunity, matching the direction of the human pattern; the remaining settings show weaker or different responses. We also examine how choices vary with chat history, sampling temperature, an inserted earlier allocation, and requests for short explanations. Because these are text-based model decisions without the human experiment's incentives or interface, the results support a descriptive comparison of choices in this setting, not a claim that models and people reason about fairness in the same way.
 
 \section{Experimental design}
 
