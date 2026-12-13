@@ -1,206 +1,154 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5 Portable) (preloaded format=pdflatex 2026.12.12)  12 DEC 2026 14:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025/nixos.org) (preloaded format=pdflatex 1980.1.1)  13 DEC 2026 11:51
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
-**./final_report.tex
-(final_report.tex
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-26>
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-base\article.cls
-Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-base\size11.clo
-File: size11.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
+**"/home/leona/Documents/IST 597/Project/choice_reversals/docs/writeups/final_report"
+(/home/leona/Documents/IST 597/Project/choice_reversals/docs/writeups/final_report.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/base/size11.clo
+File: size11.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count276
-\c@section=\count277
-\c@subsection=\count278
-\c@subsubsection=\count279
-\c@paragraph=\count280
-\c@subparagraph=\count281
-\c@figure=\count282
-\c@table=\count283
-\abovecaptionskip=\skip50
-\belowcaptionskip=\skip51
-\bibindent=\dimen150
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-geometry\geometry.sty
-Package: geometry 2026/11/24 v6.3a Page Geometry
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics\keyval.sty
-Package: keyval 2026-06-01 v1.15 key=value parser (DPC)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/iftex\ifvtex.sty
-Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/iftex\iftex.sty
-Package: iftex 2026/11/17 v1.0h TeX engine tests
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
 ))
-\Gm@cnth=\count284
-\Gm@cntv=\count285
-\c@Gm@tempcnt=\count286
-\Gm@bindingoffset=\dimen151
-\Gm@wd@mp=\dimen152
-\Gm@odd@mp=\dimen153
-\Gm@even@mp=\dimen154
-\Gm@layoutwidth=\dimen155
-\Gm@layoutheight=\dimen156
-\Gm@layouthoffset=\dimen157
-\Gm@layoutvoffset=\dimen158
+\Gm@cnth=\count283
+\Gm@cntv=\count284
+\c@Gm@tempcnt=\count285
+\Gm@bindingoffset=\dimen149
+\Gm@wd@mp=\dimen150
+\Gm@odd@mp=\dimen151
+\Gm@even@mp=\dimen152
+\Gm@layoutwidth=\dimen153
+\Gm@layoutheight=\dimen154
+\Gm@layouthoffset=\dimen155
+\Gm@layoutvoffset=\dimen156
 \Gm@dimlist=\toks18
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-geometry\geometry.cfg))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsmath\amsmath.sty
-Package: amsmath 2026-08-26 v2.18e AMS math features
-\@mathmargin=\skip52
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip51
 
 For additional information on amsmath, use the `?' option.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsmath\amstext.sty
-Package: amstext 2026/06/26 v2.01 AMS text
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsmath\amsgen.sty
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks19
-\ex@=\dimen159
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsmath\amsbsy.sty
+\ex@=\dimen157
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen160
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsmath\amsopn.sty
+\pmbraise@=\dimen158
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count287
+\inf@bad=\count286
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count288
-\leftroot@=\count289
-LaTeX Info: Redefining \overline on input line 370.
-LaTeX Info: Redefining \colon on input line 381.
-\classnum@=\count290
-\DOTSCASE@=\count291
-LaTeX Info: Redefining \ldots on input line 467.
-LaTeX Info: Redefining \dots on input line 470.
-LaTeX Info: Redefining \cdots on input line 591.
+\uproot@=\count287
+\leftroot@=\count288
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count289
+\DOTSCASE@=\count290
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
 \Mathstrutbox@=\box53
 \strutbox@=\box54
-LaTeX Info: Redefining \big on input line 693.
-LaTeX Info: Redefining \Big on input line 694.
-LaTeX Info: Redefining \bigg on input line 695.
-LaTeX Info: Redefining \Bigg on input line 696.
-\big@size=\dimen161
-LaTeX Font Info:    Redeclaring font encoding OML on input line 714.
-LaTeX Font Info:    Redeclaring font encoding OMS on input line 715.
-\macc@depth=\count292
-LaTeX Info: Redefining \bmod on input line 876.
-LaTeX Info: Redefining \pmod on input line 881.
-LaTeX Info: Redefining \smash on input line 911.
-LaTeX Info: Redefining \relbar on input line 941.
-LaTeX Info: Redefining \Relbar on input line 942.
-\c@MaxMatrixCols=\count293
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen159
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count291
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count292
 \dotsspace@=\muskip17
-\c@parentequation=\count294
-\dspbrk@lvl=\count295
+\c@parentequation=\count293
+\dspbrk@lvl=\count294
 \tag@help=\toks20
-\row@=\count296
-\column@=\count297
-\maxfields@=\count298
+\row@=\count295
+\column@=\count296
+\maxfields@=\count297
 \andhelp@=\toks21
-\eqnshift@=\dimen162
-\alignsep@=\dimen163
-\tagshift@=\dimen164
-\tagwidth@=\dimen165
-\totwidth@=\dimen166
-\lineht@=\dimen167
+\eqnshift@=\dimen160
+\alignsep@=\dimen161
+\tagshift@=\dimen162
+\tagwidth@=\dimen163
+\totwidth@=\dimen164
+\lineht@=\dimen165
 \@envbody=\toks22
-\multlinegap=\skip53
-\multlinetaggap=\skip54
+\multlinegap=\skip52
+\multlinetaggap=\skip53
 \mathdisplay@stack=\toks23
-LaTeX Info: Redefining \[ on input line 2937.
-LaTeX Info: Redefining \] on input line 2938.
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsfonts\amssymb.sty
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsfonts/amssymb.sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsfonts\amsfonts.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsfonts/amsfonts.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-base\fontenc.sty
-Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\tgpagella.sty
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/tgpagella.sty
 Package: tgpagella 2009/09/27 v1.2 TeX Gyre Pagella as default roman family
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-kvoptions\kvoptions.sty
-Package: kvoptions 2026-10-27 v3.17 Key value format for package options (HO)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/ltxcmds\ltxcmds.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/ltxcmds/ltxcmds.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-kvsetkeys\kvsetkeys.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/kvsetkeys/kvsetkeys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-)))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\newpxmath.sty
-Package: newpxmath 2025/10/30 v1.551 LaTeX math support for newpx (Michael Shar
-pe)
-
-`newpxmath' v1.551, 2025/10/30 Math macros based on pxfonts (msharpe)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-etoolbox\etoolbox.sty
+))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/newpxmath.sty
+Package: newpxmath 2025/10/30 v1.551 LaTeX math support for newpx (Michael Sharpe)
+ `newpxmath' v1.551, 2025/10/30 Math macros based on pxfonts (msharpe) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count299
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/binhex\binhex.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-xkeyval\xkeyval.sty
-Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/xkeyval\xkeyval.tex
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/xkeyval\xkvutils.tex
+\etb@tempcnta=\count298
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/kastrup/binhex.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/xkeyval/xkeyval.tex (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/xkeyval/xkvutils.tex
 \XKV@toks=\toks24
 \XKV@tempa@toks=\toks25
+\XKV@tempb@toks=\toks26
 )
-\XKV@depth=\count300
+\XKV@depth=\count299
 File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-oberdiek\centernot.sty
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/oberdiek/centernot.sty
 Package: centernot 2016/05/16 v1.4 Centers the not symbol horizontally (HO)
 )
-\px@tA=\toks26
-\px@tB=\toks27
+\px@tA=\toks27
+\px@tB=\toks28
 \px@su=\read2
-\px@Isdigit=\count301
+\px@Isdigit=\count300
 
 amsthm NOT loaded
 LaTeX Font Info:    Redeclaring symbol font `operators' on input line 224.
@@ -270,24 +218,21 @@ Now handling font encoding LMX ...
 ... no UTF-8 mapping file for font encoding LMX
 LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 339.
 LaTeX Font Info:    Encoding `OMX' has changed to `LMX' for symbol font
-(Font)              `largesymbols' in the math version `normal' on input line 3
-39.
+(Font)              `largesymbols' in the math version `normal' on input line 339.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
 (Font)                  OMX/cmex/m/n --> LMX/npxexx/m/n on input line 339.
 LaTeX Font Info:    Encoding `OMX' has changed to `LMX' for symbol font
-(Font)              `largesymbols' in the math version `bold' on input line 339
-.
+(Font)              `largesymbols' in the math version `bold' on input line 339.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  OMX/cmex/m/n --> LMX/npxexx/m/n on input line 339.
 LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
 (Font)                  LMX/npxexx/m/n --> LMX/npxexx/b/n on input line 340.
 \symlargesymbolsPXA=\mathgroup9
 LaTeX Font Info:    Overwriting symbol font `largesymbolsPXA' in version `bold'
-
 (Font)                  U/npxexa/m/n --> U/npxexa/b/n on input line 347.
-\px@cntz=\count302
-\px@IsAlNum=\count303
-\px@sbptoks=\toks28
+\px@cntz=\count301
+\px@IsAlNum=\count302
+\px@sbptoks=\toks29
 LaTeX Font Info:    Redeclaring math delimiter \lfloor on input line 502.
 LaTeX Font Info:    Redeclaring math delimiter \rfloor on input line 503.
 LaTeX Font Info:    Redeclaring math delimiter \lceil on input line 504.
@@ -313,237 +258,170 @@ LaTeX Font Info:    Redeclaring math accent \ddot on input line 574.
 LaTeX Font Info:    Redeclaring math accent \vec on input line 1631.
 LaTeX Info: Redefining \Bbbk on input line 2208.
 LaTeX Info: Redefining \not on input line 2548.
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\tgcursor.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/tgcursor.sty
 Package: tgcursor 2009/09/10 v1.2 TeX Gyre Cursor as default typewriter family
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-setspace\setspace.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/setspace/setspace.sty
 Package: setspace 2022/12/04 v6.7b set line spacing
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics\graphicx.sty
-Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics\graphics.sty
-Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics\trig.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics-cfg\graphics.cfg
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics-cfg/graphics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics-def\pdftex.def
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics-def/pdftex.def
 File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen168
-\Gin@req@width=\dimen169
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-booktabs\booktabs.sty
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/booktabs/booktabs.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen170
-\lightrulewidth=\dimen171
-\cmidrulewidth=\dimen172
-\belowrulesep=\dimen173
-\belowbottomsep=\dimen174
-\aboverulesep=\dimen175
-\abovetopsep=\dimen176
-\cmidrulesep=\dimen177
-\cmidrulekern=\dimen178
-\defaultaddspace=\dimen179
-\@cmidla=\count304
-\@cmidlb=\count305
-\@aboverulesep=\dimen180
-\@belowrulesep=\dimen181
-\@thisruleclass=\count306
-\@lastruleclass=\count307
-\@thisrulewidth=\dimen182
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tools\tabularx.sty
-Package: tabularx 2026-06-01 v2.12a `tabularx' package (DPC)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tools\array.sty
-Package: array 2026/06/26 v2.7b Tabular extension package (FMi)
-\col@sep=\dimen183
+\heavyrulewidth=\dimen168
+\lightrulewidth=\dimen169
+\cmidrulewidth=\dimen170
+\belowrulesep=\dimen171
+\belowbottomsep=\dimen172
+\aboverulesep=\dimen173
+\abovetopsep=\dimen174
+\cmidrulesep=\dimen175
+\cmidrulekern=\dimen176
+\defaultaddspace=\dimen177
+\@cmidla=\count303
+\@cmidlb=\count304
+\@aboverulesep=\dimen178
+\@belowrulesep=\dimen179
+\@thisruleclass=\count305
+\@lastruleclass=\count306
+\@thisrulewidth=\dimen180
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tools/array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen181
 \ar@mcellbox=\box55
-\extrarowheight=\dimen184
-\NC@list=\toks29
-\extratabsurround=\skip55
-\backup@length=\skip56
+\extrarowheight=\dimen182
+\NC@list=\toks30
+\extratabsurround=\skip54
+\backup@length=\skip55
 \ar@cellbox=\box56
 )
-\TX@col@width=\dimen185
-\TX@old@table=\dimen186
-\TX@old@col=\dimen187
-\TX@target=\dimen188
-\TX@delta=\dimen189
-\TX@cols=\count308
-\TX@ftn=\toks30
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-float\float.sty
+\TX@col@width=\dimen183
+\TX@old@table=\dimen184
+\TX@old@col=\dimen185
+\TX@target=\dimen186
+\TX@delta=\dimen187
+\TX@cols=\count307
+\TX@ftn=\toks31
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/float/float.sty
 Package: float 2001/11/08 v1.3d Float enhancements (AL)
-\c@float@type=\count309
-\float@exts=\toks31
+\c@float@type=\count308
+\float@exts=\toks32
 \float@box=\box57
-\@float@everytoks=\toks32
+\@float@everytoks=\toks33
 \@floatcapt=\box58
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-listings\listings.sty
-\lst@mode=\count310
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/listings/listings.sty
+\lst@mode=\count309
 \lst@gtempboxa=\box59
-\lst@token=\toks33
-\lst@length=\count311
-\lst@currlwidth=\dimen190
-\lst@column=\count312
-\lst@pos=\count313
-\lst@lostspace=\dimen191
-\lst@width=\dimen192
-\lst@newlines=\count314
-\lst@lineno=\count315
-\lst@maxwidth=\dimen193
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-listings\lstpatch.sty
+\lst@token=\toks34
+\lst@length=\count310
+\lst@currlwidth=\dimen188
+\lst@column=\count311
+\lst@pos=\count312
+\lst@lostspace=\dimen189
+\lst@width=\dimen190
+\lst@newlines=\count313
+\lst@lineno=\count314
+\lst@maxwidth=\dimen191
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/listings/lstpatch.sty
 File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-listings\lstmisc.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/listings/lstmisc.sty
 File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
-\c@lstnumber=\count316
-\lst@skipnumbers=\count317
+\c@lstnumber=\count315
+\lst@skipnumbers=\count316
 \lst@framebox=\box60
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-listings\listings.cfg
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/listings/listings.cfg
 File: listings.cfg 2025/11/14 1.11b listings configuration
 ))
 Package: listings 2025/11/14 1.11b (Carsten Heinz)
 
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-enumitem\enumitem.sty
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/enumitem/enumitem.sty
 Package: enumitem 2025/02/06 v3.11 Customized lists
-\labelindent=\skip57
-\enit@outerparindent=\dimen194
-\enit@toks=\toks34
+\labelindent=\skip56
+\enit@outerparindent=\dimen192
+\enit@toks=\toks35
 \enit@inbox=\box61
-\enit@count@id=\count318
-\enitdp@description=\count319
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcolorbox.sty
-Package: tcolorbox 2026/05/28 version 6.10.0 text color boxes
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/frontendlayer\tikz.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/basiclayer\pgf.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/utilities\pgfrcs.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfutil-common.tex
-\pgfutil@everybye=\toks35
-\pgfutil@tempdima=\dimen195
-\pgfutil@tempdimb=\dimen196
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfutil-latex.def
+\enit@count@id=\count317
+\enitdp@description=\count318
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2025/11/28 version 6.9.0 text color boxes
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/frontendlayer/tikz.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/basiclayer/pgf.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/utilities/pgfrcs.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks36
+\pgfutil@tempdima=\dimen193
+\pgfutil@tempdimb=\dimen194
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfutil-latex.def
 \pgfutil@abb=\box62
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfrcs.code.tex
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf\pgf.revision.tex)
-Package: pgfrcs 2026-08-01 v3.1.12 (3.1.12)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfrcs.code.tex (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
 ))
-Package: pgf 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/basiclayer\pgfcore.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/systemlayer\pgfsys.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgfsys.code.tex
-Package: pgfsys 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfkeys.code.tex
-\pgfkeys@pathtoks=\toks36
-\pgfkeys@temptoks=\toks37
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfkeyslibraryfiltered.code.tex
-\pgfkeys@tmptoks=\toks38
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/basiclayer/pgfcore.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/systemlayer/pgfsys.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks37
+\pgfkeys@temptoks=\toks38
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks39
 ))
-\pgf@x=\dimen197
-\pgf@y=\dimen198
-\pgf@xa=\dimen199
-\pgf@ya=\dimen256
-\pgf@xb=\dimen257
-\pgf@yb=\dimen258
-\pgf@xc=\dimen259
-\pgf@yc=\dimen260
-\pgf@xd=\dimen261
-\pgf@yd=\dimen262
+\pgf@x=\dimen195
+\pgf@y=\dimen196
+\pgf@xa=\dimen197
+\pgf@ya=\dimen198
+\pgf@xb=\dimen199
+\pgf@yb=\dimen256
+\pgf@xc=\dimen257
+\pgf@yc=\dimen258
+\pgf@xd=\dimen259
+\pgf@yd=\dimen260
 \w@pgf@writea=\write3
 \r@pgf@reada=\read3
-\c@pgf@counta=\count320
-\c@pgf@countb=\count321
-\c@pgf@countc=\count322
-\c@pgf@countd=\count323
-\t@pgf@toka=\toks39
-\t@pgf@tokb=\toks40
-\t@pgf@tokc=\toks41
-\pgf@sys@id@count=\count324
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgf.cfg
-File: pgf.cfg 2026-08-01 v3.1.12 (3.1.12)
+\c@pgf@counta=\count319
+\c@pgf@countb=\count320
+\c@pgf@countc=\count321
+\c@pgf@countd=\count322
+\t@pgf@toka=\toks40
+\t@pgf@tokb=\toks41
+\t@pgf@tokc=\toks42
+\pgf@sys@id@count=\count323
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
 )
 Driver file for pgf: pgfsys-pdftex.def
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgfsys-pdftex.def
-File: pgfsys-pdftex.def 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgfsys-common-pdf.def
-File: pgfsys-common-pdf.def 2026-08-01 v3.1.12 (3.1.12)
-)))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgfsyssoftpath.code.tex
-File: pgfsyssoftpath.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfsyssoftpath@smallbuffer@items=\count325
-\pgfsyssoftpath@bigbuffer@items=\count326
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/systemlayer\pgfsysprotocol.code.tex
-File: pgfsysprotocol.code.tex 2026-08-01 v3.1.12 (3.1.12)
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-xcolor\xcolor.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count324
+\pgfsyssoftpath@bigbuffer@items=\count325
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics-cfg\color.cfg
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics-cfg/color.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-graphics\mathcolor.ltx)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/graphics/mathcolor.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -553,561 +431,358 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcore.code.tex
-Package: pgfcore 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmath.code.tex
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathutil.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathparser.code.tex
-\pgfmath@dimen=\dimen263
-\pgfmath@count=\count327
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmath.code.tex (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathutil.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen261
+\pgfmath@count=\count326
 \pgfmath@box=\box63
-\pgfmath@toks=\toks42
-\pgfmath@stack@operand=\toks43
-\pgfmath@stack@operation=\toks44
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.basic.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.trigonometric.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.random.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.comparison.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.base.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.round.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.misc.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfunctions.integerarithmetics.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathcalc.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmathfloat.code.tex
-\c@pgfmathroundto@lastzeros=\count328
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfint.code.tex)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorepoints.code.tex
-File: pgfcorepoints.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@picminx=\dimen264
-\pgf@picmaxx=\dimen265
-\pgf@picminy=\dimen266
-\pgf@picmaxy=\dimen267
-\pgf@pathminx=\dimen268
-\pgf@pathmaxx=\dimen269
-\pgf@pathminy=\dimen270
-\pgf@pathmaxy=\dimen271
-\pgf@xx=\dimen272
-\pgf@xy=\dimen273
-\pgf@yx=\dimen274
-\pgf@yy=\dimen275
-\pgf@zx=\dimen276
-\pgf@zy=\dimen277
-LaTeX Font Info:    Trying to load font information for T1+qpl on input line 92
-6.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\t1qpl.fd
+\pgfmath@toks=\toks43
+\pgfmath@stack@operand=\toks44
+\pgfmath@stack@operation=\toks45
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count327
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfint.code.tex) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen262
+\pgf@picmaxx=\dimen263
+\pgf@picminy=\dimen264
+\pgf@picmaxy=\dimen265
+\pgf@pathminx=\dimen266
+\pgf@pathmaxx=\dimen267
+\pgf@pathminy=\dimen268
+\pgf@pathmaxy=\dimen269
+\pgf@xx=\dimen270
+\pgf@xy=\dimen271
+\pgf@yx=\dimen272
+\pgf@yy=\dimen273
+\pgf@zx=\dimen274
+\pgf@zy=\dimen275
+LaTeX Font Info:    Trying to load font information for T1+qpl on input line 926.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/t1qpl.fd
 File: t1qpl.fd 2009/09/25 v1.2 font definition file for T1/qpl
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorepathconstruct.code.tex
-File: pgfcorepathconstruct.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@path@lastx=\dimen278
-\pgf@path@lasty=\dimen279
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorepathusage.code.tex
-File: pgfcorepathusage.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@shorten@end@additional=\dimen280
-\pgf@shorten@start@additional=\dimen281
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorescopes.code.tex
-File: pgfcorescopes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen276
+\pgf@path@lasty=\dimen277
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen278
+\pgf@shorten@start@additional=\dimen279
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfpic=\box64
 \pgf@hbox=\box65
 \pgf@layerbox@main=\box66
-\pgf@picture@serial@count=\count329
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoregraphicstate.code.tex
-File: pgfcoregraphicstate.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgflinewidth=\dimen282
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoretransformations.code.tex
-File: pgfcoretransformations.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@pt@x=\dimen283
-\pgf@pt@y=\dimen284
-\pgf@pt@temp=\dimen285
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorequick.code.tex
-File: pgfcorequick.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoreobjects.code.tex
-File: pgfcoreobjects.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorepathprocessing.code.tex
-File: pgfcorepathprocessing.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorearrows.code.tex
-File: pgfcorearrows.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfarrowsep=\dimen286
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoreshade.code.tex
-File: pgfcoreshade.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@max=\dimen287
-\pgf@sys@shading@range@num=\count330
-\pgf@shadingcount=\count331
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoreimage.code.tex
-File: pgfcoreimage.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoreexternal.code.tex
-File: pgfcoreexternal.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgf@picture@serial@count=\count328
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen280
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen281
+\pgf@pt@y=\dimen282
+\pgf@pt@temp=\dimen283
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen284
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen285
+\pgf@sys@shading@range@num=\count329
+\pgf@shadingcount=\count330
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfexternal@startupbox=\box67
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorelayers.code.tex
-File: pgfcorelayers.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcoretransparency.code.tex
-File: pgfcoretransparency.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorepatterns.code.tex
-File: pgfcorepatterns.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/basiclayer\pgfcorerdf.code.tex
-File: pgfcorerdf.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/modules\pgfmoduleshapes.code.tex
-File: pgfmoduleshapes.code.tex 2026-08-01 v3.1.12 (3.1.12)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
 \pgfnodeparttextbox=\box68
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen286
+\pgf@nodesepend=\dimen287
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/utilities/pgffor.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/utilities/pgfkeys.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pgf/math/pgfmath.sty (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/math/pgfmath.code.tex)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen288
+\pgffor@skip=\dimen289
+\pgffor@stack=\toks46
+\pgffor@toks=\toks47
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count331
+\pgfplotmarksize=\dimen290
 )
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/modules\pgfmoduleplot.code.tex
-File: pgfmoduleplot.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/compatibility\pgfcomp-version-0-65.sty
-Package: pgfcomp-version-0-65 2026-08-01 v3.1.12 (3.1.12)
-\pgf@nodesepstart=\dimen288
-\pgf@nodesepend=\dimen289
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/compatibility\pgfcomp-version-1-18.sty
-Package: pgfcomp-version-1-18 2026-08-01 v3.1.12 (3.1.12)
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/utilities\pgffor.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/utilities\pgfkeys.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgfkeys.code.tex))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pgf/math\pgfmath.sty
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/math\pgfmath.code.tex))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/utilities\pgffor.code.tex
-Package: pgffor 2026-08-01 v3.1.12 (3.1.12)
-\pgffor@iter=\dimen290
-\pgffor@skip=\dimen291
-\pgffor@stack=\toks45
-\pgffor@toks=\toks46
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/frontendlayer/tikz\tikz.code.tex
-Package: tikz 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/libraries\pgflibraryplothandlers.code.tex
-File: pgflibraryplothandlers.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgf@plot@mark@count=\count332
-\pgfplotmarksize=\dimen292
-)
-\tikz@lastx=\dimen293
-\tikz@lasty=\dimen294
-\tikz@lastxsaved=\dimen295
-\tikz@lastysaved=\dimen296
-\tikz@lastmovetox=\dimen297
-\tikz@lastmovetoy=\dimen298
-\tikzleveldistance=\dimen299
-\tikzsiblingdistance=\dimen300
+\tikz@lastx=\dimen291
+\tikz@lasty=\dimen292
+\tikz@lastxsaved=\dimen293
+\tikz@lastysaved=\dimen294
+\tikz@lastmovetox=\dimen295
+\tikz@lastmovetoy=\dimen296
+\tikzleveldistance=\dimen297
+\tikzsiblingdistance=\dimen298
 \tikz@figbox=\box69
 \tikz@figbox@bg=\box70
 \tikz@tempbox=\box71
 \tikz@tempbox@bg=\box72
-\tikztreelevel=\count333
-\tikznumberofchildren=\count334
-\tikznumberofcurrentchild=\count335
-\tikz@fig@count=\count336
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/modules\pgfmodulematrix.code.tex
-File: pgfmodulematrix.code.tex 2026-08-01 v3.1.12 (3.1.12)
-\pgfmatrixcurrentrow=\count337
-\pgfmatrixcurrentcolumn=\count338
-\pgf@matrix@numberofcolumns=\count339
+\tikztreelevel=\count332
+\tikznumberofchildren=\count333
+\tikznumberofcurrentchild=\count334
+\tikz@fig@count=\count335
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count336
+\pgfmatrixcurrentcolumn=\count337
+\pgf@matrix@numberofcolumns=\count338
 )
-\tikz@expandcount=\count340
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
-File: tikzlibrarytopaths.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tools\verbatim.sty
-Package: verbatim 2026-08-17 v1.5z LaTeX2e package for verbatim enhancements
-\every@verbatim=\toks47
-\verbatim@line=\toks48
+\tikz@expandcount=\count339
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tools/verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks48
+\verbatim@line=\toks49
 \verbatim@in@stream=\read4
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-environ\environ.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/environ/environ.sty
 Package: environ 2014/05/04 v0.3 A new way to define environments
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-trimspaces\trimspaces.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/trimspaces/trimspaces.sty
 Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
 ))
 \tcb@titlebox=\box73
 \tcb@upperbox=\box74
 \tcb@lowerbox=\box75
 \tcb@phantombox=\box76
-\c@tcbbreakpart=\count341
-\c@tcblayer=\count342
-\c@tcolorbox@number=\count343
+\c@tcbbreakpart=\count340
+\c@tcblayer=\count341
+\c@tcolorbox@number=\count342
 \l__tcobox_tmpa_box=\box77
-\l__tcobox_tmpa_dim=\dimen301
+\l__tcobox_tmpa_dim=\dimen299
 \tcb@temp=\box78
 \tcb@temp=\box79
 \tcb@temp=\box80
 \tcb@temp=\box81
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbraster.code.tex
-Library (tcolorbox): 'tcbraster.code.tex' version '6.10.0'
-\c@tcbrastercolumn=\count344
-\c@tcbrasterrow=\count345
-\c@tcbrasternum=\count346
-\c@tcbraster=\count347
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbskins.code.tex
-Library (tcolorbox): 'tcbskins.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tikzfill\tikzfill.image.sty
-Package: tikzfill.image 2026/04/23 v1.2.0 Image filling library for TikZ
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tikzfill\tikzlibraryfill.image.code.tex
-File: tikzlibraryfill.image.code.tex 2026/04/23 v1.2.0 Image filling library
-\l__tikzfill_tmpa_dim=\dimen302
-\l__tikzfill_tmpb_dim=\dimen303
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.9.0'
+\c@tcbrastercolumn=\count343
+\c@tcbrasterrow=\count344
+\c@tcbrasternum=\count345
+\c@tcbraster=\count346
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tikzfill/tikzlibraryfill.image.code.tex
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
 \l__tikzfill_img_box=\box82
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbskinsjigsaw.code.tex
-Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.10.0'
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbbreakable.code.tex
-Library (tcolorbox): 'tcbbreakable.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-pdfcol\pdfcol.sty
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.9.0'
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/pdfcol/pdfcol.sty
 Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/infwarerr\infwarerr.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/infwarerr/infwarerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 ))
 Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
 \tcb@testbox=\box83
 \tcb@totalupperbox=\box84
 \tcb@totallowerbox=\box85
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.9.0'
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.9.0'
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.9.0'
+\tcbfitdim=\dimen300
+\tcb@lowerfitdim=\dimen301
+\tcb@upperfitdim=\dimen302
+\tcb@cur@hbadness=\count347
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.9.0'
 )
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbhooks.code.tex
-Library (tcolorbox): 'tcbhooks.code.tex' version '6.10.0'
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbtheorems.code.tex
-Library (tcolorbox): 'tcbtheorems.code.tex' version '6.10.0'
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbfitting.code.tex
-Library (tcolorbox): 'tcbfitting.code.tex' version '6.10.0'
-\tcbfitdim=\dimen304
-\tcb@lowerfitdim=\dimen305
-\tcb@upperfitdim=\dimen306
-\tcb@cur@hbadness=\count348
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcblistingsutf8.code.tex
-Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcblistings.code.tex
-Library (tcolorbox): 'tcblistings.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcblistingscore.code.tex
-Library (tcolorbox): 'tcblistingscore.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbprocessing.code.tex
-Library (tcolorbox): 'tcbprocessing.code.tex' version '6.10.0'
-)
-\c@tcblisting=\count349
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-listingsutf8\listingsutf8.sty
+\c@tcblisting=\count348
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/listingsutf8/listingsutf8.sty
 Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pdftexcmds\pdftexcmds.sty
-Package: pdftexcmds 2026-10-28 v0.34 Utility functions of pdfTeX for LuaTeX (HO
-)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/stringenc\stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
-)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pdfescape\pdfescape.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pdfescape/pdfescape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
-))))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbexternal.code.tex
-Library (tcolorbox): 'tcbexternal.code.tex' version '6.10.0'
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbmagazine.code.tex
-Library (tcolorbox): 'tcbmagazine.code.tex' version '6.10.0'
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbvignette.code.tex
-Library (tcolorbox): 'tcbvignette.code.tex' version '6.10.0'
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/frontendlayer/tikz/libraries\tikzlibraryfadings.code.tex
-File: tikzlibraryfadings.code.tex 2026-08-01 v3.1.12 (3.1.12)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/pgf/libraries\pgflibraryfadings.code.tex
-File: pgflibraryfadings.code.tex 2026-08-01 v3.1.12 (3.1.12)
-)))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tcolorbox\tcbposter.code.tex
-Library (tcolorbox): 'tcbposter.code.tex' version '6.10.0'
-))
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-natbib\natbib.sty
+)))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.9.0'
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.9.0'
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.9.0'
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/pgf/libraries/pgflibraryfadings.code.tex
+File: pgflibraryfadings.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.9.0'
+)) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
-\bibhang=\skip58
-\bibsep=\skip59
+\bibhang=\skip57
+\bibsep=\skip58
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count350
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-hyperref\hyperref.sty
-Package: hyperref 2026-12-01 v7.01u Hypertext links for LaTeX
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/kvdefinekeys\kvdefinekeys.sty
+\c@NAT@ctr=\count349
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-01-29 v7.01p Hypertext links for LaTeX
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/kvdefinekeys/kvdefinekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-hycolor\hycolor.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hycolor/hycolor.sty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-nameref\nameref.sty
-Package: nameref 2026-11-03 v2.60 Cross-referencing by name of section
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-refcount\refcount.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/refcount/refcount.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/gettitlestring\gettitlestring.sty
-Package: gettitlestring 2026/10/27 v1.6a Cleanup title references (HO)
+\c@section@level=\count350
 )
-\c@section@level=\count351
-)
-\@linkdim=\dimen307
-\Hy@linkcounter=\count352
-\Hy@pagecounter=\count353
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-hyperref\pd1enc.def
-File: pd1enc.def 2026-12-01 v7.01u Hyperref: PDFDocEncoding definition (HO)
+\@linkdim=\dimen303
+\Hy@linkcounter=\count351
+\Hy@pagecounter=\count352
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-01-29 v7.01p Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/intcalc\intcalc.sty
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count354
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-hyperref\puenc.def
-File: puenc.def 2026-12-01 v7.01u Hyperref: PDF Unicode definition (HO)
+\Hy@SavedSpaceFactor=\count353
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-01-29 v7.01p Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
 )
-Package hyperref Info: Option `hypertexnames' set `false' on input line 4069.
-Package hyperref Info: Hyper figures OFF on input line 4198.
-Package hyperref Info: Link nesting OFF on input line 4203.
-Package hyperref Info: Hyper index ON on input line 4206.
-Package hyperref Info: Plain pages OFF on input line 4213.
-Package hyperref Info: Backreferencing OFF on input line 4218.
+Package hyperref Info: Option `hypertexnames' set `false' on input line 4072.
+Package hyperref Info: Hyper figures OFF on input line 4201.
+Package hyperref Info: Link nesting OFF on input line 4206.
+Package hyperref Info: Hyper index ON on input line 4209.
+Package hyperref Info: Plain pages OFF on input line 4216.
+Package hyperref Info: Backreferencing OFF on input line 4221.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
-Package hyperref Info: Bookmarks ON on input line 4465.
-\c@Hy@tempcnt=\count355
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-url\url.sty
+Package hyperref Info: Bookmarks ON on input line 4468.
+\c@Hy@tempcnt=\count354
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4807.
-\XeTeXLinkMargin=\dimen308
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/bitset\bitset.sty
+\XeTeXLinkMargin=\dimen304
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/bigintcalc\bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
-)
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
 ))
-\Fld@menulength=\count356
-\Field@Width=\dimen309
-\Fld@charsize=\dimen310
-Package hyperref Info: Hyper figures OFF on input line 6093.
-Package hyperref Info: Link nesting OFF on input line 6098.
-Package hyperref Info: Hyper index ON on input line 6101.
-Package hyperref Info: backreferencing OFF on input line 6108.
-Package hyperref Info: Link coloring OFF on input line 6113.
-Package hyperref Info: Link coloring with OCG OFF on input line 6118.
-Package hyperref Info: PDF/A mode OFF on input line 6123.
-\Hy@abspage=\count357
-\c@Item=\count358
-\c@Hfootnote=\count359
+\Fld@menulength=\count355
+\Field@Width=\dimen305
+\Fld@charsize=\dimen306
+Package hyperref Info: Hyper figures OFF on input line 6084.
+Package hyperref Info: Link nesting OFF on input line 6089.
+Package hyperref Info: Hyper index ON on input line 6092.
+Package hyperref Info: backreferencing OFF on input line 6099.
+Package hyperref Info: Link coloring OFF on input line 6104.
+Package hyperref Info: Link coloring with OCG OFF on input line 6109.
+Package hyperref Info: PDF/A mode OFF on input line 6114.
+\Hy@abspage=\count356
+\c@Item=\count357
+\c@Hfootnote=\count358
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-hyperref\hpdftex.def
-File: hpdftex.def 2026-12-01 v7.01u Hyperref driver for pdfTeX
-\Fld@listcount=\count360
-\c@bookmark@seq@number=\count361
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-rerunfilecheck\rerunfilecheck.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-01-29 v7.01p Hyperref driver for pdfTeX
+\Fld@listcount=\count359
+\c@bookmark@seq@number=\count360
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/generi
-c/uniquecounter\uniquecounter.sty
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/generic/uniquecounter/uniquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
-84.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
 )
-\Hy@SectionHShift=\skip60
+\Hy@SectionHShift=\skip59
 )
-Package hyperref Info: Option `colorlinks' set `true' on input line 51.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-l3kernel\l3backend-pdftex.def
-File: l3backend-pdftex.def 2026-11-26 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count362
-) (final_report.aux)
+Package hyperref Info: Option `colorlinks' set `true' on input line 52.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count361
+) (./final_report.aux)
 \openout1 = `final_report.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/npxmi/m/it on input line 87.
-LaTeX Font Info:    Trying to load font information for OML+npxmi on input line
- 87.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\omlnpxmi.fd
+LaTeX Font Info:    Checking defaults for OML/npxmi/m/it on input line 88.
+LaTeX Font Info:    Trying to load font information for OML+npxmi on input line 88.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/omlnpxmi.fd
 File: omlnpxmi.fd 2013/03/21 Fontinst v1.933 font definitions for OML/npxmi.
 )
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for U/npxexa/m/n on input line 87.
-LaTeX Font Info:    Trying to load font information for U+npxexa on input line 
-87.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\unpxexa.fd
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for U/npxexa/m/n on input line 88.
+LaTeX Font Info:    Trying to load font information for U+npxexa on input line 88.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/unpxexa.fd
 File: unpxexa.fd 2013/03/24 Fontinst v1.933 font definitions for U/npxexa.
 )
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for LMS/npxsy/m/n on input line 87.
-LaTeX Font Info:    Trying to load font information for LMS+npxsy on input line
- 87.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\lmsnpxsy.fd
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for LMS/npxsy/m/n on input line 88.
+LaTeX Font Info:    Trying to load font information for LMS+npxsy on input line 88.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/lmsnpxsy.fd
 File: lmsnpxsy.fd 2016/07/04 Fontinst v1.933 font definitions for LMS/npxsy.
 )
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for LMX/npxexx/m/n on input line 87.
-LaTeX Font Info:    Trying to load font information for LMX+npxexx on input lin
-e 87.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\lmxnpxexx.fd
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for LMX/npxexx/m/n on input line 88.
+LaTeX Font Info:    Trying to load font information for LMX+npxexx on input line 88.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/lmxnpxexx.fd
 File: lmxnpxexx.fd 2016/07/04 Fontinst v1.933 font definitions for LMX/npxexx.
 )
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 87.
-LaTeX Font Info:    ... okay on input line 87.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 88.
+LaTeX Font Info:    ... okay on input line 88.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1117,15 +792,15 @@ LaTeX Font Info:    ... okay on input line 87.
 * layout: <same size as paper>
 * layoutoffset:(h,v)=(0.0pt,0.0pt)
 * modes: 
-* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
-* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* h-part:(L,W,R)=(61.42993pt, 491.43513pt, 61.42993pt)
+* v-part:(T,H,B)=(61.42993pt, 672.11012pt, 61.42993pt)
 * \paperwidth=614.295pt
 * \paperheight=794.96999pt
-* \textwidth=469.75502pt
-* \textheight=650.43001pt
-* \oddsidemargin=0.0pt
-* \evensidemargin=0.0pt
-* \topmargin=-37.0pt
+* \textwidth=491.43513pt
+* \textheight=672.11012pt
+* \oddsidemargin=-10.84006pt
+* \evensidemargin=-10.84006pt
+* \topmargin=-47.84006pt
 * \headheight=12.0pt
 * \headsep=25.0pt
 * \topskip=11.0pt
@@ -1143,170 +818,118 @@ LaTeX Font Info:    ... okay on input line 87.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Info: Command `\dddot' is already robust on input line 87.
-LaTeX Info: Command `\ddddot' is already robust on input line 87.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/contex
-t/base/mkii\supp-pdf.mkii
+LaTeX Info: Command `\dddot' is already robust on input line 88.
+LaTeX Info: Command `\ddddot' is already robust on input line 88.
+(/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count363
-\scratchdimen=\dimen311
+\scratchcounter=\count362
+\scratchdimen=\dimen307
 \scratchbox=\box86
-\nofMPsegments=\count364
-\nofMParguments=\count365
-\everyMPshowfont=\toks49
-\MPscratchCnt=\count366
-\MPscratchDim=\dimen312
-\MPnumerator=\count367
-\makeMPintoPDFobject=\count368
-\everyMPtoPDFconversion=\toks50
-)
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-epstopdf-pkg\epstopdf-base.sty
+\nofMPsegments=\count363
+\nofMParguments=\count364
+\everyMPshowfont=\toks50
+\MPscratchCnt=\count365
+\MPscratchDim=\dimen308
+\MPnumerator=\count366
+\makeMPintoPDFobject=\count367
+\everyMPtoPDFconversion=\toks51
+) (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-00miktex\epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-\c@lstlisting=\count369
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-base\inputenc.sty
+\c@lstlisting=\count368
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/base/inputenc.sty
 Package: inputenc 2024/02/08 v1.3d Input encoding file
-\inpenc@prehook=\toks51
-\inpenc@posthook=\toks52
+\inpenc@prehook=\toks52
+\inpenc@posthook=\toks53
 )
-Package hyperref Info: Link coloring ON on input line 87.
- (final_report.out) (final_report.out)
+Package hyperref Info: Link coloring ON on input line 88.
+ (./final_report.out) (./final_report.out)
 \@outlinefile=\write4
 \openout4 = `final_report.out'.
 
-LaTeX Font Info:    Trying to load font information for T1+qcr on input line 90
-.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\t1qcr.fd
-File: t1qcr.fd 2009/09/25 v1.2 font definition file for T1/qcr
-)
-LaTeX Font Info:    Trying to load font information for OT1+qpl on input line 9
-0.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\ot1qpl.fd
+LaTeX Font Info:    Trying to load font information for OT1+qpl on input line 90.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/ot1qpl.fd
 File: ot1qpl.fd 2009/09/25 v1.2 font definition file for OT1/qpl
 )
 LaTeX Font Info:    Trying to load font information for U+msa on input line 90.
-
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsfonts\umsa.fd
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 90.
-
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-amsfonts\umsb.fd
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Trying to load font information for U+npxmia on input line 
-90.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\unpxmia.fd
+LaTeX Font Info:    Trying to load font information for U+npxmia on input line 90.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/unpxmia.fd
 File: unpxmia.fd 2013/03/24 Fontinst v1.933 font definitions for U/npxmia.
 )
-LaTeX Font Info:    Trying to load font information for U+npxsym on input line 
-90.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\unpxsym.fd
+LaTeX Font Info:    Trying to load font information for U+npxsym on input line 90.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/unpxsym.fd
 File: unpxsym.fd 2023/08/16 Fontinst v1.933 font definitions for U/npxsym.
 )
-LaTeX Font Info:    Trying to load font information for U+npxsyc on input line 
-90.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-newpx\unpxsyc.fd
+LaTeX Font Info:    Trying to load font information for U+npxsyc on input line 90.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/newpx/unpxsyc.fd
 File: unpxsyc.fd 2013/03/24 Fontinst v1.933 font definitions for U/npxsyc.
+)
+LaTeX Font Info:    Trying to load font information for T1+qcr on input line 97.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/t1qcr.fd
+File: t1qcr.fd 2009/09/25 v1.2 font definition file for T1/qcr
 ) [1
 
-{C:/Users/Temp/AppData/Local/Programs/MiKTeX-Portable/texmfs/data/fonts/map/pdf
-tex/pdftex.map}{C:/Users/Temp/AppData/Local/Programs/MiKTeX-Portable/texmfs/ins
-tall/fonts/enc/dvips/tex-gyre/q-ec.enc}] [2{C:/Users/Temp/AppData/Local/Program
-s/MiKTeX-Portable/texmfs/install/fonts/enc/dvips/tex-gyre/q-rm.enc}] (../../out
-put/analysis/behavioral_types/26_behavioral_types.tex)
-[3] [4] [5] [6
+{/nix/store/2v4jia6rq7vmcz8axn7na8zvkbba8hdb-texlive-2025-r78234-final-env/share/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/fonts/enc/dvips/tex-gyre/q-ec.enc}] [2{/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/fonts/enc/dvips/tex-gyre/q-rm.enc}] (../../output/analysis/behavioral_types/26_behavioral_types.tex) [3] [4] [5] [1
 
-] [1
-
-{C:/Users/Temp/AppData/Local/Programs/MiKTeX-Portable/texmfs/install/fonts/enc/
-dvips/newpx/px-lms.enc}]
-Underfull \hbox (badness 2229) in paragraph at lines 316--317
-[]\T1/qpl/m/n/10 Before the draw, the com-puter as-signed $\LMS/npxsy/m/n/10 h$
-\T1/qpl/m/n/10 computer_a$\LMS/npxsy/m/n/10 i$ \T1/qpl/m/n/10 of its ten tick-e
-ts to House-hold A and
- []
-
-[2]
-LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 3
-30.
-
-(C:\Users\Temp\AppData\Local\Programs\MiKTeX-Portable\texmfs\install\tex/latex/
-tex-gyre\ts1qpl.fd
+{/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/fonts/enc/dvips/newpx/px-lms.enc}] [2]
+LaTeX Font Info:    Trying to load font information for TS1+qpl on input line 349.
+ (/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/tex/latex/tex-gyre/ts1qpl.fd
 File: ts1qpl.fd 2009/09/25 v1.2 font definition file for TS1/qpl
-)
-<../../output/analysis/no_history/14_fa_choices_by_model.png, id=247, 686.565pt
- x 460.9471pt>
-File: ../../output/analysis/no_history/14_fa_choices_by_model.png Graphic file 
-(type png)
+) [3{/nix/store/1q4jdnn8vswi2lpn57f3dqb8g82s9ci8-texlive-2025-r78234-final-env-texmfdist/fonts/enc/dvips/tex-gyre/q-ts1.enc}]
+<../../output/analysis/final_test_history/16_asr_history_ea_by_model.png, id=257, 686.565pt x 460.9471pt>
+File: ../../output/analysis/final_test_history/16_asr_history_ea_by_model.png Graphic file (type png)
+<use ../../output/analysis/final_test_history/16_asr_history_ea_by_model.png>
+Package pdftex.def Info: ../../output/analysis/final_test_history/16_asr_history_ea_by_model.png  used on input line 384.
+(pdftex.def)             Requested size: 300.32954pt x 201.63571pt.
+<../../output/analysis/final_test_history/17_asr_history_ea_by_split.png, id=259, 722.7pt x 542.025pt>
+File: ../../output/analysis/final_test_history/17_asr_history_ea_by_split.png Graphic file (type png)
+<use ../../output/analysis/final_test_history/17_asr_history_ea_by_split.png>
+Package pdftex.def Info: ../../output/analysis/final_test_history/17_asr_history_ea_by_split.png  used on input line 387.
+(pdftex.def)             Requested size: 304.68982pt x 228.51735pt.
+ [4
+
+ <../../output/analysis/final_test_history/16_asr_history_ea_by_model.png> <../../output/analysis/final_test_history/17_asr_history_ea_by_split.png>]
+<../../output/analysis/no_history/14_fa_choices_by_model.png, id=269, 686.565pt x 460.9471pt>
+File: ../../output/analysis/no_history/14_fa_choices_by_model.png Graphic file (type png)
 <use ../../output/analysis/no_history/14_fa_choices_by_model.png>
-Package pdftex.def Info: ../../output/analysis/no_history/14_fa_choices_by_mode
-l.png  used on input line 369.
-(pdftex.def)             Requested size: 368.15198pt x 247.17044pt.
-<../../output/analysis/no_history/15_fa_choices_by_split.png, id=249, 722.7pt x
- 542.025pt>
-File: ../../output/analysis/no_history/15_fa_choices_by_split.png Graphic file 
-(type png)
+Package pdftex.def Info: ../../output/analysis/no_history/14_fa_choices_by_model.png  used on input line 405.
+(pdftex.def)             Requested size: 300.32954pt x 201.63571pt.
+<../../output/analysis/no_history/15_fa_choices_by_split.png, id=270, 722.7pt x 542.025pt>
+File: ../../output/analysis/no_history/15_fa_choices_by_split.png Graphic file (type png)
 <use ../../output/analysis/no_history/15_fa_choices_by_split.png>
-Package pdftex.def Info: ../../output/analysis/no_history/15_fa_choices_by_spli
-t.png  used on input line 372.
-(pdftex.def)             Requested size: 390.26321pt x 292.6974pt.
- [3{C:/Users/Temp/AppData/Local/Programs/MiKTeX-Portable/texmfs/install/fonts/e
-nc/dvips/tex-gyre/q-ts1.enc}] [4 <../../output/analysis/no_history/14_fa_choice
-s_by_model.png> <../../output/analysis/no_history/15_fa_choices_by_split.png>]
-<../../output/analysis/no_history/19_fa_ex_post_by_model.png, id=263, 686.565pt
- x 460.9471pt>
-File: ../../output/analysis/no_history/19_fa_ex_post_by_model.png Graphic file 
-(type png)
+Package pdftex.def Info: ../../output/analysis/no_history/15_fa_choices_by_split.png  used on input line 408.
+(pdftex.def)             Requested size: 304.68982pt x 228.51735pt.
+ [5
+
+ <../../output/analysis/no_history/14_fa_choices_by_model.png> <../../output/analysis/no_history/15_fa_choices_by_split.png>]
+<../../output/analysis/no_history/19_fa_ex_post_by_model.png, id=279, 686.565pt x 460.9471pt>
+File: ../../output/analysis/no_history/19_fa_ex_post_by_model.png Graphic file (type png)
 <use ../../output/analysis/no_history/19_fa_ex_post_by_model.png>
-Package pdftex.def Info: ../../output/analysis/no_history/19_fa_ex_post_by_mode
-l.png  used on input line 380.
-(pdftex.def)             Requested size: 368.15198pt x 247.17044pt.
-<../../output/analysis/no_history/20_fa_ex_post_by_split.png, id=264, 722.7pt x
- 542.025pt>
-File: ../../output/analysis/no_history/20_fa_ex_post_by_split.png Graphic file 
-(type png)
+Package pdftex.def Info: ../../output/analysis/no_history/19_fa_ex_post_by_model.png  used on input line 416.
+(pdftex.def)             Requested size: 300.32954pt x 201.63571pt.
+<../../output/analysis/no_history/20_fa_ex_post_by_split.png, id=280, 722.7pt x 542.025pt>
+File: ../../output/analysis/no_history/20_fa_ex_post_by_split.png Graphic file (type png)
 <use ../../output/analysis/no_history/20_fa_ex_post_by_split.png>
-Package pdftex.def Info: ../../output/analysis/no_history/20_fa_ex_post_by_spli
-t.png  used on input line 383.
-(pdftex.def)             Requested size: 390.26321pt x 292.6974pt.
- [5 <../../output/analysis/no_history/19_fa_ex_post_by_model.png> <../../output
-/analysis/no_history/20_fa_ex_post_by_split.png>]
-<../../output/analysis/no_history/10_asr_choices_by_model.png, id=272, 686.565p
-t x 460.9471pt>
-File: ../../output/analysis/no_history/10_asr_choices_by_model.png Graphic file
- (type png)
+Package pdftex.def Info: ../../output/analysis/no_history/20_fa_ex_post_by_split.png  used on input line 419.
+(pdftex.def)             Requested size: 304.68982pt x 228.51735pt.
+ [6 <../../output/analysis/no_history/19_fa_ex_post_by_model.png> <../../output/analysis/no_history/20_fa_ex_post_by_split.png>]
+<../../output/analysis/no_history/10_asr_choices_by_model.png, id=288, 686.565pt x 460.9471pt>
+File: ../../output/analysis/no_history/10_asr_choices_by_model.png Graphic file (type png)
 <use ../../output/analysis/no_history/10_asr_choices_by_model.png>
-Package pdftex.def Info: ../../output/analysis/no_history/10_asr_choices_by_mod
-el.png  used on input line 391.
-(pdftex.def)             Requested size: 368.15198pt x 247.17044pt.
-<../../output/analysis/no_history/11_asr_choices_by_split.png, id=273, 722.7pt 
-x 542.025pt>
-File: ../../output/analysis/no_history/11_asr_choices_by_split.png Graphic file
- (type png)
+Package pdftex.def Info: ../../output/analysis/no_history/10_asr_choices_by_model.png  used on input line 427.
+(pdftex.def)             Requested size: 300.32954pt x 201.63571pt.
+<../../output/analysis/no_history/11_asr_choices_by_split.png, id=289, 722.7pt x 542.025pt>
+File: ../../output/analysis/no_history/11_asr_choices_by_split.png Graphic file (type png)
 <use ../../output/analysis/no_history/11_asr_choices_by_split.png>
-Package pdftex.def Info: ../../output/analysis/no_
+Package pdftex.def Info: ../../output/analysis/no_history/11_asr_choices_by_split.png  used on input line 430.
+(pdftex.def)             Requested size: 304.68982p
