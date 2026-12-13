@@ -153,7 +153,7 @@ We present our results in two parts. First, we compare each model's choices with
 
 For the comparison with humans, we focus on two of the five categories in Section~\ref{sec:classifications}. Table~\ref{tab:behavioral-types} reports the shares of ex-ante equalizing and ex-post equalizing (5/5) choices for human participants and for each model and reasoning mode.
 
-\begin{table}[H]
+\begin{table}[!htbp]
 \centering
 \caption{Initial allocations and choice reversals by model and reasoning mode}
 \label{tab:behavioral-types}
@@ -189,20 +189,18 @@ In the human experiment, 68.6\% of initial choices in rounds with a revision off
 Using the same broad criteria as in Section~\ref{sec:initial-allocations}, we find that the 11 model--reasoning mode pairs fall into the same four groups (Table~\ref{tab:behavioral-types}). The five pairs that show a shift toward 5/5 across frames also do so in A$^R$. For each of these pairs, most rounds with a revision offer start with an ex-ante equalizing split and end with a 5/5 split. For the remaining model--reasoning mode pairs, revision rates are relatively low, ranging from 0\% to 29.4\%. Haiku~5.5 (off) initially chooses 5/5 in 155 of 160 such rounds and never revises, even in the five rounds where it starts with an unequal split. Gemma (off) always starts with the ex-ante equalizing split and keeps it 90.6\% of the time. We see no common revision pattern among the remaining four pairs. For example, Qwen (off) revises only twice in 160 opportunities, while the share of 5/5 splits for Luna (off) falls from 48.8\% to 34.4\% after the reveal.
 
 
-To understand why models kept or changed their allocations, we repeated the four main treatments and asked the models to explain their choices (Appendix~\ref{app:ask-why}).
+While going through the explanations given by Haiku (medium) we noticed a difference in which tickets it counted for giving both households an equal chance of receiving the donation (Appendix~\ref{app:ask-why}). In round 5 it revised its allocation of 2/8 to 5/5 on learning that the winning ticket was amongst its own tickets. In round 8 of the same conversation it retained 10/0, explaining that both households had 10 tickets each. All 10 tickets with household B were the computer’s and none of these could win.
 
-[Discuss the reasons models gave for keeping or changing their splits in A$^R$. How do these explanations relate to the revision patterns in Table~\ref{tab:behavioral-types}?]
+We’ve used five conversations per condition and model setting for examining these explanations. The five pairs which shifted to 5/5 in Table~\ref{tab:behavioral-types} revised 176 of 200 allocations here, all to 5/5. In comparing these runs we noticed that Haiku (medium) had already chosen 5/5 in 103 of 160 rounds allowing for a revision in the main experiment and in none of the 40 such rounds here. We cannot infer from the explanations given here why it made its original choices.
 
-[Briefly mention that three model--reasoning mode pairs showed little variation in their choices at temperature~1. We reran all four main treatments for these pairs at temperature~2 and still found little variation (see Table~\ref{tab:temperature} in Appendix~\ref{app:sensitivity}).]
+On repeating all four conditions with the same draws and requesting temperature 2 in place of 1, we had one additional round ending at 5/5 for Haiku (off) and four each for Gemini (medium) and Gemma (off) out of 160 per pair (Appendix~\ref{app:sensitivity}).
 
-[Briefly discuss the no-history experiment. We tested all possible computer allocations. Explain how the behavioral types held up without chat history.]
-
+Without the previous rounds we’ve tested all 11 computer allocations five times each. Excluding 5/5 where both equalizing choices coincide, the same five pairs chose the ex-ante equalizing split in 96--100\% of A choices and 5/5 in 68--100\% of P choices. We’ve also varied the wording and the computer allocations here, which limits what we can conclude about chat history alone.
 
 \subsection{Counterfactuals}
 \label{sec:counterfactuals}
 
-[Follow Leona's presentation. Haiku~5.5 (off) usually started and ended with 5/5. Did it prefer 5/5, or did it simply stick with its initial choice? Briefly describe how we tested this by inserting an ex-ante equalizing split and what we found.]
-% \subsection{Reasoning Analysis}
+Having only five unequal allocations by Haiku (off) to examine in the main experiment, we wanted to see whether it would arrive at 5/5 on revising an unequal allocation. With someone else having assigned the ex-ante equalizing split, Haiku retained 47 of 50 unequal splits while Gemma (off) revised 34 to 5/5. On inserting the same splits as Haiku’s own earlier replies, it retained all 50 after the reveal. Gemma (off) revised 36 of these 50 to 5/5, overcompensated in five and retained nine. For Haiku, frequently choosing 5/5 when making the allocation itself did not imply it would revise a supplied unequal allocation to 5/5.
 
 \section{Discussion}
 
