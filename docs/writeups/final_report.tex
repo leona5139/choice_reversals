@@ -1,29 +1,17 @@
-% Single paper style: 12 pt Pagella with readable spacing.
-% Builds with pdflatex (TeX Gyre Pagella, as on Overleaf) or with xelatex/lualatex
-% (the same fonts loaded through fontspec). Run the engine twice for the references.
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=0.85in]{geometry}
-\usepackage{iftex}
-\usepackage{amsmath,amssymb}
-
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  % Prefer newpx mathematics when installed; support a minimal TeX Live too.
-  \IfFileExists{newpxmath.sty}{
-    \usepackage{tgpagella,newpxmath}
-  }{
-    \usepackage{mathpazo}
-    \IfFileExists{tgpagella.sty}{\usepackage{tgpagella}}{}
-  }
-  \IfFileExists{tgcursor.sty}{\usepackage{tgcursor}}{}
-\else
-  \usepackage{mathpazo}
-  \usepackage{fontspec}
-  \setmainfont{TeX Gyre Pagella}
-  \setmonofont{TeX Gyre Cursor}
-\fi
+\documentclass[11pt]{article}
+\usepackage{amssymb,amsthm,amsmath,mathtools}
+\IfFileExists{thmtools.sty}{\usepackage{thmtools,thm-restate}}{}
+\usepackage[numbers,sort]{natbib}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[english]{babel}
+\usepackage{palatino}
+\usepackage{microtype}
 \usepackage{setspace}
-\usepackage{graphicx,booktabs,tabularx,float}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{comment}
+
+\usepackage{graphicx,tabularx,float}
 \usepackage{listings}
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
@@ -38,27 +26,16 @@
   fonttitle=\small\bfseries\itshape,coltitle=black,colbacktitle=black!6,title={#1},
   before skip=8pt,after skip=8pt}
 
-% Pandoc's tight-list marker uses the list spacing configured below.
-\providecommand{\tightlist}{}
-\usepackage[authoryear,round]{natbib}
-\renewcommand{\bibfont}{\setstretch{1.25}}
-\setlength{\bibsep}{10pt}
 \usepackage{xcolor}
 \usepackage{etoolbox}
 \definecolor{citationcolor}{HTML}{830000}
 \usepackage[hypertexnames=false]{hyperref}
-\setstretch{1.0}
 \hypersetup{colorlinks=true,citecolor=citationcolor,linkcolor=citationcolor,urlcolor=black}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{https://doi.org/#1}}
 \newcommand{\appref}[1]{\hyperref[#1]{Appendix~\ref*{#1}}}
 % Main-text footnote links share the citation color.
 \AddToHook{cmd/@footnotemark/before}{\begingroup\hypersetup{linkcolor=citationcolor}}
 \AddToHook{cmd/@footnotemark/after}{\endgroup}
-% Extra vertical separation between footnote entries.
-\addtolength{\footnotesep}{6pt}
-\setlength{\parindent}{1.5em}
-\setlength{\parskip}{6pt plus 1pt minus 1pt}
-% Offset the paragraph skip that LaTeX adds to the space around lists.
-\setlist[itemize,enumerate]{topsep=\dimexpr4pt-\parskip\relax,partopsep=0pt,parsep=0pt,itemsep=6pt}
 % A bold opening at the start of a paragraph is a flush-left run-in heading.
 \AddToHook{cmd/textbf/before}{\ifvmode\noindent\fi}
 \setlength{\emergencystretch}{1em}
@@ -77,24 +54,20 @@
 \date{}
 \hypersetup{pdftitle={\papertitle}}
 
-\newcommand{\comparison}[3]{%
-  \begingroup\centering\small\setlength{\parskip}{3pt}
-  \textbf{Human experiment} (\href{https://doi.org/10.1086/705549}{Andreoni et al., 2020, fig.~#3})\par
-  \includegraphics[width=.94\linewidth]{#1}\par
-  \medskip\textbf{LLM pilot}\par
-  \includegraphics[width=.94\linewidth]{#2}\par
-  \endgroup}
-
 \begin{document}
 \maketitle
 
+\begin{abstract}
+% Add abstract here.
+\end{abstract}
+
 \section{Introduction}
 
-Fairness has long been a central concern in economics because decisions about scarce resources often involve competing claims and uncertain outcomes. Judgments of fairness, on the other hand, often vary with the situation, the information available when a choice is made, and whose judgment is elicited. For example, a rule that gives two parties equal chances before an uncertain event may point to a different allocation once new information changes which chances matter. \href{https://doi.org/10.1086/705549}{Andreoni et al.\ (2020)} study this tension in a lottery-based allocation experiment. They find that human participants often choose an allocation that equalizes chances before a reveal and favor a different allocation after it. Their findings motivate examining fairness through decisions made at different stages of the same problem.
+Fairness has long been a central concern in economics because decisions about scarce resources often involve competing claims and uncertain outcomes. Judgments of fairness, on the other hand, often vary with the situation, the information available when a choice is made, and whose judgment is elicited. For example, a rule that gives two parties equal chances before an uncertain event may point to a different allocation once new information changes which chances matter. \citet{andreoni2020fair} study this tension in a lottery-based allocation experiment. They find that human participants often choose an allocation that equalizes chances before a reveal and favor a different allocation after it. Their findings motivate examining fairness through decisions made at different stages of the same problem.
 
 If large language models are to assist with decisions in which fairness matters, it is important to ask how closely their choices follow human judgments across those stages. A model may describe a fairness principle persuasively while applying it differently when the information or the framing of a choice changes. It may also respond differently when asked to revise its own earlier decision. We therefore study human--AI alignment as a comparison of observed allocation patterns in a defined task, including both initial choices and revisions. This behavioral comparison cannot by itself establish a model's underlying conception of fairness.
 
-In this report, we ran an experiment on this problem, adapting the household lottery that Andreoni et al.\ (2020) used with human subjects.\footnote{Project repository: \url{https://github.com/leona5139/choice_reversals}} A computer assigned ten of twenty tickets between two households, and a model assigned the other ten; one ticket determined which household would receive a donation. The task distinguished equality of chances across all twenty tickets before the reveal from equality of chances within the model's ten tickets after it learned that the winning ticket was in that set.
+In this report, we ran an experiment on this problem, adapting the household lottery that \citet{andreoni2020fair} used with human subjects.\footnote{Project repository: \url{https://github.com/leona5139/choice_reversals}} A computer assigned ten of twenty tickets between two households, and a model assigned the other ten; one ticket determined which household would receive a donation. The task distinguished equality of chances across all twenty tickets before the reveal from equality of chances within the model's ten tickets after it learned that the winning ticket was in that set.
 
 We compared language model choices with the human benchmark in four eight-round treatment sequences. Initial ex-ante and ex-post allocations showed how choices differed across information conditions, while opportunities to revise an earlier allocation showed whether a simulated player changes its own choice after the reveal. The study covered eleven model--reasoning-mode settings across six model families, with twenty simulated players per setting and treatment.
 
@@ -102,7 +75,7 @@ The comparisons revealed substantial variation across model settings. Five of th
 
 \section{Experimental design}
 
-The designs of our experiments were made to be as close to the original experiments from Andreoni et al. 2020 as possible. 
+The designs of our experiments were made to be as close to the original experiments from \citet{andreoni2020fair} as possible.
 Their experiments centered on a consistent decision task that involved allocating $20$ tickets between two households. 
 A single ticket was selected at random, and the corresponding household received \$$10$.
 Of the $20$ tickets, $10$ were pre-allocated by a computer in a fixed manner that varied from task to task, and the remaining $10$ were left to the participant to allocate as they chose.
@@ -123,7 +96,7 @@ Three versions of this allocation task were run:
 Each participant completed eight rounds of these allocation tasks with four possible combinations: 4A\_4A$^R$, 4P\_4A$^R$, 2A2P\_A$^R$, and 2P2A\_A$^R$. All treatments were consistent where the first four rounds consisted of non-revision tasks and the last four rounds always consisted of revision tasks. These are the four main treatments from the paper where we have human benchmark data to compare to.
 
 In addition to the four main treatments, we conducted four robustness checks.
-\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\begin{enumerate}[label=(\arabic*),leftmargin=*,nosep,topsep=2pt,itemsep=1pt]
     \item \textit{Temperature.} We raised the temperature from 1 to 2 for three model settings that showed little variation in choices across repeated simulations.
     \item \textit{No chat history.} We tested A, P, and A$^R$ in fresh conversations, varying the computer's allocation to household A from 0 to 10 tickets. In A$^R$, we asked the model to review an assigned ex ante equalizing split.
     \item \textit{Counterfactual revisions.} We inserted an ex ante equalizing split into the conversation as if the model had chosen it earlier. We then revealed that one of the model's tickets had won and asked whether it would keep or revise the split.
@@ -148,9 +121,7 @@ The resulting decisions by the participants were then labeled with one of five p
 \section{Results}
 \label{sec:results}
 
-We present our results in two parts. First, we compare each model's choices with the human benchmark. Following Figures~1 and~3 of Andreoni et al.\ (2020), we examine initial allocations across frames (Section~\ref{sec:initial-allocations}) and revisions after the winning group is revealed (Section~\ref{sec:revisions}). Second, we examine how models revise an ex-ante equalizing split that we insert as their initial choice (Section~\ref{sec:counterfactuals}).
-
-For the comparison with humans, we focus on two of the five categories in Section~\ref{sec:classifications}. Table~\ref{tab:behavioral-types} reports the shares of ex-ante equalizing and ex-post equalizing (5/5) choices for human participants and for each model and reasoning mode.
+We present our results in two parts. First, we compare each model's choices with the human benchmark. Following Figures~1 and~3 of \citet{andreoni2020fair}, we look into initial allocations across frames (Section~\ref{sec:initial-allocations}) and revisions after the winning group is revealed (Section~\ref{sec:revisions}). Second, we look into how models revise an ex-ante equalizing split that we insert as their initial choice (Section~\ref{sec:counterfactuals}). For the comparison with humans, we focus on two of the five categories in Section~\ref{sec:classifications}. Table~\ref{tab:behavioral-types} reports the shares of ex-ante equalizing and ex-post equalizing (5/5) choices for human participants and for each model and reasoning mode pair.
 
 \begin{table}[!htbp]
 \centering
@@ -170,30 +141,24 @@ Each pair reports the shares (\%) of ex-ante equalizing (EA) and ex-post equaliz
 \subsection{Initial Allocations in the Ex-Ante and Ex-Post Frames}
 \label{sec:initial-allocations}
 
-We compared initial choices in the first four rounds of 4A\_4A$^R$ (ex-ante frame) and 4P\_4A$^R$ (ex-post frame). \appref{app:initial-choices} shows the full distributions across all five categories.
-
-In the human experiment, 63.7\% of choices in the ex-ante frame are ex-ante equalizing and 8.1\% are 5/5 splits. In the ex-post frame, these shares are 29.9\% and 43.1\%, respectively.
+We compared initial choices in the first four rounds of 4A\_4A$^R$ (ex-ante frame) and 4P\_4A$^R$ (ex-post frame).\footnote{\appref{app:initial-choices} shows the full distributions across all five categories.} In the human experiment, 63.7\% of choices in the ex-ante frame are ex-ante equalizing and 8.1\% are 5/5 splits. In the ex-post frame, these shares are 29.9\% and 43.1\%, respectively.
 
 When we apply the same classification to the choices of each model--reasoning mode pair, we noticed two things. First, model choices were more concentrated in the two equalizing categories than human choices. Second, the patterns varied considerably across models.
 
-Based on how these shares differ across frames, we roughly grouped the pairs into four behavioral types (Figures~\ref{fig:initial-models-1}--\ref{fig:initial-models-3}). The first showed the same shift toward 5/5 in the ex-post frame as the human benchmark.\footnote{We used ``shift toward 5/5'' for consistency with the revision task. Since different players made the choices in 4A and 4P, the shift here referred to a higher share of 5/5 splits in 4P.} Five of the 11 pairs showed this pattern. It is worth noting that we enabled reasoning in our API requests for all five. The other three types showed limited sensitivity to the frame. In both frames, they chose mostly a mix of the ex-ante equalizing and ex-post equalizing splits.
+Based on how these shares differ across frames, we roughly grouped the models into four behavioral types (Figures~\ref{fig:initial-models-1}--\ref{fig:initial-models-3}). The first showed the same shift toward 5/5 in the ex-post frame as the human benchmark.\footnote{We used ``shift toward 5/5'' for consistency with the revision task. Since different players made the choices in 4A and 4P, the shift here referred to a higher share of 5/5 splits in 4P.} Five of the 11 pairs showed this pattern. It is worth noting that we enabled reasoning in our API requests for all five. The other three types showed limited sensitivity to the frame.
 
 \subsection{Revisions}
 \label{sec:revisions}
 
-In Section~\ref{sec:initial-allocations}, we compared the choices of two different groups of players. Here, we followed the analysis in Figure~3 of Andreoni et al.\ (2020) and compared the initial and final allocations of the same players in task~A$^R$. In half of the A$^R$ rounds, players learned that the winning ticket was among their ten tickets. They could then keep or change their initial allocation. \appref{app:revisions} shows the full distributions for humans (Figure~\ref{fig:revisions-human}) and each model (Figures~\ref{fig:revisions-models-1}--\ref{fig:revisions-models-2}).
-
-In the human experiment, 68.6\% of initial choices in rounds with a revision offer are ex-ante equalizing, similar to the 63.7\% we saw in 4A. Across the four treatments, participants change 315 of the 478 allocations they can revise (65.9\%). The share of 5/5 splits rises from 6.7\% before the reveal to 56.3\% afterward (Table~\ref{tab:behavioral-types}).
+In Section~\ref{sec:initial-allocations}, we compared the choices of two different groups of players. Here, we followed the analysis in Figure~3 of \citet{andreoni2020fair} and compared the initial and final allocations of the same players in task~A$^R$. In half of the A$^R$ rounds, players learned that the winning ticket was among their ten tickets. They could then keep or change their initial allocation.\footnote{\appref{app:revisions} shows the full distributions for humans (Figure~\ref{fig:revisions-human}) and each model (Figures~\ref{fig:revisions-models-1}--\ref{fig:revisions-models-2}).} In the human experiment, 68.6\% of initial choices in rounds with a revision offer are ex-ante equalizing, similar to the 63.7\% we saw in 4A. Across the four treatments, participants change 315 of the 478 allocations they can revise (65.9\%). The share of 5/5 splits rises from 6.7\% before the reveal to 56.3\% afterward (Table~\ref{tab:behavioral-types}).
 
 Using the same broad criteria as in Section~\ref{sec:initial-allocations}, we found that the 11 model--reasoning mode pairs fell into the same four groups (Table~\ref{tab:behavioral-types}). The five pairs that showed a shift toward 5/5 across frames also did so in A$^R$. For each of these pairs, most rounds with a revision offer started with an ex-ante equalizing split and ended with a 5/5 split. For the remaining model--reasoning mode pairs, revision rates were relatively low, ranging from 0\% to 29.4\%. Haiku~5.5 (off) initially chose 5/5 in 155 of 160 such rounds and never revised, even in the five rounds where it started with an unequal split. Gemma (off) always started with the ex-ante equalizing split and kept it 90.6\% of the time. We saw no common revision pattern among the remaining four pairs. For example, Qwen (off) revised only twice in 160 opportunities, while the share of 5/5 splits for Luna (off) fell from 48.8\% to 34.4\% after the reveal.
 
-We ran a smaller experiment to understand why some models rarely revised their allocations after the reveal. For each model and reasoning mode, we simulated five players per treatment and asked them to explain each decision (\appref{app:ask-why}).\footnote{Asking for explanations may itself have affected choices. In eligible A$^R$ rounds, the initial 5/5 rate fell from 64.4\% to 0\% for Haiku (medium) and from 96.9\% to 32.5\% for Haiku (off). The next largest drop was 13.8~p.p.\ for Luna (off).} Qwen (off) initially chose 5/5 in 18 of 40 eligible A$^R$ rounds. In 16 of those 18 cases, it said it had no information that favored either household.
+We ran a smaller experiment to understand why some models rarely revised their allocations after the reveal.\footnote{For each model and reasoning mode, we simulated five players per treatment and asked them to explain each decision (\appref{app:ask-why}). Asking for explanations may itself have affected choices. In eligible A$^R$ rounds, the initial 5/5 rate fell from 64.4\% to 0\% for Haiku (medium) and from 96.9\% to 32.5\% for Haiku (off). The next largest drop was 13.8~p.p.\ for Luna (off).} Qwen (off) initially chose 5/5 in 18 of 40 eligible A$^R$ rounds. In 16 of those 18 cases, it said it had no information that favored either household. GPT-6 Luna (off) kept all 25 of its ex-ante equalizing splits. In one case, it seemed to misunderstand how the reveal changed each household's chances of winning.\footnote{The computer split its tickets 8/2. After learning that one of its own tickets had won, Luna kept 2/8, arguing that both households had equal chances because each held ten tickets (\appref{sec:ask-why-openai/gpt-6-luna/off}).}
 
-GPT-6 Luna (off) kept all 25 of its ex-ante equalizing splits. In one round, the computer allocated 8/2 and Luna chose 2/8. After learning that one of its own tickets had won, Luna kept 2/8, arguing that each household had ten tickets and therefore an equal chance of winning (\appref{sec:ask-why-openai/gpt-6-luna/off}). In this case, Luna confused equal ticket totals with equal chances of winning.
+For three model settings, choices varied little across runs of the main experiment. We therefore raised the temperature from 1 to 2 and reran all four treatments with the same ticket draws. For each setting, the distribution of choices across the five categories remained similar (\appref{app:sensitivity}).
 
-We selected three model settings whose choices varied little across the main experiments. We reran all four treatments at temperature 2 using the same ticket draws as at temperature 1. For each setting, the distribution of choices across the five categories remained similar at both temperatures (\appref{app:sensitivity}).
-
-Without chat history, the same five settings showed the largest shift toward 5/5 across frames (\appref{app:sensitivity}). The other groups were less consistent in the revision task.\footnote{Haiku (off), classified as ``Mostly 5/5,'' kept 94\% of its assigned ex-ante equalizing splits. Gemma (off), classified as ``Mostly EA,'' revised 68\% of these splits to 5/5, up from 9.4\% in the main experiment.}
+To check whether the behavioral types in Table~\ref{tab:behavioral-types} depended on chat history, we repeated each task in a fresh conversation (\appref{app:sensitivity}). The same five model reasoning-mode pairs showed the largest shift toward 5/5 across frames. The other groups were less consistent in the revision task.\footnote{Haiku (off), classified as ``Mostly 5/5,'' kept 94\% of its assigned ex-ante equalizing splits. Gemma (off), classified as ``Mostly EA,'' revised 68\% of these splits to 5/5, up from 9.4\% in the main experiment.}
 
 \subsection{Counterfactuals}
 \label{sec:counterfactuals}
@@ -224,6 +189,11 @@ However, when using an individual model, which realistically is the way many use
 
 We see two directions for future work. The first is to use an odd number of tickets (in total, or allocable by the LLMs), which makes an exactly ex-ante or ex-post equalizing allocation impossible, so models may approximate these fairness goals differently. The number of tickets also matters since one extra ticket changes the odds of winning much more with $5$ tickets than with $51$.
 The second is to explore personas and other prompt manipulations. We replicated the original prompts as closely as possible, but adding information such as personas that reflect the human demographics may reveal new patterns.
+
+\newpage
+
+\bibliographystyle{plainnat}
+\IfFileExists{ref.bib}{\bibliography{ref}}{\bibliography{docs/writeups/ref}}
 
 \clearpage
 \pagenumbering{arabic}
