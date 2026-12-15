@@ -50,7 +50,7 @@
 \newcommand{\papertitle}{Human-AI Alignment: When Fair Isn't Fair}
 \newcommand{\paperauthor}{Ishan Shivansh Bangroo\quad Zhi-hong Jian\quad Tara Liu\quad Leona Pierce}
 \title{\papertitle}
-\author{\paperauthor}
+\author{\paperauthor\thanks{\textbf{Division of Work.} Leona and Zhi-hong managed the experiments. Ishan and Tara developed the prompts. All four authors contributed to the presentation and report.}}
 \date{}
 \hypersetup{pdftitle={\papertitle}}
 
@@ -134,7 +134,7 @@ We present our results in two parts. First, we compare each model's choices with
 \par\smallskip
 \begin{minipage}{\linewidth}\footnotesize
 Each pair reports the shares (\%) of ex-ante equalizing (EA) and ex-post equalizing (5/5) choices, in that order.\\
-\textit{Changed~(\%)} is the share of all revision offers across the four treatments that led to a different split.
+\textit{Changed~(\%)} is the share of all revision offers across the four treatments that resulted in a different split.
 \end{minipage}
 \end{table}
 
@@ -163,12 +163,10 @@ To check whether the behavioral types in Table~\ref{tab:behavioral-types} depend
 \subsection{Counterfactuals}
 \label{sec:counterfactuals}
 One limitation of the A$^R$ treatment is that we can only ask for a model's revision in relation to its own initial allocation.
-To address this, we asked the same revision prompts with an edited chat history that swept through all possible ex-ante alloaction scenarios.
-This allowed us to explored if models would revise in any ex-ante allocation, which was especially relevant for models, such as Haiku 5.5 (off) that did not make an ex-ante alloaction initially.
+For each possible computer allocation, we therefore inserted an ex-ante equalizing split into the chat history and used the same revision prompt.
 
-The results of this experiment revealed diverse behaviors depending on the model.
-Haiku 5.5 (off), which previous exclusively responded with ex-post now exclusively responds with ex-ante. This points towards an aversion to revisions.
-Gemini 3.8 Flash (medium), on the other hand, appears to be quite responsive to the splits. When splits range from 3/7 to 7/3, there is a strong preference for ex-post allocations while for more extreme splits, there is a preference for ex-ante allocations. 
+Haiku~5.5 (off) initially chose 5/5 in 155 of 160 eligible A$^R$ rounds and an ex-ante equalizing split in the other five. In the counterfactual test, it kept all 50 unequal splits we inserted.
+Gemini~3.8 Flash (medium) switched to 5/5 in all 20 cases where the inserted split was 3/7, 4/6, 6/4, or 7/3, compared with 16 of 30 cases with more extreme splits.
 The full results of these experiments, both aggregated across splits and by individual splits are in \appref{app:counter}.
 
 \section{Discussion}
@@ -178,9 +176,7 @@ And, under the A$^R$ treatment, there was a strong tendency to revise from an in
 However, when analyzing individual models, we saw a divergence from humans, and grouped the models accordingly.
 Importantly, differences in behavior between A and P were reflected in the A$^R$ treatment for a majority of models.
 
-In addition to the baseline replication of human experiment, we also explored a counterfactual version of the experiment.
-Some models did not show revision under the A$^R$ treatment, but it was unclear if this was an aversion to revision or a commitment to the same correct answer.
-Using the counterfactual experiments, we were able to delineate this behavior, such as Haiku 5.5 (off) showing a strong aversion to revision regardless of the initial allocation.
+Haiku~5.5 (off) rarely started with an unequal split in the main experiment. It kept both its own allocations and the ex-ante equalizing splits we inserted, suggesting a reluctance to revise in these tasks.
 
 These results suggest that in aggregate, LLMs may be good approximations of human behavior. 
 However, when using an individual model, which realistically is the way many users prompt these models, the similarities break down.
